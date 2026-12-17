@@ -56,6 +56,32 @@ function main(): void {
       throw new Error(`Audit AI correctErrorType missing from errorTypes in ${fm.exerciseFile}`);
     }
 
+    if (fm.nodeId.startsWith("t0-")) {
+      if (!fm.objectives || fm.objectives.length === 0) {
+        throw new Error(`Track 0 lesson ${file} must define non-empty objectives`);
+      }
+      const objIds = new Set(fm.objectives.map((o) => o.id));
+      const covered = new Set<string>();
+      for (const ex of exPack.exercises) {
+        if (!ex.objectiveId) {
+          throw new Error(`Exercise ${ex.id} in ${fm.exerciseFile} is missing objectiveId`);
+        }
+        if (!objIds.has(ex.objectiveId)) {
+          throw new Error(
+            `Exercise ${ex.id} in ${fm.exerciseFile} references unknown objectiveId: ${ex.objectiveId}`
+          );
+        }
+        covered.add(ex.objectiveId);
+      }
+      for (const objId of objIds) {
+        if (!covered.has(objId)) {
+          throw new Error(
+            `Objective ${objId} in ${file} has no covering exercise in ${fm.exerciseFile}`
+          );
+        }
+      }
+    }
+
     for (const ex of exPack.exercises) {
       validatedExercises++;
       for (const rc of ex.referenceCases) {
