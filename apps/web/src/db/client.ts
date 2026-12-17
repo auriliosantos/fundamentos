@@ -26,6 +26,11 @@ export function getDb() {
       status TEXT NOT NULL,
       mastered_at TEXT
     );
+    CREATE TABLE IF NOT EXISTS lesson_completions (
+      lesson_id TEXT PRIMARY KEY,
+      node_id TEXT NOT NULL,
+      completed_at TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS fsrs_cards (
       id TEXT PRIMARY KEY,
       node_id TEXT NOT NULL,

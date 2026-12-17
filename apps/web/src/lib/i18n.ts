@@ -32,6 +32,10 @@ export const UI_STRINGS: Record<Locale, Record<string, string>> = {
     showAnswer: "Mostrar Resposta",
     exportJson: "Exportar Progresso (JSON)",
     importJson: "Importar Progresso (JSON)",
+    lessonCompleted: "Lição concluída!",
+    prevLesson: "Lição Anterior",
+    nextLesson: "Próxima Lição",
+    backToMap: "Voltar ao Mapa",
   },
   en: {
     appName: "Fundamentos",
@@ -64,5 +68,9 @@ export const UI_STRINGS: Record<Locale, Record<string, string>> = {
     showAnswer: "Show Answer",
     exportJson: "Export Progress (JSON)",
     importJson: "Import Progress (JSON)",
+    lessonCompleted: "Lesson completed!",
+    prevLesson: "Previous Lesson",
+    nextLesson: "Next Lesson",
+    backToMap: "Back to Map",
   },
 };

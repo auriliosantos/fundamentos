@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import { getUnlockedNodeIds } from "@fundamentos/core";
 import { getDb } from "@/db/client";
-import { nodeStates } from "@/db/schema";
+import { lessonCompletions, nodeStates } from "@/db/schema";
 import { loadKnowledgeGraph } from "@/lib/content";
 
 export async function GET() {
   const graph = loadKnowledgeGraph();
   const db = getDb();
   const rows = db.select().from(nodeStates).all();
+  const completedLessons = db.select().from(lessonCompletions).all().map((r) => r.lessonId);
 
   const mastered = new Set(rows.filter((r) => r.status === "mastered").map((r) => r.nodeId));
   const unlocked = getUnlockedNodeIds(graph, mastered);
@@ -21,5 +22,5 @@ export async function GET() {
     })
   );
 
-  return NextResponse.json({ graph, states });
+  return NextResponse.json({ graph, states, completedLessons });
 }

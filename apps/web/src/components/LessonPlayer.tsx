@@ -1,30 +1,56 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { checkMath, type MathForm } from "@fundamentos/math-engine";
 import type { ExercisePack, LessonFrontmatter } from "@fundamentos/content-schema";
 import { useApp } from "@/components/AppShell";
 import { InteractiveVisual } from "@/components/InteractiveVisual";
 
+interface NavLesson {
+  id: string;
+  title: { ptBR: string; en: string };
+}
+
 export function LessonPlayer({
   frontmatter,
   body,
   exercises,
+  initiallyCompleted = false,
+  prevLesson = null,
+  nextLesson = null,
 }: {
   frontmatter: LessonFrontmatter;
   body: string;
   exercises: ExercisePack;
+  initiallyCompleted?: boolean;
+  prevLesson?: NavLesson | null;
+  nextLesson?: NavLesson | null;
 }) {
   const { locale, t } = useApp();
   const [answer, setAnswer] = useState("");
   const [hintIdx, setHintIdx] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [practicePassed, setPracticePassed] = useState(initiallyCompleted);
   const [selectedStep, setSelectedStep] = useState<number>(0);
   const [selectedError, setSelectedError] = useState<string>(exercises.auditAi.errorTypes[0] ?? "");
   const [auditResult, setAuditResult] = useState<string | null>(null);
+  const [auditPassed, setAuditPassed] = useState(initiallyCompleted);
+  const [completed, setCompleted] = useState(initiallyCompleted);
 
   const ex = exercises.exercises[0]!;
   const refCase = ex.referenceCases[0]!;
+
+  async function markCompletedIfReady(nextPractice: boolean, nextAudit: boolean) {
+    if (nextPractice && nextAudit && !completed) {
+      setCompleted(true);
+      await fetch("/api/lessons/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lessonId: frontmatter.id, nodeId: frontmatter.nodeId }),
+      });
+    }
+  }
 
   async function handlePracticeSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -43,9 +69,14 @@ export function LessonPlayer({
         form: ex.form,
       }),
     });
+
+    if (localCheck.ok) {
+      setPracticePassed(true);
+      await markCompletedIfReady(true, auditPassed);
+    }
   }
 
-  function handleAuditSubmit(e: React.FormEvent) {
+  async function handleAuditSubmit(e: React.FormEvent) {
     e.preventDefault();
     const ok =
       selectedStep === exercises.auditAi.faultyStepIndex &&
@@ -53,13 +84,33 @@ export function LessonPlayer({
     setAuditResult(
       ok ? `${t("auditPass")} ${exercises.auditAi.explanationPtBR}` : t("auditFail")
     );
+    if (ok) {
+      setAuditPassed(true);
+      await markCompletedIfReady(practicePassed, true);
+    }
   }
 
   return (
     <article style={{ display: "grid", gap: "1rem" }}>
       <header className="card">
-        <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
-          {frontmatter.nodeId} • {frontmatter.estimatedMinutes} min
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
+            {frontmatter.nodeId} • {frontmatter.estimatedMinutes} min
+          </div>
+          {completed && (
+            <span
+              style={{
+                fontSize: "0.8rem",
+                fontWeight: 700,
+                color: "var(--success)",
+                border: "1px solid var(--success)",
+                borderRadius: "999px",
+                padding: "0.15rem 0.6rem",
+              }}
+            >
+              ✓ {t("lessonCompleted")}
+            </span>
+          )}
         </div>
         <h1 style={{ margin: "0.25rem 0" }}>
           {locale === "pt-BR" ? frontmatter.title.ptBR : frontmatter.title.en}
@@ -141,6 +192,36 @@ export function LessonPlayer({
         </form>
         {auditResult && <p style={{ fontWeight: 600 }}>{auditResult}</p>}
       </section>
+
+      {completed && (
+        <section className="card" style={{ borderColor: "var(--success)" }}>
+          <strong style={{ color: "var(--success)" }}>✓ {t("lessonCompleted")}</strong>
+        </section>
+      )}
+
+      <nav
+        aria-label="Lesson navigation"
+        className="card"
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}
+      >
+        <div>
+          {prevLesson && (
+            <Link href={`/lessons/${prevLesson.id}`} className="btn-secondary" style={{ textDecoration: "none" }}>
+              ← {t("prevLesson")}
+            </Link>
+          )}
+        </div>
+        <Link href="/" className="btn-secondary" style={{ textDecoration: "none" }}>
+          {t("backToMap")}
+        </Link>
+        <div>
+          {nextLesson && (
+            <Link href={`/lessons/${nextLesson.id}`} className="btn" style={{ textDecoration: "none" }}>
+              {t("nextLesson")}: {locale === "pt-BR" ? nextLesson.title.ptBR : nextLesson.title.en} →
+            </Link>
+          )}
+        </div>
+      </nav>
     </article>
   );
 }

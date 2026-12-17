@@ -27,7 +27,11 @@ const MVP_NODE_LESSONS: Record<string, string[]> = {
 
 export default function KnowledgeMapPage() {
   const { locale, t } = useApp();
-  const [data, setData] = useState<{ graph: KnowledgeGraph; states: Record<string, string> } | null>(null);
+  const [data, setData] = useState<{
+    graph: KnowledgeGraph;
+    states: Record<string, string>;
+    completedLessons?: string[];
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/graph")
@@ -37,7 +41,8 @@ export default function KnowledgeMapPage() {
 
   if (!data) return <p>Carregando Mapa de Conhecimento...</p>;
 
-  const { graph, states } = data;
+  const { graph, states, completedLessons = [] } = data;
+  const completedSet = new Set(completedLessons);
 
   return (
     <div>
@@ -95,16 +100,25 @@ export default function KnowledgeMapPage() {
                     </p>
                     {lessons.length > 0 && st !== "locked" && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
-                        {lessons.map((lid, idx) => (
-                          <Link
-                            key={lid}
-                            href={`/lessons/${lid}`}
-                            className="btn-secondary"
-                            style={{ fontSize: "0.75rem", textDecoration: "none", padding: "0.25rem 0.5rem" }}
-                          >
-                            L{idx + 1}
-                          </Link>
-                        ))}
+                        {lessons.map((lid, idx) => {
+                          const isDone = completedSet.has(lid);
+                          return (
+                            <Link
+                              key={lid}
+                              href={`/lessons/${lid}`}
+                              className="btn-secondary"
+                              style={{
+                                fontSize: "0.75rem",
+                                textDecoration: "none",
+                                padding: "0.25rem 0.5rem",
+                                borderColor: isDone ? "var(--success)" : undefined,
+                                color: isDone ? "var(--success)" : undefined,
+                              }}
+                            >
+                              L{idx + 1}{isDone ? " ✓" : ""}
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </article>

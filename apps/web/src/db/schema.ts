@@ -15,6 +15,12 @@ export const nodeStates = sqliteTable("node_states", {
   masteredAt: text("mastered_at"),
 });
 
+export const lessonCompletions = sqliteTable("lesson_completions", {
+  lessonId: text("lesson_id").primaryKey(),
+  nodeId: text("node_id").notNull(),
+  completedAt: text("completed_at").notNull(),
+});
+
 export const fsrsCards = sqliteTable("fsrs_cards", {
   id: text("id").primaryKey(),
   nodeId: text("node_id").notNull(),
