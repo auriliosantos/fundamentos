@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  Project: Fundamentos — self-hosted, git-versioned interactive learning platform
+  from arithmetic/pre-calculus (Track 0) to medical systems validation (Tracks 1–6).
+  Monorepo: pnpm workspaces + strict TypeScript:
+    - apps/web: Next.js App Router, SQLite (better-sqlite3 + drizzle-orm), 127.0.0.1 default bind
+    - packages/core: DAG unlock logic, FSRS, mastery rules
+    - packages/math-engine: deterministic LaTeX/AST checking via @cortex-js/compute-engine
+    - packages/content-schema: Zod schemas + `pnpm validate:content` CI gate
+  Content-as-data:
+    - Lessons: content/lessons/*.mdx (7-section pedagogy loop, 15–25 min, cited sources)
+    - Exercises: content/exercises/*.yaml (deterministic checks + "Audit the AI" item)
+    - Glossary: content/glossary.json (bilingual pt-BR / en)
+  Invariants:
+    - No LLM grading for mastery or unlock.
+    - Every change must pass `pnpm test` and `pnpm validate:content`.
+    - Conventional commits.
+
+rules:
+  proposal:
+    - Keep proposals concise and grounded in docs/knowledge-graph.json and docs/scope.md.
+    - Explicitly list New Capabilities and Impacted files/packages.
