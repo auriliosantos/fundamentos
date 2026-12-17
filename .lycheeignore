@@ -3,3 +3,5 @@
 ^https?://(www\.)?ita\.br(/|$)
 # MEC BNCC PDF host blocks automated CI user-agents with 403/timeout
 ^https?://basenacionalcomum\.mec\.gov\.br(/|$)
+# Unicamp IMECC faculty page intermittently times out from Azure US GitHub runners
+^https?://www\.ime\.unicamp\.br/~chico/pre-calculo(/|$)
