@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
-import { createRequire } from "node:module";
+import { resolve } from "node:path";
 
-const require = createRequire(import.meta.url);
-const ceEsmPath = require
-  .resolve("@cortex-js/compute-engine")
-  .replace("compute-engine.min.umd.js", "compute-engine.min.esm.js");
+const ceEsmPath = resolve(
+  process.cwd(),
+  "../../packages/math-engine/node_modules/@cortex-js/compute-engine/dist/compute-engine.min.esm.js"
+);
 
 const nextConfig: NextConfig = {
   transpilePackages: [
