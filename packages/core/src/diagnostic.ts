@@ -16,6 +16,13 @@ const TRACK0_ORDERED_MODULES = [
   "t0-powers-roots",
   "t0-algebraic-expressions",
   "t0-linear-equations",
+  "t0-cartesian-functions",
+  "t0-linear-functions",
+  "t0-quadratic-functions",
+  "t0-exp-log-functions",
+  "t0-trigonometry",
+  "t0-complex-numbers",
+  "t0-vectors-2d",
 ];
 
 /**
@@ -38,6 +45,6 @@ export function computeTrack0Placement(results: readonly DiagnosticModuleResult[
 
   return {
     masteredNodeIds,
-    recommendedStartNodeId: "t0-cartesian-functions",
+    recommendedStartNodeId: "t1-logic-proofs",
   };
 }

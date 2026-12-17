@@ -14,20 +14,22 @@ export interface KnowledgeNode {
   id: string;
   track: number;
   granularity: "fine" | "coarse";
-  status?: "active" | "backlog";
+  status?: "active" | "backlog" | "draft";
   supportsTestOut?: boolean;
   difficulty: number;
   estimatedMinutes: number;
   title: BilingualText;
   prerequisites: string[];
+  crossLinks?: string[];
   curriculumRefs: CurriculumRef[];
+  openResources?: CurriculumRef[];
   auditFocus: string;
 }
 
 export interface TrackMeta {
   id: number;
   slug: string;
-  status?: "active" | "backlog";
+  status?: "active" | "backlog" | "draft";
   title: BilingualText;
 }
 
@@ -85,6 +87,11 @@ export function validateKnowledgeGraph(graph: KnowledgeGraph): GraphValidationRe
       }
       adj.get(prereq)?.push(node.id);
       inDeg.set(node.id, (inDeg.get(node.id) ?? 0) + 1);
+    }
+    for (const linkId of node.crossLinks ?? []) {
+      if (!byId.has(linkId)) {
+        errors.push(`Node ${node.id} references missing crossLink ${linkId}`);
+      }
     }
   }
 
