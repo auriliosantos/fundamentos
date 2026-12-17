@@ -5,32 +5,13 @@ import Link from "next/link";
 import type { KnowledgeGraph } from "@fundamentos/core";
 import { useApp } from "@/components/AppShell";
 
-const MVP_NODE_LESSONS: Record<string, string[]> = {
-  "t0-arithmetic-fluency": [
-    "l01-integers-number-line",
-    "l02-addition-subtraction-properties",
-    "l03-multiplication-division-remainder",
-    "l04-order-of-operations",
-    "l05-rounding-estimation-error",
-    "l06-arithmetic-mastery-audit",
-  ],
-  "t0-fractions-ratios": [
-    "l07-fractions-equivalence",
-    "l08-lowest-terms",
-    "l09-adding-subtracting-fractions",
-    "l10-multiplying-dividing-fractions",
-    "l11-decimals-conversions",
-    "l12-ratios-proportions",
-    "l13-percentages-change",
-  ],
-};
-
 export default function KnowledgeMapPage() {
   const { locale, t } = useApp();
   const [data, setData] = useState<{
     graph: KnowledgeGraph;
     states: Record<string, string>;
     completedLessons?: string[];
+    nodeLessons?: Record<string, Array<{ id: string; order: number; title: { ptBR: string; en: string } }>>;
   } | null>(null);
 
   useEffect(() => {
@@ -41,7 +22,7 @@ export default function KnowledgeMapPage() {
 
   if (!data) return <p>Carregando Mapa de Conhecimento...</p>;
 
-  const { graph, states, completedLessons = [] } = data;
+  const { graph, states, completedLessons = [], nodeLessons = {} } = data;
   const completedSet = new Set(completedLessons);
 
   return (
@@ -68,7 +49,7 @@ export default function KnowledgeMapPage() {
             >
               {nodes.map((node) => {
                 const st = states[node.id] ?? "locked";
-                const lessons = MVP_NODE_LESSONS[node.id] ?? [];
+                const lessons = nodeLessons[node.id] ?? [];
                 return (
                   <article key={node.id} className="card">
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem" }}>
@@ -100,12 +81,13 @@ export default function KnowledgeMapPage() {
                     </p>
                     {lessons.length > 0 && st !== "locked" && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
-                        {lessons.map((lid, idx) => {
-                          const isDone = completedSet.has(lid);
+                        {lessons.map((l, idx) => {
+                          const isDone = completedSet.has(l.id);
                           return (
                             <Link
-                              key={lid}
-                              href={`/lessons/${lid}`}
+                              key={l.id}
+                              href={`/lessons/${l.id}`}
+                              title={locale === "pt-BR" ? l.title.ptBR : l.title.en}
                               className="btn-secondary"
                               style={{
                                 fontSize: "0.75rem",

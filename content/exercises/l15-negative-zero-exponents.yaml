@@ -1,0 +1,30 @@
+lessonId: "l15-negative-zero-exponents"
+nodeId: "t0-powers-roots"
+exercises:
+  - id: "ex-l15-1"
+    promptPtBR: "Escreva 2^-3 como fração irredutível."
+    form: "lowest-terms"
+    hintsPtBR:
+      - "2^-3 = 1 / 2^3."
+      - "Calcule 2^3 = 8."
+    referenceCases:
+      - userLatex: "\\frac{1}{8}"
+        expectedLatex: "2^{-3}"
+        shouldPass: true
+      - userLatex: "-8"
+        expectedLatex: "2^{-3}"
+        shouldPass: false
+auditAi:
+  id: "audit-l15-negative-zero-exponents"
+  promptPtBR: "Uma IA calculou 5^-2."
+  aiSteps:
+    - "Passo 1: Expressão 5^-2"
+    - "Passo 2: Expoente negativo torna o resultado negativo: -(5^2)"
+    - "Passo 3: Resultado = -25"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Confundiu expoente negativo com sinal negativo na base"
+    - "Erro de soma"
+    - "Divisão por zero"
+  correctErrorType: "Confundiu expoente negativo com sinal negativo na base"
+  explanationPtBR: "Expoente negativo significa inverso: 5^-2 = 1 / 5^2 = 1/25, sempre positivo."

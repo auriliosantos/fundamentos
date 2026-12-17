@@ -21,7 +21,7 @@ export const LessonFrontmatterSchema = z.object({
     en: z.string().min(1),
   }),
   estimatedMinutes: z.number().int().min(15).max(25),
-  visual: z.enum(["number-line", "pemdas-tree", "fraction-bar", "ratio-scale", "percent-grid"]),
+  visual: z.enum(["number-line", "pemdas-tree", "fraction-bar", "ratio-scale", "percent-grid", "scientific-scale"]),
   sources: z
     .array(
       z.object({

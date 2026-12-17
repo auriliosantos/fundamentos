@@ -46,5 +46,17 @@
     "termEn": "percent change",
     "definitionPtBR": "Mudança relativa entre um valor novo e o valor inicial expressa em partes por cem (%).",
     "nodeId": "t0-fractions-ratios"
+  },
+  {
+    "termPtBR": "notação científica",
+    "termEn": "scientific notation",
+    "definitionPtBR": "Representação de números reais na forma m × 10^n com 1 <= |m| < 10 e n inteiro.",
+    "nodeId": "t0-powers-roots"
+  },
+  {
+    "termPtBR": "expoente fracionário",
+    "termEn": "fractional exponent",
+    "definitionPtBR": "Potência de expoente racional m/n que representa a raiz n-ésima da potência m.",
+    "nodeId": "t0-powers-roots"
   }
 ]

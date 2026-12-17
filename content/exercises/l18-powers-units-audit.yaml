@@ -1,0 +1,29 @@
+lessonId: "l18-powers-units-audit"
+nodeId: "t0-powers-roots"
+exercises:
+  - id: "ex-l18-1"
+    promptPtBR: "Escreva 12000 em notação científica."
+    form: "scientific-notation"
+    hintsPtBR:
+      - "Mantissa 1.2, expoente 4."
+    referenceCases:
+      - userLatex: "1.2 \\times 10^4"
+        expectedLatex: "12000"
+        shouldPass: true
+      - userLatex: "0.12 \\times 10^5"
+        expectedLatex: "12000"
+        shouldPass: false
+auditAi:
+  id: "audit-l18-powers-units-audit"
+  promptPtBR: "Uma IA converteu 2.5 mV para volts."
+  aiSteps:
+    - "Passo 1: Prefixo mili (m) = 10^-3"
+    - "Passo 2: 2.5 mV = 2.5 * 10^-3 V"
+    - "Passo 3: 2.5 * 10^-3 = 0.025 V"
+  faultyStepIndex: 2
+  errorTypes:
+    - "Deslocamento errado de casas decimais (10^-2 em vez de 10^-3)"
+    - "Erro de sinal"
+    - "Prefixo errado"
+  correctErrorType: "Deslocamento errado de casas decimais (10^-2 em vez de 10^-3)"
+  explanationPtBR: "2.5 * 10^-3 = 0.0025 V (três casas à esquerda), não 0.025 V."

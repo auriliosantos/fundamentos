@@ -1,0 +1,32 @@
+lessonId: "l14-powers-exponent-laws"
+nodeId: "t0-powers-roots"
+exercises:
+  - id: "ex-l14-1"
+    promptPtBR: "Simplifique x^2 * x^3."
+    form: "simplified"
+    hintsPtBR:
+      - "Mantenha a base x e some os expoentes 2 + 3."
+    referenceCases:
+      - userLatex: "x^5"
+        expectedLatex: "x^2 \\cdot x^3"
+        shouldPass: true
+      - userLatex: "x^6"
+        expectedLatex: "x^2 \\cdot x^3"
+        shouldPass: false
+      - userLatex: "x^2 \\cdot x^3"
+        expectedLatex: "x^5"
+        shouldPass: false
+auditAi:
+  id: "audit-l14-powers-exponent-laws"
+  promptPtBR: "Uma IA simplificou a^3 * a^4."
+  aiSteps:
+    - "Passo 1: Expressão a^3 * a^4"
+    - "Passo 2: Multiplica os expoentes: a^(3*4)"
+    - "Passo 3: Resultado = a^12"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Multiplicou expoentes em vez de somar no produto de mesma base"
+    - "Erro de sinal"
+    - "Erro de divisão"
+  correctErrorType: "Multiplicou expoentes em vez de somar no produto de mesma base"
+  explanationPtBR: "No produto de potências de mesma base, somam-se os expoentes: a^3 * a^4 = a^(3+4) = a^7."

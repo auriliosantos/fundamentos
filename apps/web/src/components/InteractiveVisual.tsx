@@ -5,7 +5,7 @@ import React, { useState } from "react";
 export function InteractiveVisual({
   type,
 }: {
-  type: "number-line" | "pemdas-tree" | "fraction-bar" | "ratio-scale" | "percent-grid";
+  type: "number-line" | "pemdas-tree" | "fraction-bar" | "ratio-scale" | "percent-grid" | "scientific-scale";
 }) {
   const [a, setA] = useState(3);
   const [b, setB] = useState(4);
@@ -91,6 +91,28 @@ export function InteractiveVisual({
               }}
             />
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "scientific-scale") {
+    const exp = a - 5; // -4..+5
+    const mantissa = (Math.abs(b) % 9) + 1;
+    const val = mantissa * Math.pow(10, exp);
+    const prefix = exp === -3 ? "m (mili)" : exp === -6 ? "µ (micro)" : exp === 3 ? "k (kilo)" : "";
+    return (
+      <div className="card" style={{ marginBottom: "1rem" }}>
+        <strong>Escala Científica (Scientific Scale): {mantissa} × 10^{exp} = {val.toPrecision(3)} {prefix}</strong>
+        <div style={{ display: "flex", gap: "1rem", margin: "0.75rem 0", flexWrap: "wrap" }}>
+          <label>
+            Mantissa = {mantissa}
+            <input type="range" min={1} max={9} value={mantissa} onChange={(e) => setB(Number(e.target.value))} />
+          </label>
+          <label>
+            Expoente = {exp}
+            <input type="range" min={-4} max={5} value={exp} onChange={(e) => setA(Number(e.target.value) + 5)} />
+          </label>
         </div>
       </div>
     );
