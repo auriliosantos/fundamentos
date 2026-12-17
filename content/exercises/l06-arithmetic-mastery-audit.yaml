@@ -1,0 +1,31 @@
+lessonId: "l06-arithmetic-mastery-audit"
+nodeId: "t0-arithmetic-fluency"
+exercises:
+  - id: "ex-l06-1"
+    promptPtBR: "Simplifique 5 + 2 * (3 - 7)^2."
+    form: "simplified"
+    hintsPtBR:
+      - "Calcule 3 - 7 = -4."
+      - "Eleve (-4)^2 = 16."
+      - "Multiplique por 2 e some 5."
+    referenceCases:
+      - userLatex: "37"
+        expectedLatex: "5 + 2 * (3 - 7)^2"
+        shouldPass: true
+      - userLatex: "-27"
+        expectedLatex: "5 + 2 * (3 - 7)^2"
+        shouldPass: false
+auditAi:
+  id: "audit-l06-arithmetic-mastery-audit"
+  promptPtBR: "Uma IA resolveu -4^2 + 10."
+  aiSteps:
+    - "Passo 1: Identifica base -4"
+    - "Passo 2: (-4)^2 = 16"
+    - "Passo 3: 16 + 10 = 26"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Confusão entre -4^2 e (-4)^2"
+    - "Erro de soma"
+    - "Erro de divisão"
+  correctErrorType: "Confusão entre -4^2 e (-4)^2"
+  explanationPtBR: "Sem parênteses, o expoente aplica-se apenas ao 4: -4^2 = -(4^2) = -16, logo -16 + 10 = -6."

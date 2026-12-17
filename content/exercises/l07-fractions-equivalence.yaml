@@ -1,0 +1,29 @@
+lessonId: "l07-fractions-equivalence"
+nodeId: "t0-fractions-ratios"
+exercises:
+  - id: "ex-l07-1"
+    promptPtBR: "Escreva uma fração equivalente a 2/4 em forma simplificada."
+    form: "equivalent"
+    hintsPtBR:
+      - "2/4 equivale a 1/2."
+    referenceCases:
+      - userLatex: "\\frac{1}{2}"
+        expectedLatex: "\\frac{2}{4}"
+        shouldPass: true
+      - userLatex: "\\frac{2}{3}"
+        expectedLatex: "\\frac{2}{4}"
+        shouldPass: false
+auditAi:
+  id: "audit-l07-fractions-equivalence"
+  promptPtBR: "Uma IA tentou gerar uma fração equivalente a 3/5."
+  aiSteps:
+    - "Passo 1: Fração original 3/5"
+    - "Passo 2: Soma 2 ao numerador e ao denominador: (3+2)/(5+2)"
+    - "Passo 3: Obtém 5/7 como equivalente"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Somar constante em vez de multiplicar"
+    - "Erro de sinal"
+    - "Inversão de fração"
+  correctErrorType: "Somar constante em vez de multiplicar"
+  explanationPtBR: "Equivalência de frações exige multiplicação/divisão pelo mesmo fator, nunca adição: 3/5 != 5/7."

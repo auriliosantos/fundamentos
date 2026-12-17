@@ -1,0 +1,30 @@
+lessonId: "l01-integers-number-line"
+nodeId: "t0-arithmetic-fluency"
+exercises:
+  - id: "ex-l01-1"
+    promptPtBR: "Calcule o valor de |-7| + (-4)."
+    form: "simplified"
+    hintsPtBR:
+      - "Primeiro calcule o módulo |-7| = 7."
+      - "Depois some 7 + (-4)."
+    referenceCases:
+      - userLatex: "3"
+        expectedLatex: "|-7| + (-4)"
+        shouldPass: true
+      - userLatex: "11"
+        expectedLatex: "|-7| + (-4)"
+        shouldPass: false
+auditAi:
+  id: "audit-l01-integers-number-line"
+  promptPtBR: "Uma IA calculou a diferença de temperatura entre -4 °C e +3 °C."
+  aiSteps:
+    - "Passo 1: Diferença = T_final - T_inicial"
+    - "Passo 2: 3 - (-4) = 3 - 4"
+    - "Passo 3: Resultado = -1 °C"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Erro de sinal na subtração de negativo"
+    - "Erro de precedência"
+    - "Erro de arredondamento"
+  correctErrorType: "Erro de sinal na subtração de negativo"
+  explanationPtBR: "Subtrair um número negativo equivale a somar seu oposto: 3 - (-4) = 3 + 4 = 7 °C."

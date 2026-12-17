@@ -1,0 +1,50 @@
+[
+  {
+    "termPtBR": "reta numérica",
+    "termEn": "number line",
+    "definitionPtBR": "Representação visual ordenada dos números reais ao longo de uma linha contínua com origem no zero.",
+    "nodeId": "t0-arithmetic-fluency"
+  },
+  {
+    "termPtBR": "valor absoluto (módulo)",
+    "termEn": "absolute value",
+    "definitionPtBR": "Distância de um número até o zero na reta numérica, sempre não negativa.",
+    "nodeId": "t0-arithmetic-fluency"
+  },
+  {
+    "termPtBR": "ordem de operações",
+    "termEn": "order of operations (PEMDAS)",
+    "definitionPtBR": "Convenção que define a precedência entre parênteses, expoentes, multiplicação/divisão e adição/subtração.",
+    "nodeId": "t0-arithmetic-fluency"
+  },
+  {
+    "termPtBR": "erro de arredondamento",
+    "termEn": "rounding error",
+    "definitionPtBR": "Diferença entre o valor exato e sua aproximação após truncar ou arredondar casas decimais.",
+    "nodeId": "t0-arithmetic-fluency"
+  },
+  {
+    "termPtBR": "fração irredutível",
+    "termEn": "lowest terms (irreducible fraction)",
+    "definitionPtBR": "Fração cujo numerador e denominador têm máximo divisor comum (MDC) igual a 1.",
+    "nodeId": "t0-fractions-ratios"
+  },
+  {
+    "termPtBR": "mínimo múltiplo comum (MMC)",
+    "termEn": "least common multiple (LCM)",
+    "definitionPtBR": "Menor inteiro positivo divisível simultaneamente por dois ou mais denominadores.",
+    "nodeId": "t0-fractions-ratios"
+  },
+  {
+    "termPtBR": "razão",
+    "termEn": "ratio",
+    "definitionPtBR": "Comparação multiplicativa entre duas grandezas expressa como a/b ou a:b.",
+    "nodeId": "t0-fractions-ratios"
+  },
+  {
+    "termPtBR": "variação percentual",
+    "termEn": "percent change",
+    "definitionPtBR": "Mudança relativa entre um valor novo e o valor inicial expressa em partes por cem (%).",
+    "nodeId": "t0-fractions-ratios"
+  }
+]

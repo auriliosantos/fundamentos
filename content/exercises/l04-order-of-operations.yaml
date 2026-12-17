@@ -1,0 +1,32 @@
+lessonId: "l04-order-of-operations"
+nodeId: "t0-arithmetic-fluency"
+exercises:
+  - id: "ex-l04-1"
+    promptPtBR: "Calcule 2 + 3 * 4."
+    form: "simplified"
+    hintsPtBR:
+      - "Multiplique 3 * 4 antes de somar 2."
+    referenceCases:
+      - userLatex: "14"
+        expectedLatex: "2 + 3 * 4"
+        shouldPass: true
+      - userLatex: "20"
+        expectedLatex: "2 + 3 * 4"
+        shouldPass: false
+      - userLatex: "2 + 12"
+        expectedLatex: "2 + 3 * 4"
+        shouldPass: false
+auditAi:
+  id: "audit-l04-order-of-operations"
+  promptPtBR: "Uma IA calculou 18 / 3 * 2."
+  aiSteps:
+    - "Passo 1: Expressão 18 / 3 * 2"
+    - "Passo 2: Multiplicar primeiro 3 * 2 = 6"
+    - "Passo 3: 18 / 6 = 3"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Violação da associatividade esquerda-para-direita"
+    - "Erro de sinal"
+    - "Divisão por zero"
+  correctErrorType: "Violação da associatividade esquerda-para-direita"
+  explanationPtBR: "Divisão e multiplicação têm mesma precedência e devem ser resolvidas da esquerda para a direita: (18 / 3) * 2 = 6 * 2 = 12."

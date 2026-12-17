@@ -1,0 +1,29 @@
+lessonId: "l12-ratios-proportions"
+nodeId: "t0-fractions-ratios"
+exercises:
+  - id: "ex-l12-1"
+    promptPtBR: "Se 3 ampolas custam 12 unidades, qual a razão unidades/ampola na forma irredutível?"
+    form: "lowest-terms"
+    hintsPtBR:
+      - "Divida 12 por 3."
+    referenceCases:
+      - userLatex: "4"
+        expectedLatex: "\\frac{12}{3}"
+        shouldPass: true
+      - userLatex: "\\frac{12}{3}"
+        expectedLatex: "4"
+        shouldPass: false
+auditAi:
+  id: "audit-l12-ratios-proportions"
+  promptPtBR: "Uma IA calculou tempo de infusão inversamente proporcional à vazão."
+  aiSteps:
+    - "Passo 1: A 100 mL/h leva 4 h"
+    - "Passo 2: A 200 mL/h (dobro da vazão), monta regra direta: x = 4 * 2"
+    - "Passo 3: Levará 8 h"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Tratamento de grandeza inversa como direta"
+    - "Erro de multiplicação"
+    - "Erro de unidade"
+  correctErrorType: "Tratamento de grandeza inversa como direta"
+  explanationPtBR: "Dobrar a vazão reduz o tempo pela metade (grandezas inversamente proporcionais): 4 / 2 = 2 h."

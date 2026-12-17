@@ -1,0 +1,29 @@
+lessonId: "l13-percentages-change"
+nodeId: "t0-fractions-ratios"
+exercises:
+  - id: "ex-l13-1"
+    promptPtBR: "Expresse 0.25 em porcentagem (use o símbolo %)."
+    form: "percentage"
+    hintsPtBR:
+      - "Multiplique 0.25 por 100 e adicione %."
+    referenceCases:
+      - userLatex: "25%"
+        expectedLatex: "0.25"
+        shouldPass: true
+      - userLatex: "0.25"
+        expectedLatex: "25%"
+        shouldPass: false
+auditAi:
+  id: "audit-l13-percentages-change"
+  promptPtBR: "Uma IA calculou a variação percentual de 80 para 100."
+  aiSteps:
+    - "Passo 1: Diferença = 100 - 80 = 20"
+    - "Passo 2: Divide pelo valor final: 20 / 100 = 0.20"
+    - "Passo 3: Aumento de 20%"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Divisão pelo valor final em vez do inicial"
+    - "Erro de subtração"
+    - "Erro de multiplicação por 100"
+  correctErrorType: "Divisão pelo valor final em vez do inicial"
+  explanationPtBR: "A variação percentual usa o valor inicial como base: 20 / 80 = 0.25 = 25%."

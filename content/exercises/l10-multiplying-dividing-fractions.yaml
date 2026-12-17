@@ -1,0 +1,30 @@
+lessonId: "l10-multiplying-dividing-fractions"
+nodeId: "t0-fractions-ratios"
+exercises:
+  - id: "ex-l10-1"
+    promptPtBR: "Calcule (2/3) * (3/4) na forma irredutível."
+    form: "lowest-terms"
+    hintsPtBR:
+      - "Multiplique numeradores e denominadores: 6/12."
+      - "Simplifique 6/12."
+    referenceCases:
+      - userLatex: "\\frac{1}{2}"
+        expectedLatex: "\\frac{2}{3} \\cdot \\frac{3}{4}"
+        shouldPass: true
+      - userLatex: "\\frac{6}{12}"
+        expectedLatex: "\\frac{1}{2}"
+        shouldPass: false
+auditAi:
+  id: "audit-l10-multiplying-dividing-fractions"
+  promptPtBR: "Uma IA calculou (3/4) / (1/2)."
+  aiSteps:
+    - "Passo 1: Expressão (3/4) / (1/2)"
+    - "Passo 2: Inverte a primeira fração: (4/3) * (1/2)"
+    - "Passo 3: Resultado = 4/6 = 2/3"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Inversão da fração errada na divisão"
+    - "Erro de simplificação"
+    - "Erro de sinal"
+  correctErrorType: "Inversão da fração errada na divisão"
+  explanationPtBR: "Na divisão de frações, inverte-se o divisor (segunda fração): (3/4) * (2/1) = 6/4 = 3/2."

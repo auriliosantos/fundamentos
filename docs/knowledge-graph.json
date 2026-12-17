@@ -1,0 +1,842 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-17",
+  "scope": "Phase 1: fine-grained nodes for Tracks 0-1; coarse nodes for Tracks 2-6",
+  "tracks": [
+    { "id": 0, "slug": "foundations", "title": { "ptBR": "Diagnóstico e Fundações (Pré-Cálculo)", "en": "Diagnostics & Foundations (Pre-Calculus)" } },
+    { "id": 1, "slug": "mathematics", "title": { "ptBR": "Matemática para Computação e Engenharia", "en": "Mathematics for CS & Engineering" } },
+    { "id": 2, "slug": "computer-science", "title": { "ptBR": "Ciência da Computação", "en": "Computer Science" } },
+    { "id": 3, "slug": "physics-chem", "title": { "ptBR": "Física e Química para Eletrônica", "en": "Physics & Chemistry Prerequisites" } },
+    { "id": 4, "slug": "electronics-embedded", "title": { "ptBR": "Eletrônica e Sistemas Embarcados", "en": "Electronics & Embedded Systems" } },
+    { "id": 5, "slug": "biomedical-bridge", "title": { "ptBR": "Ponte Biomédica", "en": "Biomedical Bridge" } },
+    { "id": 6, "slug": "medical-validation", "title": { "ptBR": "Validação de Sistemas Médicos", "en": "Medical-Systems Validation" } },
+    { "id": 7, "slug": "product-design-human-factors", "status": "backlog", "title": { "ptBR": "Produto, Design e Fatores Humanos", "en": "Product, Design & Human Factors" } },
+    { "id": 8, "slug": "ai-ml-medical-systems", "status": "backlog", "title": { "ptBR": "IA/ML para Sistemas Médicos", "en": "AI/ML for Medical Systems" } }
+  ],
+  "nodes": [
+    {
+      "id": "t0-arithmetic-fluency",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 1,
+      "estimatedMinutes": 120,
+      "title": { "ptBR": "Aritmética e Ordem de Operações", "en": "Arithmetic Fluency & Order of Operations" },
+      "prerequisites": [],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Fundamental (EF06MA03)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Resolver e elaborar problemas que envolvam cálculos (mentais ou escritos, exatos ou aproximados) com números naturais, por meio de estratégias variadas, com compreensão dos processos neles envolvidos."
+        }
+      ],
+      "auditFocus": "Identificar erros de precedência de operadores e perda de precisão em expressões numéricas geradas por IA."
+    },
+    {
+      "id": "t0-fractions-ratios",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 1,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Frações, Razões e Porcentagens", "en": "Fractions, Ratios & Percentages" },
+      "prerequisites": ["t0-arithmetic-fluency"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Fundamental (EF06MA07 / EF07MA02)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros e resultado de divisão, identificando frações equivalentes."
+        }
+      ],
+      "auditFocus": "Detectar inversão de denominadores e erros de regra de três ou diluição clínica em cálculos propostos por IA."
+    },
+    {
+      "id": "t0-powers-roots",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 2,
+      "estimatedMinutes": 120,
+      "title": { "ptBR": "Potenciação, Radiciação e Notação Científica", "en": "Powers, Roots & Scientific Notation" },
+      "prerequisites": ["t0-fractions-ratios"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Fundamental (EF08MA02 / EF09MA03)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Resolver e elaborar problemas usando a relação entre potenciação e radiciação, para representar uma raiz como potência de expoente fracionário."
+        }
+      ],
+      "auditFocus": "Encontrar aplicação incorreta de expoentes negativos ou conversão errada de prefixos SI (mV, µA, kHz)."
+    },
+    {
+      "id": "t0-algebraic-expressions",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 2,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Expressões Algébricas e Fatoração", "en": "Algebraic Expressions & Factoring" },
+      "prerequisites": ["t0-powers-roots"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Fundamental (EF08MA06 / EF09MA09)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Compreender os processos de fatoração de expressões algébricas, com base em suas relações com os produtos notáveis, para resolver e elaborar problemas."
+        }
+      ],
+      "auditFocus": "Identificar cancelamentos algébricos ilegais (ex.: cancelar termos em somas) em derivações de IA."
+    },
+    {
+      "id": "t0-linear-equations",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 2,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Equações e Inequações Lineares", "en": "Linear Equations & Inequalities" },
+      "prerequisites": ["t0-algebraic-expressions"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Médio (EM13MAT301)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvem equações lineares simultâneas, usando técnicas algébricas e gráficas."
+        }
+      ],
+      "auditFocus": "Detectar esquecimento da inversão do sinal da desigualdade ao multiplicar ou dividir por número negativo."
+    },
+    {
+      "id": "t0-cartesian-functions",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 2,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Plano Cartesiano e Conceito de Função", "en": "Cartesian Plane & Concept of Function" },
+      "prerequisites": ["t0-linear-equations"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Médio (EM13MAT401)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Converter representações algébricas de funções polinomiais de 1º grau em representações geométricas no plano cartesiano."
+        }
+      ],
+      "auditFocus": "Apontar restrições de domínio ignoradas (divisão por zero ou raiz de negativo) em funções geradas por IA."
+    },
+    {
+      "id": "t0-linear-functions",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 2,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Função Afim", "en": "Linear Functions" },
+      "prerequisites": ["t0-cartesian-functions"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Médio (EM13MAT501)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Investigar relações entre números expressos em tabelas para representá-los no plano cartesiano, reconhecendo quando essa representação é de função polinomial de 1º grau."
+        }
+      ],
+      "auditFocus": "Verificar interpretação incorreta de coeficiente angular (taxa de variação) e intercepto em calibração de sensores."
+    },
+    {
+      "id": "t0-quadratic-functions",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Função Quadrática e Equações do 2º Grau", "en": "Quadratic Functions & Equations" },
+      "prerequisites": ["t0-linear-functions"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Médio (EM13MAT402 / EM13MAT502)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Investigar e estabelecer conjecturas a respeito de situações envolvendo funções polinomiais de 2º grau utilizando representações algébricas e gráficas."
+        }
+      ],
+      "auditFocus": "Identificar erro de sinal no discriminante ou raiz fisicamente inválida aceita sem filtro de domínio."
+    },
+    {
+      "id": "t0-exp-log-functions",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Funções Exponenciais e Logarítmicas", "en": "Exponential & Logarithmic Functions" },
+      "prerequisites": ["t0-quadratic-functions"],
+      "curriculumRefs": [
+        {
+          "source": "BNCC Ensino Médio (EM13MAT304 / EM13MAT403)",
+          "url": "http://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Analisar e resolver situações envolvendo crescimento exponencial e funções logarítmicas."
+        }
+      ],
+      "auditFocus": "Detectar confusão entre log10 e ln ou erro de propriedades logarítmicas em cálculos de decaimento/dB."
+    },
+    {
+      "id": "t0-trigonometry",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 210,
+      "title": { "ptBR": "Trigonometria no Triângulo e no Ciclo", "en": "Triangle & Unit-Circle Trigonometry" },
+      "prerequisites": ["t0-cartesian-functions"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp Pré-Cálculo (IMECC)",
+          "url": "https://www.ime.unicamp.br/~chico/pre-calculo/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Esse curso foi criado para os alunos do ProFIS - Unicamp e contém aulas e exercícios de tópicos de matemática necessários para que se tenha um bom desempenho nos cursos universitários de cálculo."
+        }
+      ],
+      "auditFocus": "Identificar mistura silenciosa entre graus e radianos em código ou fórmulas trigonométricas de IA."
+    },
+    {
+      "id": "t0-complex-numbers",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Números Complexos", "en": "Complex Numbers" },
+      "prerequisites": ["t0-quadratic-functions", "t0-trigonometry"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp Pré-Cálculo (IMECC)",
+          "url": "https://www.ime.unicamp.br/~chico/pre-calculo/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Esse curso foi criado para os alunos do ProFIS - Unicamp e contém aulas e exercícios de tópicos de matemática necessários para que se tenha um bom desempenho nos cursos universitários de cálculo."
+        }
+      ],
+      "auditFocus": "Detectar erro de quadrante no cálculo de fase arg(z) ou sinal errado no conjugado complexo."
+    },
+    {
+      "id": "t0-vectors-2d",
+      "track": 0,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 150,
+      "title": { "ptBR": "Vetores no Plano e Geometria Analítica Básica", "en": "2D Vectors & Basic Analytic Geometry" },
+      "prerequisites": ["t0-trigonometry"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA141",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA141",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Sistemas lineares. Vetores, operações. Bases, sistemas de coordenadas. Distância, norma e ângulo."
+        }
+      ],
+      "auditFocus": "Identificar confusão entre norma euclidiana e soma de componentes ou erro na projeção ortogonal."
+    },
+    {
+      "id": "t1-logic-proofs",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 3,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Lógica Proposicional, Predicados e Técnicas de Prova", "en": "Propositional/Predicate Logic & Proof Techniques" },
+      "prerequisites": ["t0-linear-equations"],
+      "curriculumRefs": [
+        {
+          "source": "USP JúpiterWeb MAC0105",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAC0105",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Discurso matemático: leitura e escrita matemática, a linguagem da lógica e da teoria dos conjuntos."
+        },
+        {
+          "source": "Unicamp DAC MC358",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/mc.html#MC358",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Conceitos básicos de conjuntos e lógica proposicional. Estratégias de prova."
+        },
+        {
+          "source": "UFPE CIn PPC 2024.1 (Lógica para Computação)",
+          "url": "https://drive.google.com/file/d/1931WD8m8MimDtOrrSzdlWB27CdP_wE4f/view?usp=sharing",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Lógica proposicional: Sintaxe e Semântica. Provas por indução sobre conjuntos indutivos. Satisfatibilidade."
+        }
+      ],
+      "auditFocus": "Detectar falácia de negação do antecedente ou confusão entre implicação e recíproca em provas de IA."
+    },
+    {
+      "id": "t1-sets-relations-induction",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Conjuntos, Relações, Funções e Indução Matemática", "en": "Sets, Relations, Functions & Mathematical Induction" },
+      "prerequisites": ["t1-logic-proofs", "t0-cartesian-functions"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MC358",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/mc.html#MC358",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Princípio de Indução Matemática. Relações. Funções."
+        }
+      ],
+      "auditFocus": "Identificar caso-base ausente ou hipótese indutiva circular em demonstrações por indução."
+    },
+    {
+      "id": "t1-combinatorics-recurrences",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Contagem, Somatórios e Recorrências", "en": "Counting, Summations & Recurrences" },
+      "prerequisites": ["t1-sets-relations-induction"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MC358",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/mc.html#MC358",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Somatórios e produtórios. Fundamentos de recorrências. Conceitos Básicos de Contagem."
+        }
+      ],
+      "auditFocus": "Detectar dupla contagem ou erro off-by-one nos limites de somatórios em análise de algoritmos."
+    },
+    {
+      "id": "t1-calc1-limits-continuity",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Limites e Continuidade", "en": "Limits & Continuity" },
+      "prerequisites": ["t0-exp-log-functions", "t0-trigonometry"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA111",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA111",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Intervalos e desigualdades. Funções. Limites. Continuidade."
+        },
+        {
+          "source": "USP JúpiterWeb MAT2453",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT2453",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Funções trigonométricas e exponenciais. Limites, derivadas e aplicações."
+        }
+      ],
+      "auditFocus": "Apontar aplicação indevida da regra de L'Hôpital fora de formas indeterminadas."
+    },
+    {
+      "id": "t1-calc1-derivatives",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Derivadas e Aplicações", "en": "Derivatives & Applications" },
+      "prerequisites": ["t1-calc1-limits-continuity"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA111",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA111",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Derivada e diferencial. Integral. Técnicas de integração."
+        }
+      ],
+      "auditFocus": "Encontrar omissão da regra da cadeia ou ponto crítico classificado sem teste de derivada segunda/sinal."
+    },
+    {
+      "id": "t1-calc1-integrals",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Integrais e Técnicas de Integração", "en": "Integrals & Integration Techniques" },
+      "prerequisites": ["t1-calc1-derivatives"],
+      "curriculumRefs": [
+        {
+          "source": "USP JúpiterWeb MAT0111",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT0111",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Estudo de funções de uma variável, limites, derivadas e integrais."
+        }
+      ],
+      "auditFocus": "Detectar troca de limites de integração ausente em substituição u-du ou integração por partes com sinal invertido."
+    },
+    {
+      "id": "t1-analytic-geo-vectors",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Geometria Analítica e Vetores em R2 e R3", "en": "Analytic Geometry & Vectors in R2/R3" },
+      "prerequisites": ["t0-vectors-2d"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA141",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA141",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Produtos escalar e vetorial. Retas no plano e no espaço. Planos. Posições relativas, interseções, distâncias e ângulos."
+        }
+      ],
+      "auditFocus": "Identificar erro de orientação no produto vetorial ou vetor normal mal extraído da equação do plano."
+    },
+    {
+      "id": "t1-linear-algebra-systems",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Sistemas Lineares, Matrizes e Espaços Vetoriais", "en": "Linear Systems, Matrices & Vector Spaces" },
+      "prerequisites": ["t1-analytic-geo-vectors"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA327",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA327",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Espaços vetoriais reais. Subespaços. Base e dimensão."
+        },
+        {
+          "source": "USP JúpiterWeb MAT3457",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT3457",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "O espaço dos vetores da geometria, V3, dependência linear, base, produto escalar e vetorial. Sistemas de coordenadas, equações da reta."
+        }
+      ],
+      "auditFocus": "Detectar inversão de matriz singular assumida como válida ou erro de ordem na multiplicação matricial."
+    },
+    {
+      "id": "t1-linear-algebra-eigen",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Transformações Lineares, Ortogonalidade e Autovalores", "en": "Linear Transformations, Orthogonality & Eigenvalues" },
+      "prerequisites": ["t1-linear-algebra-systems"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA327",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA327",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Transformações lineares e matrizes. Núcleo e imagem. Projeções. Autovalores e autovetores. Produto interno. Diagonalização."
+        },
+        {
+          "source": "USP JúpiterWeb MAT0222",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT0222",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Somas diretas; espaços quociente. Espaço dual, bidual (dimensão finita); transpostas de transformações."
+        }
+      ],
+      "auditFocus": "Identificar afirmação falsa de que toda matriz quadrada é diagonalizável em R."
+    },
+    {
+      "id": "t1-calc2-multivariable",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Cálculo de Várias Variáveis e Derivadas Parciais", "en": "Multivariable Calculus & Partial Derivatives" },
+      "prerequisites": ["t1-calc1-derivatives", "t1-analytic-geo-vectors"],
+      "curriculumRefs": [
+        {
+          "source": "USP JúpiterWeb MAT2454",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT2454",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Limites e derivadas de funções de duas ou mais variáveis; Teorema de Schwarz; Fórmula de Taylor."
+        }
+      ],
+      "auditFocus": "Detectar erro na matriz Jacobiana ou confusão entre existência de derivadas parciais e diferenciabilidade."
+    },
+    {
+      "id": "t1-calc2-vector-integrals",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Integrais Múltiplas, de Linha, Stokes e Divergência", "en": "Multiple & Line Integrals, Stokes & Divergence" },
+      "prerequisites": ["t1-calc2-multivariable", "t1-calc1-integrals"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA211",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA211",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Integrais múltiplas. Integrais de linha. Teorema da divergência. Teorema de Stokes."
+        },
+        {
+          "source": "USP JúpiterWeb MAT2455",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT2455",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Cálculo integral de funções de duas e três variáveis."
+        }
+      ],
+      "auditFocus": "Identificar omissão do fator Jacobiano em mudança de coordenadas polares/cilíndricas."
+    },
+    {
+      "id": "t1-series-taylor",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Sequências, Séries Numéricas e Séries de Taylor", "en": "Sequences, Series & Taylor Series" },
+      "prerequisites": ["t1-calc1-integrals"],
+      "curriculumRefs": [
+        {
+          "source": "USP JúpiterWeb MAT2456",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAT2456",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Integrais impróprias. Sequências e séries. Convergência. Equações diferenciais."
+        }
+      ],
+      "auditFocus": "Apontar uso de aproximação de Taylor fora do raio de convergência ou truncamento com erro subestimado."
+    },
+    {
+      "id": "t1-odes-laplace",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Equações Diferenciais Ordinárias e Transformada de Laplace", "en": "ODEs & Laplace Transform" },
+      "prerequisites": ["t1-series-taylor", "t1-linear-algebra-eigen", "t0-complex-numbers"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC MA311",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/ma.html#MA311",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Equações diferenciais ordinárias. Transformadas de Laplace. Sistemas de equações de primeira ordem."
+        }
+      ],
+      "auditFocus": "Detectar polo no semiplano direito ignorado em análise de estabilidade ou condição inicial omitida."
+    },
+    {
+      "id": "t1-prob-foundations",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Axiomas de Probabilidade, Bayes e Variáveis Aleatórias", "en": "Probability Axioms, Bayes & Random Variables" },
+      "prerequisites": ["t1-combinatorics-recurrences", "t1-calc1-integrals"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC ME210",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/me.html#ME210",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Espaço de probabilidade. Axiomas de Kolmogorov, propriedades, independência, probabilidade condicional, Teorema de Bayes."
+        }
+      ],
+      "auditFocus": "Identificar falácia da taxa base (confundir sensibilidade P(+|D) com valor preditivo positivo P(D|+)) em testes diagnósticos."
+    },
+    {
+      "id": "t1-prob-distributions-clt",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": { "ptBR": "Distribuições Contínuas, Lei dos Grandes Números e TCL", "en": "Continuous Distributions, LLN & CLT" },
+      "prerequisites": ["t1-prob-foundations"],
+      "curriculumRefs": [
+        {
+          "source": "USP JúpiterWeb MAE0119",
+          "url": "https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis=MAE0119",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "1) Estatística Descritiva uni e bidimensional; 2) Probabilidade; 3) Variáveis aleatórias."
+        }
+      ],
+      "auditFocus": "Detectar suposição falsa de normalidade ou confusão entre variância da população e erro padrão da média."
+    },
+    {
+      "id": "t1-statistical-inference",
+      "track": 1,
+      "granularity": "fine",
+      "difficulty": 5,
+      "estimatedMinutes": 300,
+      "title": { "ptBR": "Estimação, Intervalos de Confiança e Testes de Hipóteses", "en": "Estimation, Confidence Intervals & Hypothesis Testing" },
+      "prerequisites": ["t1-prob-distributions-clt"],
+      "curriculumRefs": [
+        {
+          "source": "Unicamp DAC ME323",
+          "url": "https://www.dac.unicamp.br/sistemas/catalogos/grad/catalogo2026/disciplinas/me.html#ME323",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Introdução à probabilidade. Variáveis aleatórias. Esperança de variável aleatória. Vetor aleatório. Noções de inferência estatística."
+        }
+      ],
+      "auditFocus": "Identificar p-hacking, interpretação errada de p-valor ou ausência de correção para múltiplas comparações em validação clínica."
+    },
+    {
+      "id": "t2-programming-fundamentals",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 3,
+      "estimatedMinutes": 60,
+      "title": { "ptBR": "Fundamentos de Programação", "en": "Programming Fundamentals" },
+      "prerequisites": ["t1-logic-proofs"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar efeitos colaterais ocultos, bugs de borda e tipagem insegura em código gerado por IA."
+    },
+    {
+      "id": "t2-algorithms-complexity",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 120,
+      "title": { "ptBR": "Algoritmos, Estruturas de Dados e Análise Assintótica", "en": "Algorithms, Data Structures & Asymptotic Analysis" },
+      "prerequisites": ["t2-programming-fundamentals", "t1-combinatorics-recurrences"],
+      "curriculumRefs": [],
+      "auditFocus": "Refutar alegação incorreta de complexidade Big-O/Theta ou invariante de laço quebrada."
+    },
+    {
+      "id": "t2-software-architecture-testing",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Arquitetura de Software, Padrões e Verificação", "en": "Software Architecture, Patterns & Testing" },
+      "prerequisites": ["t2-algorithms-complexity"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar testes frágeis/tautológicos ou acoplamento indevido em arquitetura sugerida por IA."
+    },
+    {
+      "id": "t2-databases-theory",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Teoria de Bancos de Dados, Álgebra Relacional e Transações", "en": "Database Theory, Relational Algebra & Transactions" },
+      "prerequisites": ["t1-sets-relations-induction", "t2-programming-fundamentals"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar violações de normalização, condições de corrida em transações ou índices ineficazes em SQL de IA."
+    },
+    {
+      "id": "t2-comp-arch-os-networks",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 120,
+      "title": { "ptBR": "Arquitetura de Computadores, Sistemas Operacionais e Redes", "en": "Computer Architecture, OS & Networks" },
+      "prerequisites": ["t2-algorithms-complexity"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar deadlocks, vazamentos de memória ou premissas incorretas de concorrência/rede."
+    },
+    {
+      "id": "t2-theory-of-computation",
+      "track": 2,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 60,
+      "title": { "ptBR": "Teoria da Computação (Autômatos e Decidibilidade)", "en": "Theory of Computation" },
+      "prerequisites": ["t2-algorithms-complexity"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar regex/máquina de estados incapaz de reconhecer a linguagem especificada."
+    },
+    {
+      "id": "t3-mechanics-essentials",
+      "track": 3,
+      "granularity": "coarse",
+      "difficulty": 3,
+      "estimatedMinutes": 60,
+      "title": { "ptBR": "Mecânica Essencial para Engenharia", "en": "Essential Mechanics" },
+      "prerequisites": ["t1-calc1-derivatives", "t1-analytic-geo-vectors"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar inconsistência dimensional ou conservação de energia aplicada em sistema não conservativo."
+    },
+    {
+      "id": "t3-electricity-magnetism",
+      "track": 3,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Eletricidade e Magnetismo", "en": "Electricity & Magnetism" },
+      "prerequisites": ["t3-mechanics-essentials", "t1-calc2-vector-integrals"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar erro de lei de Lenz, polaridade ou acoplamento indutivo negligenciado."
+    },
+    {
+      "id": "t3-waves-semiconductors",
+      "track": 3,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 60,
+      "title": { "ptBR": "Ondas e Fundamentos de Semicondutores", "en": "Waves & Semiconductor Basics" },
+      "prerequisites": ["t3-electricity-magnetism"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar erro de banda proibida, polarização de junção PN ou relação frequência/comprimento de onda."
+    },
+    {
+      "id": "t4-circuit-analysis",
+      "track": 4,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Análise de Circuitos I e II", "en": "Circuit Analysis I & II" },
+      "prerequisites": ["t3-electricity-magnetism", "t1-odes-laplace"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar erro em equações nodais, impedância complexa ou violação de limites de dissipação."
+    },
+    {
+      "id": "t4-signals-systems-dsp",
+      "track": 4,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Sinais, Sistemas, DSP e Controle", "en": "Signals & Systems, DSP & Control" },
+      "prerequisites": ["t4-circuit-analysis", "t1-odes-laplace"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar aliasing por violação de Nyquist ou filtro digital instável gerado por IA."
+    },
+    {
+      "id": "t4-analog-digital-electronics",
+      "track": 4,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Eletrônica Analógica, Digital e Instrumentação", "en": "Analog, Digital Electronics & Instrumentation" },
+      "prerequisites": ["t4-circuit-analysis", "t3-waves-semiconductors"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar saturação de amp-op, erro de CMRR ou violação de setup/hold em lógica digital."
+    },
+    {
+      "id": "t4-embedded-rtos-buses",
+      "track": 4,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 120,
+      "title": { "ptBR": "Microcontroladores, C/C++ Embarcado, RTOS e Barramentos", "en": "MCUs, Embedded C/C++, RTOS & Buses" },
+      "prerequisites": ["t4-analog-digital-electronics", "t2-comp-arch-os-networks"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar ausência de volatile, bloqueio em ISR, inversão de prioridade ou erro de timing I2C/SPI."
+    },
+    {
+      "id": "t4-pcb-power-emc",
+      "track": 4,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "PCB em KiCad, Potência e EMC", "en": "KiCad PCB, Power & EMC Basics" },
+      "prerequisites": ["t4-analog-digital-electronics"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar falhas de isolamento/distância de escoamento, plano de terra partido ou laço de retorno ruidoso."
+    },
+    {
+      "id": "t5-biosignals-physiology",
+      "track": 5,
+      "granularity": "coarse",
+      "difficulty": 4,
+      "estimatedMinutes": 60,
+      "title": { "ptBR": "Fisiologia para Biossinais (ECG, SpO2, EEG, PA)", "en": "Physiology for Biosignals" },
+      "prerequisites": ["t4-signals-systems-dsp"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar largura de banda inadequada ou filtragem que distorce complexo QRS/onda de pulso."
+    },
+    {
+      "id": "t5-biomedical-instrumentation-safety",
+      "track": 5,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "Instrumentação Biomédica e Segurança Elétrica do Paciente", "en": "Biomedical Instrumentation & Patient Electrical Safety" },
+      "prerequisites": ["t5-biosignals-physiology", "t4-pcb-power-emc"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar corrente de fuga acima do limite seguro ou ausência de barreira de isolamento galvânico."
+    },
+    {
+      "id": "t6-medical-standards-samd",
+      "track": 6,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "IEC 62304, ISO 14971, ISO 13485 e ANVISA RDC 657/2022", "en": "IEC 62304, ISO 14971, ISO 13485 & ANVISA RDC 657/2022" },
+      "prerequisites": ["t2-software-architecture-testing", "t1-statistical-inference"],
+      "curriculumRefs": [],
+      "auditFocus": "Auditar classificação de risco de SaMD (Classe A/B/C) e rastreabilidade de requisitos/testes gerada por IA."
+    },
+    {
+      "id": "t6-medical-hardware-security-usability",
+      "track": 6,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 90,
+      "title": { "ptBR": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 e ANVISA RDC 751/2022", "en": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 & ANVISA RDC 751/2022" },
+      "prerequisites": ["t5-biomedical-instrumentation-safety", "t4-embedded-rtos-buses"],
+      "curriculumRefs": [],
+      "auditFocus": "Identificar lacunas de segurança elétrica, usabilidade (erro de uso) ou cibersegurança em dossiê técnico de IA."
+    },
+    {
+      "id": "t6-capstone-audit",
+      "track": 6,
+      "granularity": "coarse",
+      "difficulty": 5,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Projeto Integrador de Auditoria em Sistemas Médicos", "en": "Medical Systems Audit Capstone" },
+      "prerequisites": ["t6-medical-standards-samd", "t6-medical-hardware-security-usability"],
+      "curriculumRefs": [],
+      "auditFocus": "Auditoria ponta a ponta de um sistema médico completo (hardware + firmware + software + documentação regulatória) gerado por IA."
+    },
+    {
+      "id": "t7-design-thinking-user-research",
+      "track": 7,
+      "granularity": "coarse",
+      "status": "backlog",
+      "difficulty": 3,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Design Thinking, Pesquisa com Usuários e Equipe Clínica", "en": "Design Thinking, User Research & Clinical Staff Collaboration" },
+      "prerequisites": ["t2-software-architecture-testing"],
+      "curriculumRefs": [],
+      "auditFocus": "Avaliar estudo de caso de entrevista/observação clínica com rubrica de autoavaliação (sem correção por LLM)."
+    },
+    {
+      "id": "t7-requirements-technical-writing",
+      "track": 7,
+      "granularity": "coarse",
+      "status": "backlog",
+      "difficulty": 4,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Elicitação de Requisitos e Escrita Técnica", "en": "Requirements Elicitation & Technical Writing" },
+      "prerequisites": ["t7-design-thinking-user-research"],
+      "curriculumRefs": [],
+      "auditFocus": "Auditar qualidade e testabilidade de requisitos usando rubrica de autoavaliação e gabarito comentado."
+    },
+    {
+      "id": "t7-risk-communication-human-factors",
+      "track": 7,
+      "granularity": "coarse",
+      "status": "backlog",
+      "difficulty": 4,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Comunicação de Risco e Fatores Humanos", "en": "Risk Communication & Human Factors" },
+      "prerequisites": ["t7-requirements-technical-writing"],
+      "curriculumRefs": [],
+      "auditFocus": "Analisar estudo de caso de erro de uso clínico e comunicação de risco com rubrica de autoavaliação."
+    },
+    {
+      "id": "t8-ml-evaluation-imbalanced",
+      "track": 8,
+      "granularity": "coarse",
+      "status": "backlog",
+      "supportsTestOut": true,
+      "difficulty": 4,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Métricas para Dados Clínicos Desbalanceados e Data Leakage", "en": "Evaluation Metrics for Imbalanced Clinical Data & Data Leakage" },
+      "prerequisites": ["t1-statistical-inference", "t2-algorithms-complexity"],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar vazamento de dados (patient-level split ausente) e uso enganoso de acurácia em classes clínicas raras."
+    },
+    {
+      "id": "t8-ml-calibration-shift-fairness",
+      "track": 8,
+      "granularity": "coarse",
+      "status": "backlog",
+      "supportsTestOut": true,
+      "difficulty": 5,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Calibração, Dataset Shift e Viés/Equidade", "en": "Calibration, Dataset Shift & Bias/Fairness" },
+      "prerequisites": ["t8-ml-evaluation-imbalanced"],
+      "curriculumRefs": [],
+      "auditFocus": "Auditar curvas de calibração, degradação por mudança de hospital/equipamento (dataset shift) e disparidades entre subgrupos."
+    },
+    {
+      "id": "t8-ml-clinical-validation-samd",
+      "track": 8,
+      "granularity": "coarse",
+      "status": "backlog",
+      "supportsTestOut": true,
+      "difficulty": 5,
+      "estimatedMinutes": 180,
+      "title": { "ptBR": "Validação Clínica e Expectativas Regulatórias para SaMD com ML", "en": "Clinical Validation & Regulatory Expectations for ML-based SaMD" },
+      "prerequisites": ["t8-ml-calibration-shift-fairness", "t6-medical-standards-samd"],
+      "curriculumRefs": [],
+      "auditFocus": "Auditar plano de validação clínica e documentação regulatória (ANVISA/IEC) para modelo de ML médico proposto por IA."
+    }
+  ]
+}

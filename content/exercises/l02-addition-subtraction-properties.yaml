@@ -1,0 +1,30 @@
+lessonId: "l02-addition-subtraction-properties"
+nodeId: "t0-arithmetic-fluency"
+exercises:
+  - id: "ex-l02-1"
+    promptPtBR: "Simplifique a expressão 15 - (8 - 3)."
+    form: "simplified"
+    hintsPtBR:
+      - "Resolva primeiro os parênteses: 8 - 3 = 5."
+      - "Subtraia 5 de 15."
+    referenceCases:
+      - userLatex: "10"
+        expectedLatex: "15 - (8 - 3)"
+        shouldPass: true
+      - userLatex: "4"
+        expectedLatex: "15 - (8 - 3)"
+        shouldPass: false
+auditAi:
+  id: "audit-l02-addition-subtraction-properties"
+  promptPtBR: "Uma IA simplificou 20 - (7 + 3) passo a passo."
+  aiSteps:
+    - "Passo 1: Expressão original 20 - (7 + 3)"
+    - "Passo 2: Removendo parênteses: 20 - 7 + 3"
+    - "Passo 3: 13 + 3 = 16"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Sinal negativo não distribuído nos parênteses"
+    - "Erro de soma"
+    - "Divisão por zero"
+  correctErrorType: "Sinal negativo não distribuído nos parênteses"
+  explanationPtBR: "O sinal de menos aplica-se a todo o parêntese: 20 - (7 + 3) = 20 - 7 - 3 = 10."

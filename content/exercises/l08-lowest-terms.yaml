@@ -1,0 +1,32 @@
+lessonId: "l08-lowest-terms"
+nodeId: "t0-fractions-ratios"
+exercises:
+  - id: "ex-l08-1"
+    promptPtBR: "Simplifique 6/8 para a forma irredutível."
+    form: "lowest-terms"
+    hintsPtBR:
+      - "Divida 6 e 8 por 2."
+    referenceCases:
+      - userLatex: "\\frac{3}{4}"
+        expectedLatex: "\\frac{6}{8}"
+        shouldPass: true
+      - userLatex: "\\frac{6}{8}"
+        expectedLatex: "\\frac{3}{4}"
+        shouldPass: false
+      - userLatex: "0.75"
+        expectedLatex: "\\frac{3}{4}"
+        shouldPass: false
+auditAi:
+  id: "audit-l08-lowest-terms"
+  promptPtBR: "Uma IA simplificou (4 + 2) / 4."
+  aiSteps:
+    - "Passo 1: Expressão (4 + 2) / 4"
+    - "Passo 2: Cancela o 4 de cima com o 4 de baixo"
+    - "Passo 3: Resultado = 2"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Cancelamento ilegal de parcela em soma"
+    - "Erro de MDC"
+    - "Erro de sinal"
+  correctErrorType: "Cancelamento ilegal de parcela em soma"
+  explanationPtBR: "Só é válido cancelar fatores comuns de um produto, nunca parcelas de uma soma: (4+2)/4 = 6/4 = 3/2."
