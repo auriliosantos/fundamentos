@@ -1,0 +1,28 @@
+lessonId: "l64-circuit-analysis"
+nodeId: "t4-circuit-analysis"
+exercises:
+  - id: "ex-l64-1"
+    promptPtBR: "Calcule a resistência equivalente (em Ω) de dois resistores de 6 Ω e 3 Ω em paralelo."
+    form: "equivalent"
+    hintsPtBR:
+      - "Use R_eq = (R1 * R2) / (R1 + R2)."
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: "9"
+        expectedLatex: "2"
+        shouldPass: false
+auditAi:
+  id: "audit-l64-circuit-analysis"
+  promptPtBR: "Uma IA calculou a resistência equivalente de dois resistores de 10 Ω em paralelo."
+  aiSteps:
+    - "Passo 1: Identifica R1 = 10 Ω e R2 = 10 Ω em paralelo"
+    - "Passo 2: Soma diretamente e conclui R_eq = 10 + 10 = 20 Ω"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Aplicou fórmula de série (R1 + R2) em resistores em paralelo"
+    - "Inconsistência dimensional"
+    - "Erro de Nyquist"
+  correctErrorType: "Aplicou fórmula de série (R1 + R2) em resistores em paralelo"
+  explanationPtBR: "Dois resistores iguais de 10 Ω em paralelo resultam em R_eq = 10 / 2 = 5 Ω, não 20 Ω."

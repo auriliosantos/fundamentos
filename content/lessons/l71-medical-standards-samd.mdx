@@ -1,0 +1,39 @@
+---
+id: l71-medical-standards-samd
+nodeId: t6-medical-standards-samd
+order: 71
+
+status: draft
+title:
+  ptBR: "Ciclo de vida de SaMD, gestão de risco e qualidade (IEC 62304 / ISO 14971 / ANVISA RDC 657)"
+  en: "SaMD Lifecycle, Risk Management & QMS (IEC 62304 / ISO 14971 / ANVISA RDC 657)"
+estimatedMinutes: 25
+visual: area-model
+sources:
+  - ref: "ANVISA RDC 657/2022"
+    section: "ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts"
+exerciseFile: "l71-medical-standards-samd.yaml"
+---
+
+## 1. Intuição (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+Um software médico (SaMD) que calcula dosagem de insulina ou aciona alarmes críticos não pode ser liberado apenas com "testes manuais informais": exige classificação de risco, rastreabilidade bidirecional e controle de mudanças.
+
+## 2. Visual Interativo (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+A matriz de risco (Probabilidade × Severidade) particiona cenários perigosos em regiões aceitáveis ou inaceitáveis, exigindo controles de risco verificáveis.
+
+## 3. Definição Formal (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+- **Classes de segurança de software (IEC 62304)**: Classe A (nenhuma lesão possível), Classe B (lesão não grave), Classe C (morte ou lesão grave possível).
+- **Gestão de risco (ISO 14971)**: identificar perigos, estimar risco, implementar controles (segurança inerente > proteção > informação) e verificar eficácia.
+- **SaMD (ANVISA RDC 657/2022)**: exige dossiê de verificação/validação clínica e controle de versão rastreável.
+
+## 4. Exemplo Resolvido (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+Se um módulo de software de bomba de infusão pode causar sobredosagem fatal sem barreira independente de hardware, sua classe é **C**, exigindo verificação de unidade, integração, sistema e rastreabilidade completa.
+
+## 5. Prática Auto-Corrigida (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+Calcule níveis de risco em matrizes quantitativas e contagens de rastreabilidade.
+
+## 6. Audit the AI (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+Audite uma classificação de SaMD gerada por IA que rebaixou um módulo crítico para Classe A ignorando o pior cenário de dano.
+
+## 7. Recap (*ANVISA RDC 657/2022 & IEC 62304 / ISO 14971 Concepts*)
+A classificação de segurança considera o dano máximo possível antes de controles externos ausentes, e cada requisito de risco deve ter teste de verificação rastreável.

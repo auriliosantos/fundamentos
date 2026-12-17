@@ -1,0 +1,39 @@
+---
+id: l41-combinatorics-recurrences
+nodeId: t1-combinatorics-recurrences
+order: 41
+
+status: draft
+title:
+  ptBR: "Combinatória, recorrências e análise assintótica"
+  en: "Combinatorics, Recurrences & Asymptotic Analysis"
+estimatedMinutes: 22
+visual: area-model
+sources:
+  - ref: "UFPE CIn / MIT 6.042J"
+    section: "MIT 6.042J §14–15"
+exerciseFile: "l41-combinatorics-recurrences.yaml"
+---
+
+## 1. Intuição (*MIT 6.042J §14–15*)
+Contar combinações possíveis de chaves, rotas ou casos de teste — e resolver recorrências como `T(n) = 2T(n/2) + n` — é a base da análise de algoritmos.
+
+## 2. Visual Interativo (*MIT 6.042J §14–15*)
+O princípio multiplicativo funciona como um produto cartesiano: `p` escolhas na primeira etapa e `q` na segunda formam `p · q` pares.
+
+## 3. Definição Formal (*MIT 6.042J §14–15*)
+- **Permutação simples**: `P(n, k) = n! / (n - k)!` (ordem importa).
+- **Combinação simples**: `C(n, k) = n! / (k!(n - k)!)` (ordem não importa).
+- Pelo **Teorema Mestre**, `T(n) = 2T(n/2) + Θ(n)` resolve para `Θ(n log n)`.
+
+## 4. Exemplo Resolvido (*MIT 6.042J §14–15*)
+De quantas formas escolher 2 sensores dentre 6 distintos (sem ordem)? `C(6, 2) = (6 · 5) / 2 = 15`.
+
+## 5. Prática Auto-Corrigida (*MIT 6.042J §14–15*)
+Calcule combinações e termos de relações de recorrência.
+
+## 6. Audit the AI (*MIT 6.042J §14–15*)
+Audite um cálculo combinatório gerado por IA onde houve dupla contagem por ignorar a ordem.
+
+## 7. Recap (*MIT 6.042J §14–15*)
+Pergunte sempre se a ordem importa (`P(n, k)`) ou não (`C(n, k)`), e em recorrências verifique a base `n = 1`.

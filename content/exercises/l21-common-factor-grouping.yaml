@@ -1,0 +1,44 @@
+lessonId: l21-common-factor-grouping
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l21-1
+    promptPtBR: "Fatore colocando o máximo divisor comum em evidência: 6x + 9."
+    form: factored
+    hintsPtBR:
+      - O máximo divisor comum entre 6 e 9 é 3.
+    referenceCases:
+      - userLatex: 3(2x + 3)
+        expectedLatex: 6x + 9
+        shouldPass: true
+      - userLatex: 6x + 9
+        expectedLatex: 3(2x + 3)
+        shouldPass: false
+    objectiveId: obj-l21-1
+  - id: ex-l21-2
+    promptPtBR: "Fatore a expressão: x^2 + 4x."
+    form: factored
+    hintsPtBR:
+      - Ambos os termos contêm o fator comum x.
+    referenceCases:
+      - userLatex: x(x + 4)
+        expectedLatex: x^2 + 4x
+        shouldPass: true
+      - userLatex: x^2 + 4x
+        expectedLatex: x(x + 4)
+        shouldPass: false
+    objectiveId: obj-l21-2
+auditAi:
+  id: audit-l21-common-factor-grouping
+  promptPtBR: Uma IA fatorou 4x + 8.
+  aiSteps:
+    - "Passo 1: Expressão 4x + 8"
+    - "Passo 2: Identifica o fator comum 4"
+    - "Passo 3: Escreve 4(x + 8)"
+  faultyStepIndex: 2
+  errorTypes:
+    - Não dividiu todos os termos pelo fator comum
+    - Erro de sinal
+    - Fatoração de soma de quadrados
+  correctErrorType: Não dividiu todos os termos pelo fator comum
+  explanationPtBR: "Ao colocar 4 em evidência, o segundo termo também deve ser
+    dividido por 4: 4x + 8 = 4(x + 2)."

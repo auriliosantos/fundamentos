@@ -1,0 +1,28 @@
+lessonId: "l48-odes-laplace"
+nodeId: "t1-odes-laplace"
+exercises:
+  - id: "ex-l48-1"
+    promptPtBR: "Para a EDO y' + 4y = 0 com y(0) = 10, qual o valor de y(0)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "A condição inicial já fornece y(0) = 10."
+    referenceCases:
+      - userLatex: "10"
+        expectedLatex: "10"
+        shouldPass: true
+      - userLatex: "-4"
+        expectedLatex: "10"
+        shouldPass: false
+auditAi:
+  id: "audit-l48-odes-laplace"
+  promptPtBR: "Uma IA analisou a estabilidade de um sistema com polos em s = -3 e s = +2."
+  aiSteps:
+    - "Passo 1: Verifica que o polo s = -3 está no semiplano esquerdo"
+    - "Passo 2: Conclui que o sistema é estável porque possui um polo negativo"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Ignorou polo no semiplano direito (s = +2) que torna o sistema instável"
+    - "Omitiu o fator jacobiano"
+    - "Inverteu F(b) - F(a)"
+  correctErrorType: "Ignorou polo no semiplano direito (s = +2) que torna o sistema instável"
+  explanationPtBR: "Para ser estável, TODOS os polos devem ter Re(s) < 0; a presença de s = +2 gera crescimento exponencial e^2t (instável)."

@@ -1,0 +1,28 @@
+lessonId: "l57-software-architecture-testing"
+nodeId: "t2-software-architecture-testing"
+exercises:
+  - id: "ex-l57-1"
+    promptPtBR: "Para testar 3 parâmetros independentes com 2 valores de fronteira cada (combinação cartesiana), quantos casos existem?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule 2 * 2 * 2 = 2^3."
+    referenceCases:
+      - userLatex: "8"
+        expectedLatex: "8"
+        shouldPass: true
+      - userLatex: "6"
+        expectedLatex: "8"
+        shouldPass: false
+auditAi:
+  id: "audit-l57-software-architecture-testing"
+  promptPtBR: "Uma IA gerou um teste unitário para `calculateDose(weight)`."
+  aiSteps:
+    - "Passo 1: Cria um mock que substitui `calculateDose` retornando 50"
+    - "Passo 2: Executa `expect(calculateDose(10)).toBe(50)` e declara o módulo validado"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Mockou a própria função sob teste (teste tautológico)"
+    - "Erro off-by-one"
+    - "Deadlock em mutex"
+  correctErrorType: "Mockou a própria função sob teste (teste tautológico)"
+  explanationPtBR: "Mockar a função sob teste impede qualquer verificação da implementação real; o teste sempre passa mesmo se a função estiver quebrada."

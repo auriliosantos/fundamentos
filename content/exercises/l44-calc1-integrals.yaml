@@ -1,0 +1,28 @@
+lessonId: "l44-calc1-integrals"
+nodeId: "t1-calc1-integrals"
+exercises:
+  - id: "ex-l44-1"
+    promptPtBR: "Calcule a integral definida \\int_0^3 x^2 dx."
+    form: "equivalent"
+    hintsPtBR:
+      - "A antiderivada de x^2 é x^3 / 3; avalie de 0 a 3."
+    referenceCases:
+      - userLatex: "9"
+        expectedLatex: "9"
+        shouldPass: true
+      - userLatex: "27"
+        expectedLatex: "9"
+        shouldPass: false
+auditAi:
+  id: "audit-l44-calc1-integrals"
+  promptPtBR: "Uma IA calculou \\int_1^2 2x dx."
+  aiSteps:
+    - "Passo 1: Encontra antiderivada F(x) = x^2"
+    - "Passo 2: Calcula F(1) - F(2) = 1 - 4 = -3"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Inverteu F(b) - F(a) para F(a) - F(b)"
+    - "Esqueceu a regra da cadeia"
+    - "Dividiu por zero"
+  correctErrorType: "Inverteu F(b) - F(a) para F(a) - F(b)"
+  explanationPtBR: "Pelo Teorema Fundamental do Cálculo, a integral definida é F(2) - F(1) = 4 - 1 = 3."

@@ -1,0 +1,45 @@
+lessonId: l32-parabola-vertex-modeling
+nodeId: t0-quadratic-functions
+exercises:
+  - id: ex-l32-1
+    promptPtBR: Calcule a abscissa x_v do vértice de f(x) = 2x^2 - 12x + 7.
+    form: equivalent
+    hintsPtBR:
+      - Use x_v = -b / (2a) com a = 2 e b = -12.
+    referenceCases:
+      - userLatex: "3"
+        expectedLatex: "3"
+        shouldPass: true
+      - userLatex: "-3"
+        expectedLatex: "3"
+        shouldPass: false
+    objectiveId: obj-l32-1
+  - id: ex-l32-2
+    promptPtBR: Qual o valor máximo de f(x) = -x^2 + 6x - 5?
+    form: equivalent
+    hintsPtBR:
+      - Encontre x_v = 3 e calcule f(3).
+    referenceCases:
+      - userLatex: "4"
+        expectedLatex: "4"
+        shouldPass: true
+      - userLatex: "3"
+        expectedLatex: "4"
+        shouldPass: false
+    objectiveId: obj-l32-2
+auditAi:
+  id: audit-l32-parabola-vertex-modeling
+  promptPtBR: Uma IA resolveu t^2 - 2t - 8 = 0 para encontrar o instante t >= 0 em
+    que uma concentração zera.
+  aiSteps:
+    - "Passo 1: Fatora (t - 4)(t + 2) = 0"
+    - "Passo 2: Retorna ambas as respostas t = 4 s e t = -2 s como instantes
+      válidos do experimento"
+  faultyStepIndex: 1
+  errorTypes:
+    - Aceitou raiz fisicamente inválida fora do domínio t >= 0
+    - Erro de fatoração
+    - Erro de sinal no discriminante
+  correctErrorType: Aceitou raiz fisicamente inválida fora do domínio t >= 0
+  explanationPtBR: Embora t = -2 seja raiz algébrica, o domínio físico exige t >=
+    0; apenas t = 4 s é válida.

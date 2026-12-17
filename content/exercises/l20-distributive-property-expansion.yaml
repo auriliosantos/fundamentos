@@ -1,0 +1,51 @@
+lessonId: l20-distributive-property-expansion
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l20-1
+    promptPtBR: "Expanda a expressão: 3(x + 4)."
+    form: expanded
+    hintsPtBR:
+      - Multiplique 3 por x e também por 4.
+    referenceCases:
+      - userLatex: 3x + 12
+        expectedLatex: 3(x + 4)
+        shouldPass: true
+      - userLatex: 3(x + 4)
+        expectedLatex: 3x + 12
+        shouldPass: false
+      - userLatex: 3x + 4
+        expectedLatex: 3(x + 4)
+        shouldPass: false
+    objectiveId: obj-l20-1
+  - id: ex-l20-2
+    promptPtBR: "Expanda o produto: (x + 2)(x + 3)."
+    form: expanded
+    hintsPtBR:
+      - "Aplique a distributiva: x(x + 3) + 2(x + 3) e reduza os termos
+        semelhantes."
+    referenceCases:
+      - userLatex: x^2 + 5x + 6
+        expectedLatex: (x + 2)(x + 3)
+        shouldPass: true
+      - userLatex: (x + 2)(x + 3)
+        expectedLatex: x^2 + 5x + 6
+        shouldPass: false
+      - userLatex: x^2 + 6
+        expectedLatex: (x + 2)(x + 3)
+        shouldPass: false
+    objectiveId: obj-l20-2
+auditAi:
+  id: audit-l20-distributive-property-expansion
+  promptPtBR: Uma IA expandiu -2(x - 3) + 5.
+  aiSteps:
+    - "Passo 1: Expressão inicial -2(x - 3) + 5"
+    - "Passo 2: Aplica a distributiva: -2x - 6 + 5"
+    - "Passo 3: Reduz constantes: -2x - 1"
+  faultyStepIndex: 1
+  errorTypes:
+    - Erro de sinal ao distribuir coeficiente negativo
+    - Esqueceu de multiplicar o primeiro termo
+    - Cancelamento ilegal
+  correctErrorType: Erro de sinal ao distribuir coeficiente negativo
+  explanationPtBR: Ao multiplicar -2 por -3, o resultado é +6, não -6. A expressão
+    correta é -2x + 6 + 5 = -2x + 11.

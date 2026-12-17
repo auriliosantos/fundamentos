@@ -1,0 +1,44 @@
+lessonId: l26-linear-inequalities-intervals
+nodeId: t0-linear-equations
+exercises:
+  - id: ex-l26-1
+    promptPtBR: Resolva a inequação -2x + 6 <= 14 em termos de x.
+    form: inequality
+    hintsPtBR:
+      - Subtraia 6 dos dois lados e, ao dividir por -2, inverta o sinal <= para
+        >=.
+    referenceCases:
+      - userLatex: x >= -4
+        expectedLatex: x >= -4
+        shouldPass: true
+      - userLatex: x <= -4
+        expectedLatex: x >= -4
+        shouldPass: false
+    objectiveId: obj-l26-1
+  - id: ex-l26-2
+    promptPtBR: Escreva o conjunto solução de x > 3 em notação de intervalo.
+    form: interval
+    hintsPtBR:
+      - Extremo aberto usa parênteses e infinito sempre usa parênteses.
+    referenceCases:
+      - userLatex: (3, \infty)
+        expectedLatex: (3, \infty)
+        shouldPass: true
+      - userLatex: "[3, \\infty)"
+        expectedLatex: (3, \infty)
+        shouldPass: false
+    objectiveId: obj-l26-2
+auditAi:
+  id: audit-l26-linear-inequalities-intervals
+  promptPtBR: Uma IA resolveu -3x < 12.
+  aiSteps:
+    - "Passo 1: Inequação inicial -3x < 12"
+    - "Passo 2: Divide ambos os lados por -3: x < -4"
+  faultyStepIndex: 1
+  errorTypes:
+    - Esqueceu de inverter o sinal da desigualdade ao dividir por negativo
+    - Erro de aritmética na divisão
+    - Notação de intervalo inválida
+  correctErrorType: Esqueceu de inverter o sinal da desigualdade ao dividir por negativo
+  explanationPtBR: Ao dividir -3x < 12 por -3, o sinal < deve ser invertido para
+    >, resultando em x > -4.

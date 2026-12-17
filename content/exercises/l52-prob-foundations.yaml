@@ -1,0 +1,28 @@
+lessonId: "l52-prob-foundations"
+nodeId: "t1-prob-foundations"
+exercises:
+  - id: "ex-l52-1"
+    promptPtBR: "Se P(A ∩ B) = 0.15 e P(B) = 0.5, calcule a probabilidade condicional P(A | B) em fração irredutível."
+    form: "lowest-terms"
+    hintsPtBR:
+      - "Use P(A | B) = P(A ∩ B) / P(B) = 0.15 / 0.5 = 3/10."
+    referenceCases:
+      - userLatex: "\\frac{3}{10}"
+        expectedLatex: "\\frac{3}{10}"
+        shouldPass: true
+      - userLatex: "\\frac{1}{2}"
+        expectedLatex: "\\frac{3}{10}"
+        shouldPass: false
+auditAi:
+  id: "audit-l52-prob-foundations"
+  promptPtBR: "Uma IA avaliou um exame com sensibilidade P(+ | D) = 0.95 para uma doença rara (prevalência 0.1%)."
+  aiSteps:
+    - "Passo 1: Lê P(+ | D) = 0.95"
+    - "Passo 2: Conclui que um paciente com teste positivo tem 95% de chance de ter a doença"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Confundiu P(+ | D) com P(D | +) ignorando a taxa-base (prior)"
+    - "Errou o cálculo do determinante"
+    - "Omitiu o fator jacobiano"
+  correctErrorType: "Confundiu P(+ | D) com P(D | +) ignorando a taxa-base (prior)"
+  explanationPtBR: "P(D | +) depende da prevalência P(D) e da taxa de falsos positivos via Teorema de Bayes; com P(D) = 0.001, P(D | +) pode ser muito menor que 95%."

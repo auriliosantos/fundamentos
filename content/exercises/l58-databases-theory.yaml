@@ -1,0 +1,28 @@
+lessonId: "l58-databases-theory"
+nodeId: "t2-databases-theory"
+exercises:
+  - id: "ex-l58-1"
+    promptPtBR: "Em uma árvore B+ de ordem (fator de ramificação) 100 com 3 níveis completos de folhas, até quantas chaves (100^3) ela indexa?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule 100^3."
+    referenceCases:
+      - userLatex: "1000000"
+        expectedLatex: "1000000"
+        shouldPass: true
+      - userLatex: "300"
+        expectedLatex: "1000000"
+        shouldPass: false
+auditAi:
+  id: "audit-l58-databases-theory"
+  promptPtBR: "Uma IA escreveu `db.query(\"SELECT * FROM patients WHERE id = \" + userInput)`."
+  aiSteps:
+    - "Passo 1: Concatena diretamente userInput na string SQL"
+    - "Passo 2: Executa a consulta no banco"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Vulnerabilidade de SQL Injection por falta de consulta parametrizada"
+    - "Erro off-by-one"
+    - "Deadlock em mutex"
+  correctErrorType: "Vulnerabilidade de SQL Injection por falta de consulta parametrizada"
+  explanationPtBR: "Concatenar entrada do usuário diretamente no SQL permite injeção de comandos arbitrários; use placeholders parametrizados."

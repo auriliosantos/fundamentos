@@ -1,0 +1,46 @@
+lessonId: l29-affine-function-slope
+nodeId: t0-linear-functions
+exercises:
+  - id: ex-l29-1
+    promptPtBR: Calcule o coeficiente angular da reta que passa por (2, 3) e (6, 11).
+    form: equivalent
+    hintsPtBR:
+      - Calcule a = (11 - 3) / (6 - 2).
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: 8/4
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: 1/2
+        expectedLatex: "2"
+        shouldPass: false
+    objectiveId: obj-l29-1
+  - id: ex-l29-2
+    promptPtBR: Escreva a expressão algébrica (em x) da função afim com coeficiente
+      angular 3 e intercepto vertical -4.
+    form: expanded
+    hintsPtBR:
+      - Substitua a = 3 e b = -4 em ax + b.
+    referenceCases:
+      - userLatex: 3x - 4
+        expectedLatex: 3x - 4
+        shouldPass: true
+      - userLatex: -4x + 3
+        expectedLatex: 3x - 4
+        shouldPass: false
+    objectiveId: obj-l29-2
+auditAi:
+  id: audit-l29-affine-function-slope
+  promptPtBR: Uma IA calculou a inclinação da reta pelos pontos (1, 2) e (3, 10).
+  aiSteps:
+    - "Passo 1: Identifica Δx = 3 - 1 = 2 e Δy = 10 - 2 = 8"
+    - "Passo 2: Calcula a = Δx / Δy = 2 / 8 = 1/4"
+  faultyStepIndex: 1
+  errorTypes:
+    - Inverteu Δy/Δx para Δx/Δy no coeficiente angular
+    - Errou o sinal do intercepto
+    - Esqueceu de simplificar a fração
+  correctErrorType: Inverteu Δy/Δx para Δx/Δy no coeficiente angular
+  explanationPtBR: O coeficiente angular é Δy / Δx = 8 / 2 = 4, e não Δx / Δy.

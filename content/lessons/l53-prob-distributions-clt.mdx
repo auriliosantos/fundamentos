@@ -1,0 +1,39 @@
+---
+id: l53-prob-distributions-clt
+nodeId: t1-prob-distributions-clt
+order: 53
+
+status: draft
+title:
+  ptBR: "Distribuições de probabilidade e Teorema Central do Limite"
+  en: "Probability Distributions & Central Limit Theorem"
+estimatedMinutes: 22
+visual: distribution-curve
+sources:
+  - ref: "Unicamp ME310 / MIT 6.041"
+    section: "Blitzstein & Hwang §3–5, §10"
+exerciseFile: "l53-prob-distributions-clt.yaml"
+---
+
+## 1. Intuição (*Blitzstein & Hwang §3–5, §10*)
+A distribuição normal aparece naturalmente em ruído de sensores e médias amostrais graças ao Teorema Central do Limite (TCL): a média de muitas variáveis independentes tende a uma Gaussiana.
+
+## 2. Visual Interativo (*Blitzstein & Hwang §3–5, §10*)
+Ajuste a média `μ` (centro) e o desvio-padrão `σ` (largura) na curva normal abaixo.
+
+## 3. Definição Formal (*Blitzstein & Hwang §3–5, §10*)
+- **Linearidade da esperança**: `E[aX + bY] = aE[X] + bE[Y]` (sempre válida).
+- **Variância de soma independente**: `Var(X + Y) = Var(X) + Var(Y)`, e `Var(aX) = a^2 Var(X)`.
+- **Erro padrão da média**: `SE = σ / sqrt(n)`.
+
+## 4. Exemplo Resolvido (*Blitzstein & Hwang §3–5, §10*)
+Se `X ~ Binomial(n = 100, p = 0.5)`, então `E[X] = np = 50` e `Var(X) = np(1 - p) = 25`, logo `σ = sqrt(25) = 5`.
+
+## 5. Prática Auto-Corrigida (*Blitzstein & Hwang §3–5, §10*)
+Calcule esperança, variância e erro padrão de distribuições.
+
+## 6. Audit the AI (*Blitzstein & Hwang §3–5, §10*)
+Detecte o erro de somar desvios-padrão diretamente (`σ_1 + σ_2`) em vez de somar variâncias (`σ_1^2 + σ_2^2`) para variáveis independentes.
+
+## 7. Recap (*Blitzstein & Hwang §3–5, §10*)
+Variâncias de variáveis independentes se somam (`Var(X + Y) = Var(X) + Var(Y)`), nunca os desvios-padrão diretamente.

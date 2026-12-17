@@ -1,0 +1,28 @@
+lessonId: "l54-statistical-inference"
+nodeId: "t1-statistical-inference"
+exercises:
+  - id: "ex-l54-1"
+    promptPtBR: "Com desvio-padrão σ = 12 e tamanho amostral n = 36, calcule o erro padrão SE = σ / sqrt(n)."
+    form: "equivalent"
+    hintsPtBR:
+      - "sqrt(36) = 6; divida 12 por 6."
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: "1/3"
+        expectedLatex: "2"
+        shouldPass: false
+auditAi:
+  id: "audit-l54-statistical-inference"
+  promptPtBR: "Uma IA interpretou p = 0.03 em um ensaio clínico."
+  aiSteps:
+    - "Passo 1: Observa p-valor = 0.03 < 0.05"
+    - "Passo 2: Afirma que há apenas 3% de probabilidade de a hipótese nula H₀ ser verdadeira"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Interpretou p-valor como P(H₀ | dados) em vez de P(dados | H₀)"
+    - "Somou desvios-padrão diretamente"
+    - "Aplicou L'Hôpital fora de forma indeterminada"
+  correctErrorType: "Interpretou p-valor como P(H₀ | dados) em vez de P(dados | H₀)"
+  explanationPtBR: "O p-valor é a probabilidade de observar dados tão extremos supondo H₀ verdadeira: P(dados | H₀), não P(H₀ | dados)."

@@ -1,0 +1,44 @@
+lessonId: l31-quadratic-equations-discriminant
+nodeId: t0-quadratic-functions
+exercises:
+  - id: ex-l31-1
+    promptPtBR: Calcule o discriminante Δ = b^2 - 4ac de 2x^2 - 5x + 3 = 0.
+    form: equivalent
+    hintsPtBR:
+      - Substitua a = 2, b = -5 e c = 3 em b^2 - 4ac.
+    referenceCases:
+      - userLatex: "1"
+        expectedLatex: "1"
+        shouldPass: true
+      - userLatex: "49"
+        expectedLatex: "1"
+        shouldPass: false
+    objectiveId: obj-l31-1
+  - id: ex-l31-2
+    promptPtBR: Informe a maior raiz real da equação x^2 - 7x + 12 = 0.
+    form: equivalent
+    hintsPtBR:
+      - Fatore como (x - 3)(x - 4) = 0.
+    referenceCases:
+      - userLatex: "4"
+        expectedLatex: "4"
+        shouldPass: true
+      - userLatex: "3"
+        expectedLatex: "4"
+        shouldPass: false
+    objectiveId: obj-l31-2
+auditAi:
+  id: audit-l31-quadratic-equations-discriminant
+  promptPtBR: Uma IA calculou o discriminante de x^2 - 4x - 5 = 0.
+  aiSteps:
+    - "Passo 1: Identifica a = 1, b = -4, c = -5"
+    - "Passo 2: Calcula Δ = (-4)^2 - 4(1)(5) = 16 - 20 = -4"
+    - "Passo 3: Conclui que não há raízes reais"
+  faultyStepIndex: 1
+  errorTypes:
+    - Ignorou o sinal negativo de c em -4ac
+    - Inverteu a ordem de a e b
+    - Dividiu por a em vez de 2a
+  correctErrorType: Ignorou o sinal negativo de c em -4ac
+  explanationPtBR: Como c = -5, temos -4(1)(-5) = +20, portanto Δ = 16 + 20 = 36 >
+    0 (raízes reais 5 e -1).

@@ -1,0 +1,36 @@
+lessonId: "l69-biosignals-physiology"
+nodeId: "t5-biosignals-physiology"
+exercises:
+  - id: "ex-l69-1"
+    promptPtBR: "Se o intervalo R-R médio de um ECG é 0.75 s, qual é a frequência cardíaca (em bpm)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Divida 60 segundos por 0.75 s."
+    referenceCases:
+      - userLatex: "80"
+        expectedLatex: "80"
+        shouldPass: true
+      - userLatex: "45"
+        expectedLatex: "80"
+        shouldPass: false
+auditAi:
+  id: "audit-l69-biosignals-physiology"
+  promptPtBR: "Uma IA projetou um filtro passa-faixa de 5 Hz a 40 Hz para um ECG diagnóstico."
+  aiSteps:
+    - "Passo 1: Escolhe corte inferior em 5 Hz para remover oscilação de linha de base"
+    - "Passo 2: Declara o filtro adequado para diagnóstico de isquemia (segmento ST)"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Corte passa-altas de 5 Hz distorce o segmento ST (exige <= 0.05 Hz)"
+    - "Ignorou orçamento térmico do LDO"
+    - "Erro off-by-one"
+  correctErrorType: "Corte passa-altas de 5 Hz distorce o segmento ST (exige <= 0.05 Hz)"
+  explanationPtBR: "Componentes de baixa frequência do segmento ST ficam abaixo de 1 Hz; ECG diagnóstico exige corte inferior de 0.05 Hz."
+rubricEssay:
+  id: "essay-l69-biosignals"
+  promptPtBR: "Explique por que um filtro notch de 60 Hz muito largo ou um passa-altas agressivo pode comprometer a interpretação clínica do ECG."
+  rubricCriteria:
+    - "Identificou o impacto da distorção de fase/amplitude no segmento ST ou complexo QRS"
+    - "Justificou a escolha da frequência de corte com base na banda fisiológica (0.05–150 Hz)"
+    - "Propôs mitigação analógica/digital (ex.: CMRR alto e blindagem antes de filtragem agressiva)"
+  answerKeyPtBR: "Filtros passa-altas acima de 0.05 Hz atenuam e distorcem a fase de componentes lentos do segmento ST, podendo mascarar ou simular supra/infradesnivelamento isquêmico; a rejeição de 60 Hz deve priorizar alto CMRR e aterramento/isolamento adequados."

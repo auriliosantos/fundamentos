@@ -1,0 +1,44 @@
+---
+id: l34-logarithms-laws-domain
+nodeId: t0-exp-log-functions
+order: 34
+status: draft
+title:
+  ptBR: 'Logaritmos, propriedades e restrição de domínio'
+  en: 'Logarithms, Laws & Domain Restrictions'
+estimatedMinutes: 24
+visual: exp-log-curve
+sources:
+  - ref: BNCC EM13MAT403
+    section: BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5
+exerciseFile: l34-logarithms-laws-domain.yaml
+objectives:
+  - id: obj-l34-1
+    text: Calcule log_2(32).
+  - id: obj-l34-2
+    text: Determine o domínio real de f(x) = ln(x - 3) em notação de intervalo.
+---
+## 1. Intuição (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Logaritmos convertem multiplicações em somas e comprimem escalas de muitas ordens de grandeza — como decibéis (dB), pH e complexidade `O(n log n)`.
+
+## 2. Visual Interativo (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Observe a curva verde `log_b(x)` abaixo: ela só existe para `x > 0`, passa por `(1, 0)` e cresce lentamente à medida que `x` aumenta.
+
+## 3. Definição Formal (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Por definição, `log_b(x) = y <=> b^y = x`, válida apenas para `x > 0`, `b > 0` e `b ≠ 1`. Propriedades fundamentais:
+- `log_b(A · B) = log_b(A) + log_b(B)`
+- `log_b(A / B) = log_b(A) - log_b(B)`
+- `log_b(A^k) = k · log_b(A)`
+Atenção: `log_b(A + B) ≠ log_b(A) + log_b(B)`.
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Para `f(x) = ln(x - 3)`, o argumento deve ser estritamente positivo: `x - 3 > 0 => x > 3`, ou `(3, \infty)`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Calcule logaritmos exatos e determine domínios de funções logarítmicas.
+
+## 6. Audit the AI (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Detecte o erro clássico de distribuir o logaritmo sobre uma soma ou confundir `log10` com `ln`.
+
+## 7. Recap (*BNCC EM13MAT403 / OpenStax College Algebra 2e §6.3–6.5*)
+Logaritmo transforma produto em soma (nunca soma em soma) e exige argumento estritamente positivo (`> 0`).

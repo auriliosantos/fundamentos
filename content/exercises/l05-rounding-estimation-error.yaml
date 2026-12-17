@@ -1,11 +1,11 @@
-lessonId: "l05-rounding-estimation-error"
-nodeId: "t0-arithmetic-fluency"
+lessonId: l05-rounding-estimation-error
+nodeId: t0-arithmetic-fluency
 exercises:
-  - id: "ex-l05-1"
-    promptPtBR: "Calcule |9.8 - 10|."
-    form: "equivalent"
+  - id: ex-l05-1
+    promptPtBR: Calcule |9.8 - 10|.
+    form: equivalent
     hintsPtBR:
-      - "9.8 - 10 = -0.2; o módulo é positivo."
+      - 9.8 - 10 = -0.2; o módulo é positivo.
     referenceCases:
       - userLatex: "0.2"
         expectedLatex: "|9.8 - 10|"
@@ -13,17 +13,19 @@ exercises:
       - userLatex: "-0.2"
         expectedLatex: "|9.8 - 10|"
         shouldPass: false
+    objectiveId: obj-l05-1
 auditAi:
-  id: "audit-l05-rounding-estimation-error"
-  promptPtBR: "Uma IA estimou 2.49 * 4 arredondando antes da conta."
+  id: audit-l05-rounding-estimation-error
+  promptPtBR: Uma IA estimou 2.49 * 4 arredondando antes da conta.
   aiSteps:
     - "Passo 1: Arredonda 2.49 para 2"
     - "Passo 2: Multiplica 2 * 4 = 8"
     - "Passo 3: Diferença desprezível para 2.49 * 4"
   faultyStepIndex: 2
   errorTypes:
-    - "Arredondamento prematuro gera erro de ~20%"
-    - "Erro de sinal"
-    - "Erro de precedência"
-  correctErrorType: "Arredondamento prematuro gera erro de ~20%"
-  explanationPtBR: "O valor exato é 9.96; arredondar 2.49 para 2 antes de multiplicar introduz erro de 1.96 (~19.7%)."
+    - Arredondamento prematuro gera erro de ~20%
+    - Erro de sinal
+    - Erro de precedência
+  correctErrorType: Arredondamento prematuro gera erro de ~20%
+  explanationPtBR: O valor exato é 9.96; arredondar 2.49 para 2 antes de
+    multiplicar introduz erro de 1.96 (~19.7%).

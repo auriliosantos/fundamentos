@@ -1,0 +1,42 @@
+---
+id: l33-exponential-growth-decay
+nodeId: t0-exp-log-functions
+order: 33
+status: draft
+title:
+  ptBR: Crescimento e decaimento exponencial
+  en: Exponential Growth & Decay
+estimatedMinutes: 22
+visual: exp-log-curve
+sources:
+  - ref: BNCC EM13MAT304
+    section: BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1
+exerciseFile: l33-exponential-growth-decay.yaml
+objectives:
+  - id: obj-l33-1
+    text: >-
+      Uma amostra de 200 mg reduz à metade a cada período. Quanto resta após 3
+      períodos (em mg)?
+  - id: obj-l33-2
+    text: Resolva a equação exponencial 2^x = 32 e informe o valor de x.
+---
+## 1. Intuição (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Enquanto funções lineares somam uma constante a cada passo, funções exponenciais **multiplicam** por um fator constante — modelando meia-vida de fármacos, juros compostos e descarga de capacitores.
+
+## 2. Visual Interativo (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Ajuste a base `b` abaixo para ver a curva `b^x` cruzar `(0, 1)` e crescer rapidamente para `x > 0`, sendo simétrica à sua inversa `log_b(x)` em torno de `y = x`.
+
+## 3. Definição Formal (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Uma **função exponencial** tem a forma `f(x) = y₀ · b^x` (`b > 0, b ≠ 1`) ou `f(t) = y₀ · e^(kt)`, onde `e ≈ 2.71828` é o número de Euler. Se `b > 1` (ou `k > 0`), há crescimento; se `0 < b < 1` (ou `k < 0`), há decaimento.
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Um fármaco começa com `200 mg` e reduz à metade a cada `4 h` (`t = 4h` por período): após `12 h` (`3` meias-vidas), restam `200 · (1/2)^3 = 200 / 8 = 25 mg`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Resolva equações e problemas de decaimento exponencial.
+
+## 6. Audit the AI (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Identifique quando uma IA substitui um modelo exponencial de meia-vida por um modelo linear.
+
+## 7. Recap (*BNCC EM13MAT304 / OpenStax College Algebra 2e §6.1*)
+Em modelos exponenciais, cada intervalo igual multiplica a quantidade pelo mesmo fator `b`, nunca subtrai uma parcela fixa.

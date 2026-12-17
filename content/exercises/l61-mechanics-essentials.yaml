@@ -1,0 +1,28 @@
+lessonId: "l61-mechanics-essentials"
+nodeId: "t3-mechanics-essentials"
+exercises:
+  - id: "ex-l61-1"
+    promptPtBR: "Calcule a energia cinética K = (1/2) m v^2 (em Joules) de uma massa de 4 kg movendo-se a 5 m/s."
+    form: "equivalent"
+    hintsPtBR:
+      - "Substitua m = 4 e v = 5 em 0.5 * m * v^2."
+    referenceCases:
+      - userLatex: "50"
+        expectedLatex: "50"
+        shouldPass: true
+      - userLatex: "20"
+        expectedLatex: "50"
+        shouldPass: false
+auditAi:
+  id: "audit-l61-mechanics-essentials"
+  promptPtBR: "Uma IA escreveu a equação de energia total E = m*g*h + m*v."
+  aiSteps:
+    - "Passo 1: Usa m*g*h para energia potencial (kg·m²/s² = J)"
+    - "Passo 2: Soma m*v (kg·m/s) diretamente como se fosse energia"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Inconsistência dimensional (somou momento linear kg·m/s com energia J)"
+    - "Errou a lei de Kirchhoff"
+    - "Erro de Nyquist"
+  correctErrorType: "Inconsistência dimensional (somou momento linear kg·m/s com energia J)"
+  explanationPtBR: "O termo m*v tem dimensão de momento linear (kg·m/s), não energia (kg·m²/s²); o termo correto é (1/2) m v^2."

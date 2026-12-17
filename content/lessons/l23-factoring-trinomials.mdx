@@ -1,0 +1,41 @@
+---
+id: l23-factoring-trinomials
+nodeId: t0-algebraic-expressions
+order: 23
+status: draft
+title:
+  ptBR: Fatoração de trinômios do 2º grau
+  en: Factoring Quadratic Trinomials
+estimatedMinutes: 25
+visual: area-model
+sources:
+  - ref: BNCC EF09MA09
+    section: BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2
+exerciseFile: l23-factoring-trinomials.yaml
+objectives:
+  - id: obj-l23-1
+    text: 'Fatore o trinômio: x^2 + 5x + 6.'
+  - id: obj-l23-2
+    text: 'Fatore o trinômio: x^2 - x - 6.'
+---
+## 1. Intuição (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Para fatorar `x^2 + bx + c`, procuramos dois números `p` e `q` que formam um retângulo de área total `x^2 + (p + q)x + pq` — ou seja, cuja **soma** é `b` e cujo **produto** é `c`.
+
+## 2. Visual Interativo (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Experimente diferentes pares `(p, q)` no modelo de área e observe como `p + q` controla o coeficiente de `x` e `pq` controla o termo independente.
+
+## 3. Definição Formal (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Um **trinômio mônico** (*monic quadratic trinomial*) `x^2 + bx + c` fatora-se como `(x + p)(x + q)` sempre que `p + q = b` e `p · q = c`. Se `c > 0`, `p` e `q` têm o mesmo sinal de `b`; se `c < 0`, `p` e `q` têm sinais opostos.
+
+## 4. Exemplo Resolvido (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Para fatorar `x^2 + 5x + 6`, buscamos `p + q = 5` e `p · q = 6`: `2` e `3`. Logo, `(x + 2)(x + 3)`.
+Para `x^2 - x - 6`, buscamos `p + q = -1` e `p · q = -6`: `-3` e `2`. Logo, `(x - 3)(x + 2)`.
+
+## 5. Prática Auto-Corrigida (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Fatore os trinômios abaixo na forma fatorada (*factored form*).
+
+## 6. Audit the AI (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Analise a solução passo a passo gerada por IA, identifique o passo defeituoso e classifique o tipo de erro.
+
+## 7. Recap (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §6.2*)
+Sempre verifique os sinais de **ambos** os critérios: soma `p + q = b` e produto `p · q = c`.

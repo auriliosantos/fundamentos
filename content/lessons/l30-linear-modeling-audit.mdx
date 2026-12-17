@@ -1,0 +1,45 @@
+---
+id: l30-linear-modeling-audit
+nodeId: t0-linear-functions
+order: 30
+status: draft
+title:
+  ptBR: Modelagem linear e auditoria de calibração
+  en: Linear Modeling & Calibration Audit
+estimatedMinutes: 24
+visual: cartesian-line
+sources:
+  - ref: BNCC EM13MAT501
+    section: BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2
+exerciseFile: l30-linear-modeling-audit.yaml
+objectives:
+  - id: obj-l30-1
+    text: >-
+      Um sensor tem leitura T(x) = 5x + 20 (°C para x em volts). Qual a
+      temperatura em x = 4 V?
+  - id: obj-l30-2
+    text: >-
+      Escreva a função linear (em x) para um reservatório que inicia com 120 L e
+      esvazia a 15 L/min.
+---
+## 1. Intuição (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Sensores biomédicos convertem tensão elétrica `V` em grandezas físicas (como temperatura `T` ou pressão) por meio de curvas de calibração lineares `T(V) = aV + b`. Trocar `a` por `b` compromete toda a leitura clínica.
+
+## 2. Visual Interativo (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Manipule `a` (ganho/sensibilidade do sensor) e `b` (desvio de zero ou *offset*) para ver como cada parâmetro altera a curva de resposta.
+
+## 3. Definição Formal (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Na modelagem linear `y = ax + b`, `a` carrega a unidade `[unidade de y] / [unidade de x]` (sensibilidade ou taxa), enquanto `b` carrega a mesma unidade de `y` (valor inicial ou *offset* quando `x = 0`).
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Um sensor de temperatura marca `20 °C` em `0 V` e sobe `5 °C` por volt adicional:
+`T(V) = 5V + 20`. Em `3 V`, `T(3) = 5(3) + 20 = 35 °C`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Modele situações lineares e calcule valores previstos a partir de parâmetros de calibração.
+
+## 6. Audit the AI (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Audite um script de calibração gerado por IA em que o ganho e o *offset* foram interpretados de forma invertida.
+
+## 7. Recap (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.2*)
+Sempre confira as unidades de `a` (taxa por unidade de entrada) e de `b` (valor base em `x = 0`) ao validar modelos lineares.

@@ -58,5 +58,173 @@
     "termEn": "fractional exponent",
     "definitionPtBR": "Potência de expoente racional m/n que representa a raiz n-ésima da potência m.",
     "nodeId": "t0-powers-roots"
+  },
+  {
+    "termPtBR": "termo semelhante",
+    "termEn": "like term",
+    "definitionPtBR": "Termos algébricos que possuem exatamente as mesmas variáveis elevadas aos mesmos expoentes.",
+    "nodeId": "t0-algebraic-expressions"
+  },
+  {
+    "termPtBR": "propriedade distributiva",
+    "termEn": "distributive property",
+    "definitionPtBR": "Identidade algébrica segundo a qual a(b + c) = ab + ac para quaisquer números reais.",
+    "nodeId": "t0-algebraic-expressions"
+  },
+  {
+    "termPtBR": "fatoração",
+    "termEn": "factoring",
+    "definitionPtBR": "Processo de reescrever uma soma ou polinômio como um produto de fatores mais simples.",
+    "nodeId": "t0-algebraic-expressions"
+  },
+  {
+    "termPtBR": "diferença de quadrados",
+    "termEn": "difference of squares",
+    "definitionPtBR": "Identidade notável que fatora a^2 - b^2 como (a - b)(a + b).",
+    "nodeId": "t0-algebraic-expressions"
+  },
+  {
+    "termPtBR": "cancelamento ilegal",
+    "termEn": "illegal cancellation",
+    "definitionPtBR": "Erro algébrico de cancelar parcelas de uma soma no numerador e denominador sem fatoração prévia.",
+    "nodeId": "t0-algebraic-expressions"
+  },
+  {
+    "termPtBR": "equação linear",
+    "termEn": "linear equation",
+    "definitionPtBR": "Igualdade algébrica de 1º grau na forma ax + b = 0, com a ≠ 0, cuja solução é única.",
+    "nodeId": "t0-linear-equations"
+  },
+  {
+    "termPtBR": "inequação linear",
+    "termEn": "linear inequality",
+    "definitionPtBR": "Desigualdade de 1º grau cujo sentido se inverte ao multiplicar ou dividir ambos os lados por um número negativo.",
+    "nodeId": "t0-linear-equations"
+  },
+  {
+    "termPtBR": "notação de intervalo",
+    "termEn": "interval notation",
+    "definitionPtBR": "Representação compacta de conjuntos contínuos na reta real usando colchetes (fechado) e parênteses (aberto).",
+    "nodeId": "t0-linear-equations"
+  },
+  {
+    "termPtBR": "plano cartesiano",
+    "termEn": "Cartesian plane",
+    "definitionPtBR": "Sistema de coordenadas bidimensional formado por dois eixos perpendiculares (abscissas x e ordenadas y).",
+    "nodeId": "t0-cartesian-functions"
+  },
+  {
+    "termPtBR": "domínio e imagem",
+    "termEn": "domain and range",
+    "definitionPtBR": "Conjunto de entradas válidas (domínio) e de saídas correspondentes (imagem) de uma função.",
+    "nodeId": "t0-cartesian-functions"
+  },
+  {
+    "termPtBR": "coeficiente angular",
+    "termEn": "slope",
+    "definitionPtBR": "Taxa de variação constante a = Δy/Δx de uma função afim f(x) = ax + b.",
+    "nodeId": "t0-linear-functions"
+  },
+  {
+    "termPtBR": "intercepto vertical",
+    "termEn": "y-intercept",
+    "definitionPtBR": "Valor b = f(0) onde o gráfico de f(x) = ax + b cruza o eixo vertical.",
+    "nodeId": "t0-linear-functions"
+  },
+  {
+    "termPtBR": "discriminante",
+    "termEn": "discriminant",
+    "definitionPtBR": "Expressão Δ = b² - 4ac que determina o número de raízes reais de uma equação do 2º grau.",
+    "nodeId": "t0-quadratic-functions"
+  },
+  {
+    "termPtBR": "vértice da parábola",
+    "termEn": "parabola vertex",
+    "definitionPtBR": "Ponto de mínimo (a > 0) ou máximo (a < 0) de uma função quadrática f(x) = ax² + bx + c.",
+    "nodeId": "t0-quadratic-functions"
+  },
+  {
+    "termPtBR": "crescimento e decaimento exponencial",
+    "termEn": "exponential growth and decay",
+    "definitionPtBR": "Processo em que a taxa de variação é proporcional ao valor atual, modelado por y = y₀ · b^x ou y₀ · e^(kt).",
+    "nodeId": "t0-exp-log-functions"
+  },
+  {
+    "termPtBR": "logaritmo",
+    "termEn": "logarithm",
+    "definitionPtBR": "Função inversa da exponencial: log_b(x) = y significa b^y = x, definida para x > 0 e b > 0, b ≠ 1.",
+    "nodeId": "t0-exp-log-functions"
+  },
+  {
+    "termPtBR": "radiano",
+    "termEn": "radian",
+    "definitionPtBR": "Unidade angular adimensional definida pela razão entre o comprimento do arco e o raio (π rad = 180°).",
+    "nodeId": "t0-trigonometry"
+  },
+  {
+    "termPtBR": "ciclo trigonométrico",
+    "termEn": "unit circle",
+    "definitionPtBR": "Circunferência de raio 1 centrada na origem onde cada ângulo θ corresponde ao ponto (cos θ, sin θ).",
+    "nodeId": "t0-trigonometry"
+  },
+  {
+    "termPtBR": "conjugado complexo",
+    "termEn": "complex conjugate",
+    "definitionPtBR": "Para z = a + bi, seu conjugado é z̄ = a - bi, obtido invertendo apenas o sinal da parte imaginária.",
+    "nodeId": "t0-complex-numbers"
+  },
+  {
+    "termPtBR": "produto escalar",
+    "termEn": "dot product",
+    "definitionPtBR": "Operação u · v = u_x v_x + u_y v_y = ||u|| ||v|| cos θ que mede alinhamento e ortogonalidade entre vetores.",
+    "nodeId": "t0-vectors-2d"
+  },
+  {
+    "termPtBR": "contrapositiva",
+    "termEn": "contrapositive",
+    "definitionPtBR": "Equivalência lógica de P => Q dada por ¬Q => ¬P.",
+    "nodeId": "t1-logic-proofs"
+  },
+  {
+    "termPtBR": "derivada",
+    "termEn": "derivative",
+    "definitionPtBR": "Taxa de variação instantânea f'(x) = lim_{h->0} (f(x+h) - f(x)) / h.",
+    "nodeId": "t1-calc1-derivatives"
+  },
+  {
+    "termPtBR": "autovalor e autovetor",
+    "termEn": "eigenvalue and eigenvector",
+    "definitionPtBR": "Vetor não nulo v tal que Av = λv, onde λ é o fator de escala (autovalor).",
+    "nodeId": "t1-linear-algebra-eigen"
+  },
+  {
+    "termPtBR": "teorema de Bayes",
+    "termEn": "Bayes' theorem",
+    "definitionPtBR": "Regra de atualização de probabilidade condicional P(A|B) = P(B|A)P(A) / P(B).",
+    "nodeId": "t1-prob-foundations"
+  },
+  {
+    "termPtBR": "propriedade ACID",
+    "termEn": "ACID properties",
+    "definitionPtBR": "Garantias transacionais em bancos de dados: Atomicidade, Consistência, Isolamento e Durabilidade.",
+    "nodeId": "t2-databases-theory"
+  },
+  {
+    "termPtBR": "teorema de Nyquist-Shannon",
+    "termEn": "Nyquist-Shannon sampling theorem",
+    "definitionPtBR": "A taxa de amostragem f_s deve ser estritamente maior que 2 f_max para evitar aliasing.",
+    "nodeId": "t4-signals-systems-dsp"
+  },
+  {
+    "termPtBR": "isolamento galvânico",
+    "termEn": "galvanic isolation",
+    "definitionPtBR": "Separação elétrica entre circuito conectado ao paciente e rede elétrica para limitar corrente de fuga.",
+    "nodeId": "t5-biomedical-instrumentation-safety"
+  },
+  {
+    "termPtBR": "classe de risco de software médico",
+    "termEn": "medical software safety class",
+    "definitionPtBR": "Classificação (A, B ou C na IEC 62304) baseada na severidade do dano possível ao paciente.",
+    "nodeId": "t6-medical-standards-samd"
   }
 ]

@@ -1,0 +1,40 @@
+---
+id: l43-calc1-derivatives
+nodeId: t1-calc1-derivatives
+order: 43
+
+status: draft
+title:
+  ptBR: "Derivadas, regra da cadeia e otimização"
+  en: "Derivatives, Chain Rule & Optimization"
+estimatedMinutes: 24
+visual: tangent-explorer
+sources:
+  - ref: "Unicamp MA111 / USP MAT2453"
+    section: "OpenStax Calculus Vol. 1 §3.1–3.6"
+exerciseFile: "l43-calc1-derivatives.yaml"
+---
+
+## 1. Intuição (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+A derivada mede a sensibilidade instantânea de uma saída em relação à entrada — é o motor por trás de retropropagação (*backpropagation*), velocidade instantânea e otimização de dose.
+
+## 2. Visual Interativo (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+Mova `x₀` ao longo de `f(x) = x^2` abaixo e observe a inclinação da reta tangente verde (`f'(x₀) = 2x₀`).
+
+## 3. Definição Formal (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+`f'(x) = lim_{h->0} (f(x + h) - f(x)) / h`. Regras essenciais:
+- Potência: `(x^n)' = n x^(n-1)`
+- Produto: `(fg)' = f'g + fg'`
+- Cadeia: `(f(g(x)))' = f'(g(x)) · g'(x)`
+
+## 4. Exemplo Resolvido (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+Para `f(x) = (3x + 1)^2`: pela regra da cadeia, `f'(x) = 2(3x + 1) · 3 = 6(3x + 1) = 18x + 6`. Em `x = 1`, `f'(1) = 24`.
+
+## 5. Prática Auto-Corrigida (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+Calcule derivadas e valores de taxa de variação instantânea.
+
+## 6. Audit the AI (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+Identifique a omissão da derivada interna na regra da cadeia em uma resolução gerada por IA.
+
+## 7. Recap (*OpenStax Calculus Vol. 1 §3.1–3.6*)
+Nunca aplique a regra do produto como `(fg)' = f'g'` e nunca esqueça o fator `g'(x)` na regra da cadeia.

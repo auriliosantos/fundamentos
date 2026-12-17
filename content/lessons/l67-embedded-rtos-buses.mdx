@@ -1,0 +1,39 @@
+---
+id: l67-embedded-rtos-buses
+nodeId: t4-embedded-rtos-buses
+order: 67
+
+status: draft
+title:
+  ptBR: "Sistemas embarcados, RTOS, interrupções e barramentos"
+  en: "Embedded Systems, RTOS, Interrupts & Buses"
+estimatedMinutes: 24
+visual: scientific-scale
+sources:
+  - ref: "FreeRTOS / Valvano"
+    section: "Valvano Embedded Systems §4–6"
+exerciseFile: "l67-embedded-rtos-buses.yaml"
+---
+
+## 1. Intuição (*Valvano Embedded Systems §4–6*)
+Em firmware médico tempo-real, uma ISR (*Interrupt Service Routine*) demorada ou sem `volatile` em variáveis compartilhadas pode perder pacotes de ECG ou congelar o *watchdog*.
+
+## 2. Visual Interativo (*Valvano Embedded Systems §4–6*)
+Compare na escala científica os prazos de tempo-real: ISRs em microssegundos (`10^-6 s`), *ticks* de RTOS em milissegundos (`10^-3 s`) e *timeouts* de *watchdog* em segundos.
+
+## 3. Definição Formal (*Valvano Embedded Systems §4–6*)
+- **Qualificador `volatile`**: impede o compilador de otimizar em registrador leituras de memória alteradas por hardware ou ISR.
+- **Barramentos**: SPI (full-duplex, `MOSI/MISO/SCLK/CS`), I2C (`SDA/SCL` open-drain com *pull-ups*), UART (assíncrono `TX/RX` com *baud rate* casado).
+- **Inversão de prioridade**: mitigada por herança de prioridade (*priority inheritance*) em mutexes de RTOS.
+
+## 4. Exemplo Resolvido (*Valvano Embedded Systems §4–6*)
+Uma UART a `115200 bps` com quadro `8N1` (`10` bits por byte: 1 start + 8 dados + 1 stop) transmite até `115200 / 10 = 11520 bytes/s`.
+
+## 5. Prática Auto-Corrigida (*Valvano Embedded Systems §4–6*)
+Calcule taxas úteis de UART e frequências de *clock* em barramentos.
+
+## 6. Audit the AI (*Valvano Embedded Systems §4–6*)
+Audite um driver de ISR em C gerado por IA que chama funções bloqueantes (`printf`/`malloc`/`vTaskDelay`) dentro de uma interrupção.
+
+## 7. Recap (*Valvano Embedded Systems §4–6*)
+ISRs devem ser curtas e não bloqueantes (delegando trabalho via fila/semáforo `FromISR`), e flags compartilhadas exigem `volatile` ou primitivas atômicas.

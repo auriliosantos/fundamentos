@@ -1,0 +1,37 @@
+---
+id: l48-odes-laplace
+nodeId: t1-odes-laplace
+order: 48
+
+status: draft
+title:
+  ptBR: "EDOs, Transformada de Laplace e estabilidade"
+  en: "ODEs, Laplace Transform & Stability"
+estimatedMinutes: 24
+visual: exp-log-curve
+sources:
+  - ref: "Unicamp MA311"
+    section: "Unicamp MA311 / Boyce & DiPrima §2, §6"
+exerciseFile: "l48-odes-laplace.yaml"
+---
+
+## 1. Intuição (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Equações diferenciais modelam circuitos RLC, compartimentos farmacocinéticos e sistemas de controle. A Transformada de Laplace converte EDOs no tempo em equações algébricas no domínio `s`.
+
+## 2. Visual Interativo (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Observe na curva exponencial abaixo que soluções `e^(rt)` decaem para zero apenas quando a parte real `Re(r) < 0` (polos no semiplano esquerdo).
+
+## 3. Definição Formal (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Para `y' + ay = 0` com `y(0) = y₀`, a solução é `y(t) = y₀ e^(-at)`. Na Transformada de Laplace, `L{y'(t)} = sY(s) - y(0)`, e um sistema LTI é BIBO-estável se todos os polos da função de transferência têm `Re(s) < 0`.
+
+## 4. Exemplo Resolvido (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Para `y'' + 5y' + 6y = 0`, o polinômio característico é `r^2 + 5r + 6 = (r + 2)(r + 3) = 0`, com raízes `r = -2` e `r = -3` (ambas negativas -> sistema estável).
+
+## 5. Prática Auto-Corrigida (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Determine raízes características e condições de estabilidade de EDOs lineares.
+
+## 6. Audit the AI (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Identifique um polo no semiplano direito ignorado em uma análise de estabilidade gerada por IA.
+
+## 7. Recap (*Unicamp MA311 / Boyce & DiPrima §2, §6*)
+Estabilidade exige **todos** os polos com parte real estritamente negativa (`Re(s) < 0`), e `L{y'} = sY(s) - y(0)` sempre inclui a condição inicial.

@@ -1,0 +1,37 @@
+---
+id: l44-calc1-integrals
+nodeId: t1-calc1-integrals
+order: 44
+
+status: draft
+title:
+  ptBR: "Integrais definidas, indefinidas e Teorema Fundamental"
+  en: "Definite/Indefinite Integrals & FTC"
+estimatedMinutes: 24
+visual: tangent-explorer
+sources:
+  - ref: "Unicamp MA111 / USP MAT2453"
+    section: "OpenStax Calculus Vol. 1 §5.2–5.5"
+exerciseFile: "l44-calc1-integrals.yaml"
+---
+
+## 1. Intuição (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Enquanto a derivada mede taxa instantânea, a integral acumula quantidades contínuas ao longo do tempo — como volume total infundido, energia consumida ou área sob uma curva ROC/farmacocinética (AUC).
+
+## 2. Visual Interativo (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Observe a parábola `y = x^2` abaixo: a integral definida `∫_0^b x^2 dx` mede a área acumulada sob a curva até `b`.
+
+## 3. Definição Formal (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Pelo **Teorema Fundamental do Cálculo**, se `F'(x) = f(x)`, então `∫_a^b f(x) dx = F(b) - F(a)`. Para potências (`n ≠ -1`), `∫ x^n dx = x^(n+1) / (n + 1) + C`.
+
+## 4. Exemplo Resolvido (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+`∫_0^3 x^2 dx = [x^3 / 3]_0^3 = 27/3 - 0 = 9`.
+
+## 5. Prática Auto-Corrigida (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Calcule integrais definidas simples usando antiderivadas.
+
+## 6. Audit the AI (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Verifique um erro de limites de integração ou de constante em substituição `u` gerada por IA.
+
+## 7. Recap (*OpenStax Calculus Vol. 1 §5.2–5.5*)
+Na integral definida, lembre de calcular `F(b) - F(a)` (limite superior menos inferior) e atualizar os limites ao fazer substituição `u`.

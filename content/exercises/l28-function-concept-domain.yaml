@@ -1,0 +1,43 @@
+lessonId: l28-function-concept-domain
+nodeId: t0-cartesian-functions
+exercises:
+  - id: ex-l28-1
+    promptPtBR: Dada f(x) = 3x^2 - 2x + 1, calcule f(2).
+    form: equivalent
+    hintsPtBR:
+      - "Substitua x por 2: 3(4) - 2(2) + 1."
+    referenceCases:
+      - userLatex: "9"
+        expectedLatex: "9"
+        shouldPass: true
+      - userLatex: "11"
+        expectedLatex: "9"
+        shouldPass: false
+    objectiveId: obj-l28-1
+  - id: ex-l28-2
+    promptPtBR: Determine o domínio real de g(x) = sqrt(x - 5) em notação de intervalo.
+    form: interval
+    hintsPtBR:
+      - "O radicando deve ser maior ou igual a zero: x - 5 >= 0."
+    referenceCases:
+      - userLatex: "[5, \\infty)"
+        expectedLatex: "[5, \\infty)"
+        shouldPass: true
+      - userLatex: (5, \infty)
+        expectedLatex: "[5, \\infty)"
+        shouldPass: false
+    objectiveId: obj-l28-2
+auditAi:
+  id: audit-l28-function-concept-domain
+  promptPtBR: Uma IA especificou o domínio de h(x) = 1 / (x - 4) + sqrt(x).
+  aiSteps:
+    - "Passo 1: Analisa sqrt(x) e impõe x >= 0"
+    - "Passo 2: Conclui que o domínio completo é [0, +∞)"
+  faultyStepIndex: 1
+  errorTypes:
+    - Ignorou restrição de divisão por zero no denominador
+    - Inverteu sinal da desigualdade
+    - Confundiu domínio com imagem
+  correctErrorType: Ignorou restrição de divisão por zero no denominador
+  explanationPtBR: Além de x >= 0 pela raiz quadrada, o denominador x - 4 exige x
+    != 4, excluindo o ponto 4 do domínio.

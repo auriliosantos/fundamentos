@@ -1,0 +1,28 @@
+lessonId: "l39-logic-proofs"
+nodeId: "t1-logic-proofs"
+exercises:
+  - id: "ex-l39-1"
+    promptPtBR: "Quantas linhas tem a tabela-verdade de uma fórmula com 4 variáveis proposicionais?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Cada variável tem 2 valores possíveis: 2^4."
+    referenceCases:
+      - userLatex: "16"
+        expectedLatex: "16"
+        shouldPass: true
+      - userLatex: "8"
+        expectedLatex: "16"
+        shouldPass: false
+auditAi:
+  id: "audit-l39-logic-proofs"
+  promptPtBR: "Uma IA concluiu que x = 2 a partir de 'Se x = 2 então x^2 = 4' e 'x^2 = 4'."
+  aiSteps:
+    - "Passo 1: Premissa 1: x = 2 => x^2 = 4"
+    - "Passo 2: Premissa 2: x^2 = 4; logo conclui x = 2 por Modus Ponens"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Cometeu falácia da afirmação do consequente (confundiu recíproca com implicação)"
+    - "Erro de tabela-verdade na negação"
+    - "Erro de caso-base"
+  correctErrorType: "Cometeu falácia da afirmação do consequente (confundiu recíproca com implicação)"
+  explanationPtBR: "x^2 = 4 também vale para x = -2; afirmar o consequente não garante o antecedente."

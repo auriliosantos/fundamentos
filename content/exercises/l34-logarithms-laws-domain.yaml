@@ -1,0 +1,43 @@
+lessonId: l34-logarithms-laws-domain
+nodeId: t0-exp-log-functions
+exercises:
+  - id: ex-l34-1
+    promptPtBR: Calcule log_2(32).
+    form: equivalent
+    hintsPtBR:
+      - "Pergunte: 2 elevado a qual expoente resulta em 32?"
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "16"
+        expectedLatex: "5"
+        shouldPass: false
+    objectiveId: obj-l34-1
+  - id: ex-l34-2
+    promptPtBR: Determine o domínio real de f(x) = ln(x - 3) em notação de intervalo.
+    form: interval
+    hintsPtBR:
+      - "O logaritmando deve ser estritamente maior que zero: x - 3 > 0."
+    referenceCases:
+      - userLatex: (3, \infty)
+        expectedLatex: (3, \infty)
+        shouldPass: true
+      - userLatex: "[3, \\infty)"
+        expectedLatex: (3, \infty)
+        shouldPass: false
+    objectiveId: obj-l34-2
+auditAi:
+  id: audit-l34-logarithms-laws-domain
+  promptPtBR: Uma IA simplificou ln(x + y) em uma prova de decaimento.
+  aiSteps:
+    - "Passo 1: Parte de ln(x + y)"
+    - "Passo 2: Reescreve como ln(x) + ln(y)"
+  faultyStepIndex: 1
+  errorTypes:
+    - Aplicou identidade inválida log(a + b) = log(a) + log(b)
+    - Confundiu log10 com ln
+    - Ignorou divisão por zero
+  correctErrorType: Aplicou identidade inválida log(a + b) = log(a) + log(b)
+  explanationPtBR: O logaritmo do produto é a soma dos logaritmos (ln(x * y) =
+    ln(x) + ln(y)), não o logaritmo da soma.

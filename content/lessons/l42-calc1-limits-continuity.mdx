@@ -1,0 +1,38 @@
+---
+id: l42-calc1-limits-continuity
+nodeId: t1-calc1-limits-continuity
+order: 42
+
+status: draft
+title:
+  ptBR: "Limites, continuidade e formas indeterminadas"
+  en: "Limits, Continuity & Indeterminate Forms"
+estimatedMinutes: 22
+visual: tangent-explorer
+sources:
+  - ref: "Unicamp MA111 / USP MAT2453"
+    section: "Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4"
+exerciseFile: "l42-calc1-limits-continuity.yaml"
+---
+
+## 1. Intuição (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Limites descrevem o comportamento de uma função *perto* de um ponto `a`, mesmo que `f(a)` não esteja definido — essencial para taxas instantâneas e estabilidade numérica.
+
+## 2. Visual Interativo (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Observe na curva abaixo como a reta secante se aproxima da reta tangente quando o passo `h -> 0`.
+
+## 3. Definição Formal (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+`lim_{x->a} f(x) = L` significa que `f(x)` se aproxima arbitrariamente de `L` quando `x` se aproxima de `a` (`x ≠ a`). Uma função é **contínua** em `a` se `f(a)` existe, `lim_{x->a} f(x)` existe e ambos são iguais.
+
+## 4. Exemplo Resolvido (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Calcule `lim_{x->3} (x^2 - 9) / (x - 3)`:
+Como `0/0` é indeterminado, fatoramos `(x - 3)(x + 3) / (x - 3) = x + 3` para `x ≠ 3`, logo o limite é `3 + 3 = 6`.
+
+## 5. Prática Auto-Corrigida (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Calcule limites algébricos removendo indeterminações `0/0`.
+
+## 6. Audit the AI (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Detecte o uso indevido da regra de L'Hôpital em uma expressão que NÃO é indeterminada (`0/0` ou `∞/∞`).
+
+## 7. Recap (*Unicamp MA111 / OpenStax Calculus Vol. 1 §2.2–2.4*)
+Sempre teste a substituição direta antes de aplicar fatoração ou L'Hôpital; L'Hôpital só se aplica a formas indeterminadas `0/0` ou `∞/∞`.

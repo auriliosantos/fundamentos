@@ -1,0 +1,28 @@
+lessonId: "l40-sets-relations-induction"
+nodeId: "t1-sets-relations-induction"
+exercises:
+  - id: "ex-l40-1"
+    promptPtBR: "Quantos subconjuntos possui um conjunto A com 5 elementos (|P(A)|)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Use |P(A)| = 2^|A| = 2^5."
+    referenceCases:
+      - userLatex: "32"
+        expectedLatex: "32"
+        shouldPass: true
+      - userLatex: "25"
+        expectedLatex: "32"
+        shouldPass: false
+auditAi:
+  id: "audit-l40-sets-relations-induction"
+  promptPtBR: "Uma IA tentou provar que todos os números inteiros são iguais usando apenas o passo indutivo."
+  aiSteps:
+    - "Passo 1: Supõe que P(k) vale para todo conjunto de k inteiros"
+    - "Passo 2: Mostra que P(k) => P(k+1) e conclui que P(n) vale para todo n >= 1"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Omitiu a verificação do caso-base ou sua transição para k = 2"
+    - "Errou a negação da implicação"
+    - "Erro de contagem em permutação"
+  correctErrorType: "Omitiu a verificação do caso-base ou sua transição para k = 2"
+  explanationPtBR: "Sem validar o caso-base e a transição de n = 1 para n = 2 (onde a sobreposição de subconjuntos falha), a indução é inválida."

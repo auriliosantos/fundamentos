@@ -1,0 +1,37 @@
+---
+id: l47-series-taylor
+nodeId: t1-series-taylor
+order: 47
+
+status: draft
+title:
+  ptBR: "Séries numéricas, potências e polinômios de Taylor"
+  en: "Series, Power Series & Taylor Polynomials"
+estimatedMinutes: 22
+visual: exp-log-curve
+sources:
+  - ref: "Unicamp MA311 / OpenStax"
+    section: "OpenStax Calculus Vol. 2 §9–10"
+exerciseFile: "l47-series-taylor.yaml"
+---
+
+## 1. Intuição (*OpenStax Calculus Vol. 2 §9–10*)
+Bibliotecas numéricas calculam `e^x`, `sin(x)` e `cos(x)` aproximando funções suaves por polinômios de Taylor — e entender o raio de convergência evita explosões de erro numérico.
+
+## 2. Visual Interativo (*OpenStax Calculus Vol. 2 §9–10*)
+Aproximações polinomiais de `e^x` tangenciam a curva exponencial em `x = 0` com precisão crescente conforme o grau aumenta.
+
+## 3. Definição Formal (*OpenStax Calculus Vol. 2 §9–10*)
+A **série de Taylor** de `f` centrada em `a` é `∑_{n=0}^∞ (f^(n)(a) / n!) (x - a)^n`. Para a série geométrica `∑_{n=0}^∞ r^n`, há convergência se e somente se `|r| < 1`, com soma `1 / (1 - r)`.
+
+## 4. Exemplo Resolvido (*OpenStax Calculus Vol. 2 §9–10*)
+`∑_{n=0}^∞ (1/2)^n = 1 / (1 - 1/2) = 2`. E a aproximação de Taylor de grau 2 para `e^x` em `x = 0` é `1 + x + x^2/2`.
+
+## 5. Prática Auto-Corrigida (*OpenStax Calculus Vol. 2 §9–10*)
+Calcule somas de séries geométricas convergentes e coeficientes de Taylor.
+
+## 6. Audit the AI (*OpenStax Calculus Vol. 2 §9–10*)
+Detecte quando uma IA aplica a fórmula `1 / (1 - r)` para uma série geométrica divergente (`|r| >= 1`).
+
+## 7. Recap (*OpenStax Calculus Vol. 2 §9–10*)
+Sempre teste `|r| < 1` antes de usar `1 / (1 - r)` e nunca esqueça o fatorial `n!` no denominador dos termos de Taylor.

@@ -1,0 +1,38 @@
+---
+id: l60-theory-of-computation
+nodeId: t2-theory-of-computation
+order: 60
+
+status: draft
+title:
+  ptBR: "Autômatos, decidibilidade e limites da computação"
+  en: "Automata, Decidability & Limits of Computation"
+estimatedMinutes: 20
+visual: pemdas-tree
+sources:
+  - ref: "Sipser"
+    section: "Sipser Theory of Computation §1, §4, §7"
+exerciseFile: "l60-theory-of-computation.yaml"
+---
+
+## 1. Intuição (*Sipser Theory of Computation §1, §4, §7*)
+Nem todo problema pode ser resolvido por um analisador estático perfeito: o Problema da Parada (*Halting Problem*) prova que nenhum algoritmo decide se um programa arbitrário termina ou entra em loop infinito.
+
+## 2. Visual Interativo (*Sipser Theory of Computation §1, §4, §7*)
+Linguagens regulares são reconhecidas por autômatos finitos (sem memória ilimitada), enquanto gramáticas livres de contexto usam pilhas para aninhamento como parênteses em expressões.
+
+## 3. Definição Formal (*Sipser Theory of Computation §1, §4, §7*)
+- **Linguagens Regulares** (AFD/AFN/Regex): memória finita `O(1)`; não reconhecem `{a^n b^n | n >= 0}`.
+- **Indecidibilidade**: o conjunto de programas que param sobre uma entrada é recursivamente enumerável, mas não decidível.
+
+## 4. Exemplo Resolvido (*Sipser Theory of Computation §1, §4, §7*)
+Para validar HTML/XML arbitrariamente aninhado (`<div><div></div></div>`), uma expressão regular pura não basta porque exige contagem ilimitada; é necessário um *parser* livre de contexto (com pilha).
+
+## 5. Prática Auto-Corrigida (*Sipser Theory of Computation §1, §4, §7*)
+Determine propriedades de autômatos finitos determinísticos (AFDs).
+
+## 6. Audit the AI (*Sipser Theory of Computation §1, §4, §7*)
+Audite uma proposta gerada por IA que promete usar uma única expressão regular para validar parênteses arbitrariamente aninhados.
+
+## 7. Recap (*Sipser Theory of Computation §1, §4, §7*)
+Expressões regulares não contam aninhamento ilimitado (`a^n b^n`), e analisadores estáticos gerais enfrentam limites fundamentais de decidibilidade.

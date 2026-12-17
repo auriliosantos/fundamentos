@@ -1,0 +1,41 @@
+---
+id: l32-parabola-vertex-modeling
+nodeId: t0-quadratic-functions
+order: 32
+status: draft
+title:
+  ptBR: Vértice da parábola e modelagem quadrática
+  en: Parabola Vertex & Quadratic Modeling
+estimatedMinutes: 22
+visual: parabola-explorer
+sources:
+  - ref: BNCC EM13MAT502
+    section: BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1
+exerciseFile: l32-parabola-vertex-modeling.yaml
+objectives:
+  - id: obj-l32-1
+    text: Calcule a abscissa x_v do vértice de f(x) = 2x^2 - 12x + 7.
+  - id: obj-l32-2
+    text: Qual o valor máximo de f(x) = -x^2 + 6x - 5?
+---
+## 1. Intuição (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Em problemas de otimização — como minimizar erro quadrático ou maximizar rendimento — o ponto crítico está no **vértice** da parábola, onde a curva muda de crescente para decrescente (ou vice-versa).
+
+## 2. Visual Interativo (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Observe o ponto verde `V(h, -2)` na parábola abaixo: `a > 0` gera concavidade para cima (mínimo global) e `a < 0` gera concavidade para baixo (máximo global).
+
+## 3. Definição Formal (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Para `f(x) = ax^2 + bx + c`, o vértice ocorre em `x_v = -b / (2a)` e `y_v = f(x_v) = -Δ / (4a)`. Na forma canônica, `f(x) = a(x - x_v)^2 + y_v`.
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Para `f(x) = -x^2 + 6x - 5`:
+`x_v = -6 / (2 · (-1)) = 3`, e `y_v = -(3)^2 + 6(3) - 5 = 4`. O valor máximo é `4`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Encontre coordenadas do vértice e raízes fisicamente válidas.
+
+## 6. Audit the AI (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+Verifique uma solução gerada por IA que aceitou uma raiz negativa para um tempo físico sem filtro de domínio.
+
+## 7. Recap (*BNCC EM13MAT502 / OpenStax College Algebra 2e §5.1*)
+O eixo de simetria passa por `x_v = -b / (2a)` e modelos aplicados exigem filtrar raízes fora do domínio físico (ex.: `t >= 0`).

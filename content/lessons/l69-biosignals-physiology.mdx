@@ -1,0 +1,39 @@
+---
+id: l69-biosignals-physiology
+nodeId: t5-biosignals-physiology
+order: 69
+
+status: draft
+title:
+  ptBR: "Fisiologia para engenharia biomédica e biossinais"
+  en: "Physiology for Biomedical Engineering & Biosignals"
+estimatedMinutes: 24
+visual: distribution-curve
+sources:
+  - ref: "Webster Medical Instrumentation"
+    section: "Webster §1, §4, §6"
+exerciseFile: "l69-biosignals-physiology.yaml"
+---
+
+## 1. Intuição (*Webster §1, §4, §6*)
+ECG, EEG e PPG têm amplitudes de microvolts a milivolts e bandas de frequência distintas; projetar um filtro sem conhecer a fisiologia do sinal apaga ondas diagnósticas (como o segmento ST no ECG).
+
+## 2. Visual Interativo (*Webster §1, §4, §6*)
+Biossinais reais apresentam variabilidade fisiológica (ex.: variabilidade da frequência cardíaca HRV), distribuída em torno de uma média `μ` e desvio `σ`.
+
+## 3. Definição Formal (*Webster §1, §4, §6*)
+- **ECG diagnóstico**: amplitude típica `0.5–5 mV`, largura de banda `0.05–150 Hz`.
+- **EEG**: amplitude `10–100 µV`, banda `0.5–100 Hz`.
+- **Potencial de Nernst**: equilíbrio iônico transmembrana proporcional a `ln([X]_out / [X]_in)`.
+
+## 4. Exemplo Resolvido (*Webster §1, §4, §6*)
+Se intervalos R-R consecutivos têm média `0.8 s`, a frequência cardíaca média é `60 / 0.8 = 75 bpm`.
+
+## 5. Prática Auto-Corrigida (*Webster §1, §4, §6*)
+Calcule frequências cardíacas a partir de intervalos R-R e bandas de aquisição.
+
+## 6. Audit the AI (*Webster §1, §4, §6*)
+Audite um filtro digital de ECG gerado por IA que usou passa-altas de `5 Hz`, distorcendo o segmento ST.
+
+## 7. Recap (*Webster §1, §4, §6*)
+ECG diagnóstico requer passa-altas em `0.05 Hz` (não `5 Hz`) para preservar a morfologia do segmento ST.

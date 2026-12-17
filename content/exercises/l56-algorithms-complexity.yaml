@@ -1,0 +1,28 @@
+lessonId: "l56-algorithms-complexity"
+nodeId: "t2-algorithms-complexity"
+exercises:
+  - id: "ex-l56-1"
+    promptPtBR: "Quantas divisões ao meio (log_2(n)) são necessárias para reduzir um espaço de busca de 256 elementos a 1?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule log_2(256), sabendo que 2^8 = 256."
+    referenceCases:
+      - userLatex: "8"
+        expectedLatex: "8"
+        shouldPass: true
+      - userLatex: "128"
+        expectedLatex: "8"
+        shouldPass: false
+auditAi:
+  id: "audit-l56-algorithms-complexity"
+  promptPtBR: "Uma IA afirmou que `for (i = 0; i < n; i++) for (j = i; j < n; j++)` tem complexidade O(n)."
+  aiSteps:
+    - "Passo 1: Observa que o laço interno começa em j = i"
+    - "Passo 2: Conclui que a complexidade total é O(n)"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Subestimou laço aninhado triangular n(n+1)/2 como O(n) em vez de O(n^2)"
+    - "Erro off-by-one"
+    - "Violação de atomicidade ACID"
+  correctErrorType: "Subestimou laço aninhado triangular n(n+1)/2 como O(n) em vez de O(n^2)"
+  explanationPtBR: "A soma n + (n-1) + ... + 1 = n(n+1)/2 é quadrática: Θ(n^2), não O(n)."

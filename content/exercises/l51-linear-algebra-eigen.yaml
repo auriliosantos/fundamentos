@@ -1,0 +1,28 @@
+lessonId: "l51-linear-algebra-eigen"
+nodeId: "t1-linear-algebra-eigen"
+exercises:
+  - id: "ex-l51-1"
+    promptPtBR: "Para a matriz A = [[3, 1], [0, 5]], informe o maior autovalor de A."
+    form: "equivalent"
+    hintsPtBR:
+      - "A matriz é triangular superior: seus autovalores estão na diagonal principal (3 e 5)."
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "3"
+        expectedLatex: "5"
+        shouldPass: false
+auditAi:
+  id: "audit-l51-linear-algebra-eigen"
+  promptPtBR: "Uma IA afirmou que v = (0, 0) é um autovetor válido da matriz A = [[2, 1], [1, 2]]."
+  aiSteps:
+    - "Passo 1: Verifica que A(0, 0) = (0, 0) = 5 * (0, 0)"
+    - "Passo 2: Conclui que v = (0, 0) é autovetor com autovalor λ = 5"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Aceitou o vetor nulo (0, 0) como autovetor, violando v != 0"
+    - "Inverteu o sinal do conjugado"
+    - "Assumiu comutatividade no produto vetorial"
+  correctErrorType: "Aceitou o vetor nulo (0, 0) como autovetor, violando v != 0"
+  explanationPtBR: "Por definição, autovetores devem ser não nulos (v != 0), pois A·0 = λ·0 vale trivialmente para qualquer λ."

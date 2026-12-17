@@ -1,0 +1,28 @@
+lessonId: "l43-calc1-derivatives"
+nodeId: "t1-calc1-derivatives"
+exercises:
+  - id: "ex-l43-1"
+    promptPtBR: "Dada f(x) = x^3 - 4x, calcule f'(2)."
+    form: "equivalent"
+    hintsPtBR:
+      - "f'(x) = 3x^2 - 4; substitua x = 2."
+    referenceCases:
+      - userLatex: "8"
+        expectedLatex: "8"
+        shouldPass: true
+      - userLatex: "12"
+        expectedLatex: "8"
+        shouldPass: false
+auditAi:
+  id: "audit-l43-calc1-derivatives"
+  promptPtBR: "Uma IA derivou f(x) = sin(3x)."
+  aiSteps:
+    - "Passo 1: Aplica a derivada do seno e obtém cos(3x)"
+    - "Passo 2: Conclui f'(x) = cos(3x)"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Esqueceu a derivada interna g'(x) = 3 na regra da cadeia"
+    - "Aplicou L'Hôpital indevidamente"
+    - "Erro de sinal na integral"
+  correctErrorType: "Esqueceu a derivada interna g'(x) = 3 na regra da cadeia"
+  explanationPtBR: "Pela regra da cadeia, d/dx[sin(3x)] = cos(3x) * d/dx[3x] = 3cos(3x)."

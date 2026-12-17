@@ -1,0 +1,42 @@
+---
+id: l35-trigonometry-unit-circle
+nodeId: t0-trigonometry
+order: 35
+status: draft
+title:
+  ptBR: Trigonometria no triângulo retângulo e ciclo unitário
+  en: Right-Triangle & Unit-Circle Trigonometry
+estimatedMinutes: 22
+visual: unit-circle
+sources:
+  - ref: Unicamp Pré-Cálculo (IMECC)
+    section: Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2
+exerciseFile: l35-trigonometry-unit-circle.yaml
+objectives:
+  - id: obj-l35-1
+    text: >-
+      Em um triângulo retângulo com catetos 3 e 4, qual é o seno do ângulo
+      oposto ao cateto 3?
+  - id: obj-l35-2
+    text: Calcule o valor exato de sin^2(\pi/7) + cos^2(\pi/7).
+---
+## 1. Intuição (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+No triângulo retângulo, `sin`, `cos` e `tan` medem proporções entre catetos e hipotenusa; ao colocarmos o triângulo dentro de um círculo de raio `1`, estendemos essas razões para qualquer ângulo em `360°` ou `2π rad`.
+
+## 2. Visual Interativo (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+Gire o ângulo `θ` no ciclo trigonométrico abaixo e observe a projeção horizontal (`cos θ`) e a projeção vertical (`sin θ`).
+
+## 3. Definição Formal (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+No ciclo de raio `1`, o ponto associado ao ângulo `θ` é `(cos θ, sin θ)`. Pela equação da circunferência unitária, vale a **identidade fundamental**: `sin^2(θ) + cos^2(θ) = 1`, e `tan(θ) = sin(θ) / cos(θ)` para `cos(θ) ≠ 0`.
+
+## 4. Exemplo Resolvido (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+Para `θ = π/3` (`60°`), `cos(π/3) = 1/2` e `sin(π/3) = sqrt(3)/2`. Conferindo: `(1/2)^2 + (sqrt(3)/2)^2 = 1/4 + 3/4 = 1`.
+
+## 5. Prática Auto-Corrigida (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+Calcule razões trigonométricas exatas e use a identidade pitagórica.
+
+## 6. Audit the AI (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+Verifique se a IA misturou graus e radianos ao chamar uma função trigonométrica.
+
+## 7. Recap (*Unicamp Pré-Cálculo / OpenStax Precalculus 2e §5.1–5.2*)
+No ciclo unitário, `cos θ` é a abscissa, `sin θ` é a ordenada, e funções `Math.sin` / `Math.cos` em código esperam **radianos**, nunca graus.

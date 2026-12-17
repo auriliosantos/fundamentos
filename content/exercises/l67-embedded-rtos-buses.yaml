@@ -1,0 +1,28 @@
+lessonId: "l67-embedded-rtos-buses"
+nodeId: "t4-embedded-rtos-buses"
+exercises:
+  - id: "ex-l67-1"
+    promptPtBR: "Uma UART configurada em 9600 bps com quadro 8N1 (10 bits por byte) transmite quantos bytes por segundo no máximo?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Divida 9600 bits/s por 10 bits/byte."
+    referenceCases:
+      - userLatex: "960"
+        expectedLatex: "960"
+        shouldPass: true
+      - userLatex: "1200"
+        expectedLatex: "960"
+        shouldPass: false
+auditAi:
+  id: "audit-l67-embedded-rtos-buses"
+  promptPtBR: "Uma IA escreveu uma ISR de timer que chama `vTaskDelay(10)` e `malloc()` dentro do handler."
+  aiSteps:
+    - "Passo 1: Entra na rotina de interrupção Timer_IRQHandler"
+    - "Passo 2: Chama vTaskDelay(10) e malloc() diretamente dentro da ISR"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Chamou funções bloqueantes/não-reentrantes dentro de ISR"
+    - "Esqueceu o termo +1 no amp-op"
+    - "Erro de fórmula de série"
+  correctErrorType: "Chamou funções bloqueantes/não-reentrantes dentro de ISR"
+  explanationPtBR: "ISRs não podem bloquear (vTaskDelay) nem alocar heap não-reentrante (malloc); devem apenas sinalizar uma task via xSemaphoreGiveFromISR."

@@ -1,0 +1,37 @@
+---
+id: l46-calc2-vector-integrals
+nodeId: t1-calc2-vector-integrals
+order: 46
+
+status: draft
+title:
+  ptBR: "Integrais múltiplas, jacobiano e teoremas vetoriais"
+  en: "Multiple Integrals, Jacobian & Vector Theorems"
+estimatedMinutes: 24
+visual: area-model
+sources:
+  - ref: "Unicamp MA211 / USP MAT2455"
+    section: "OpenStax Calculus Vol. 3 §5.1–6.4"
+exerciseFile: "l46-calc2-vector-integrals.yaml"
+---
+
+## 1. Intuição (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Integrais duplas e triplas somam densidades sobre áreas e volumes, enquanto os teoremas de Green, Gauss e Stokes conectam fluxo em fronteiras com divergência e rotacional no interior — base das equações de Maxwell.
+
+## 2. Visual Interativo (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Assim como o modelo de área retangular, uma integral dupla sobre `[a, b] × [c, d]` soma pequenos retângulos `dx dy` (ou `r dr dθ` em coordenadas polares).
+
+## 3. Definição Formal (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Na mudança para coordenadas polares (`x = r cos θ`, `y = r sin θ`), o **jacobiano** introduz o fator `r`: `dx dy = r dr dθ`. Pelo **Teorema da Divergência**, `∬_S F · n dS = ∭_V (∇ · F) dV`.
+
+## 4. Exemplo Resolvido (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+`∫_0^2 ∫_0^3 1 dy dx = ∫_0^2 3 dx = 6` (área do retângulo `2 × 3`).
+
+## 5. Prática Auto-Corrigida (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Calcule integrais iteradas e fatores jacobianos.
+
+## 6. Audit the AI (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Identifique a omissão do fator jacobiano `r` na conversão de integral dupla para coordenadas polares.
+
+## 7. Recap (*OpenStax Calculus Vol. 3 §5.1–6.4*)
+Ao mudar para coordenadas polares, cilíndricas ou esféricas, multiplique sempre pelo módulo do determinante jacobiano (`r` em polares, `r^2 sin φ` em esféricas).

@@ -1,0 +1,28 @@
+lessonId: "l45-calc2-multivariable"
+nodeId: "t1-calc2-multivariable"
+exercises:
+  - id: "ex-l45-1"
+    promptPtBR: "Para f(x, y) = x^2 y + 3y, calcule a derivada parcial ∂f/∂x no ponto (2, 5)."
+    form: "equivalent"
+    hintsPtBR:
+      - "∂f/∂x = 2xy; substitua x = 2 e y = 5."
+    referenceCases:
+      - userLatex: "20"
+        expectedLatex: "20"
+        shouldPass: true
+      - userLatex: "23"
+        expectedLatex: "20"
+        shouldPass: false
+auditAi:
+  id: "audit-l45-calc2-multivariable"
+  promptPtBR: "Uma IA calculou ∂/∂x (x^2 + y^3)."
+  aiSteps:
+    - "Passo 1: Deriva x^2 obtendo 2x"
+    - "Passo 2: Deriva y^3 obtendo 3y^2 e conclui 2x + 3y^2"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Derivou variável mantida constante em derivada parcial"
+    - "Esqueceu regra do produto"
+    - "Erro no sinal da Hessiana"
+  correctErrorType: "Derivou variável mantida constante em derivada parcial"
+  explanationPtBR: "Em ∂/∂x, y é tratado como constante, logo ∂/∂x(y^3) = 0 e o resultado correto é 2x."

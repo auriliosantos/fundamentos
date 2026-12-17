@@ -1,0 +1,39 @@
+---
+id: l64-circuit-analysis
+nodeId: t4-circuit-analysis
+order: 64
+
+status: draft
+title:
+  ptBR: "Análise de circuitos, Kirchhoff e Thévenin"
+  en: "Circuit Analysis, Kirchhoff's Laws & Thévenin"
+estimatedMinutes: 24
+visual: ratio-scale
+sources:
+  - ref: "MIT 6.002 / Sadiku"
+    section: "Alexander & Sadiku §2–4"
+exerciseFile: "l64-circuit-analysis.yaml"
+---
+
+## 1. Intuição (*Alexander & Sadiku §2–4*)
+Todo condicionamento de sinal analógico começa com divisores de tensão, pontes de Wheatstone e equivalentes de Thévenin: errar a impedância de entrada de um amplificador carrega o sensor e distorce a leitura.
+
+## 2. Visual Interativo (*Alexander & Sadiku §2–4*)
+Um divisor resistivo `R₁, R₂` escala a tensão de entrada pela razão `R₂ / (R₁ + R₂)`, mantendo a proporcionalidade linear.
+
+## 3. Definição Formal (*Alexander & Sadiku §2–4*)
+- **Lei de Ohm**: `V = I · R`, potência dissipada `P = V · I = I^2 R = V^2 / R`.
+- **Leis de Kirchhoff**: `∑ I_in = ∑ I_out` (KCL no nó) e `∑ V = 0` (KVL na malha).
+- **Resistência equivalente**: em série `R_eq = R₁ + R₂`; em paralelo `R_eq = (R₁ R₂) / (R₁ + R₂)`.
+
+## 4. Exemplo Resolvido (*Alexander & Sadiku §2–4*)
+Dois resistores de `6 Ω` e `3 Ω` em paralelo têm `R_eq = (6 · 3) / (6 + 3) = 18 / 9 = 2 Ω`.
+
+## 5. Prática Auto-Corrigida (*Alexander & Sadiku §2–4*)
+Calcule resistências equivalentes, divisores de tensão e potências.
+
+## 6. Audit the AI (*Alexander & Sadiku §2–4*)
+Audite um cálculo gerado por IA que somou resistores em paralelo diretamente (`R₁ + R₂`) em vez de usar os inversos.
+
+## 7. Recap (*Alexander & Sadiku §2–4*)
+Em paralelo, a resistência equivalente é sempre **menor** que o menor resistor do ramo (`1/R_eq = 1/R₁ + 1/R₂`).

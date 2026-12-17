@@ -1,0 +1,39 @@
+---
+id: l66-analog-digital-electronics
+nodeId: t4-analog-digital-electronics
+order: 66
+
+status: draft
+title:
+  ptBR: "Eletrônica analógica e digital: amp-ops, ADC/DAC e lógica"
+  en: "Analog & Digital Electronics: Op-Amps, ADC/DAC & Logic"
+estimatedMinutes: 24
+visual: cartesian-line
+sources:
+  - ref: "Horowitz & Hill / Sedra & Smith"
+    section: "The Art of Electronics §4, §10"
+exerciseFile: "l66-analog-digital-electronics.yaml"
+---
+
+## 1. Intuição (*The Art of Electronics §4, §10*)
+Sinais biológicos têm amplitude de milivolts ou microvolts; amplificadores operacionais e de instrumentação elevam o sinal até a faixa do conversor ADC sem saturar nos trilhos de alimentação.
+
+## 2. Visual Interativo (*The Art of Electronics §4, §10*)
+Na reta de transferência linear `V_out = G · V_in`, o ganho `G` é o coeficiente angular e o *offset* é `b`.
+
+## 3. Definição Formal (*The Art of Electronics §4, §10*)
+- **Amplificador não-inversor ideal**: `G = 1 + R_f / R_g`.
+- **Resolução de ADC de `N` bits** com referência `V_ref`: `LSB = V_ref / 2^N`.
+- **CMRR** (*Common-Mode Rejection Ratio*): razão entre ganho diferencial e ganho de modo comum, crítica para rejeitar ruído de `60 Hz`.
+
+## 4. Exemplo Resolvido (*The Art of Electronics §4, §10*)
+Para um amplificador não-inversor com `R_f = 9 kΩ` e `R_g = 1 kΩ`, o ganho é `G = 1 + 9/1 = 10`.
+
+## 5. Prática Auto-Corrigida (*The Art of Electronics §4, §10*)
+Calcule ganhos de amp-ops e níveis de quantização de ADCs.
+
+## 6. Audit the AI (*The Art of Electronics §4, §10*)
+Audite um projeto de estágio de ganho gerado por IA que esqueceu o `+1` no ganho não-inversor ou saturou o ADC.
+
+## 7. Recap (*The Art of Electronics §4, §10*)
+No amp-op não-inversor, `G = 1 + R_f / R_g` (nunca `R_f / R_g`), e a saída real nunca ultrapassa os trilhos de alimentação (`V_CC`).

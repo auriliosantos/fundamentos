@@ -1,0 +1,28 @@
+lessonId: "l46-calc2-vector-integrals"
+nodeId: "t1-calc2-vector-integrals"
+exercises:
+  - id: "ex-l46-1"
+    promptPtBR: "Calcule a integral dupla \\int_0^2 \\int_0^3 (1) dy dx."
+    form: "equivalent"
+    hintsPtBR:
+      - "A integral interna resulta em 3; integre 3 de 0 a 2."
+    referenceCases:
+      - userLatex: "6"
+        expectedLatex: "6"
+        shouldPass: true
+      - userLatex: "5"
+        expectedLatex: "6"
+        shouldPass: false
+auditAi:
+  id: "audit-l46-calc2-vector-integrals"
+  promptPtBR: "Uma IA converteu ∬_D (x^2 + y^2) dx dy para coordenadas polares."
+  aiSteps:
+    - "Passo 1: Substitui x^2 + y^2 por r^2"
+    - "Passo 2: Escreve ∫∫ r^2 dr dθ"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Omitiu o fator jacobiano r em dx dy = r dr dθ"
+    - "Errou os limites do círculo unitário"
+    - "Inverteu F(b) - F(a)"
+  correctErrorType: "Omitiu o fator jacobiano r em dx dy = r dr dθ"
+  explanationPtBR: "O elemento de área em polares é r dr dθ, logo o integrando correto é r^2 * r = r^3."

@@ -1,0 +1,44 @@
+lessonId: l33-exponential-growth-decay
+nodeId: t0-exp-log-functions
+exercises:
+  - id: ex-l33-1
+    promptPtBR: Uma amostra de 200 mg reduz à metade a cada período. Quanto resta
+      após 3 períodos (em mg)?
+    form: equivalent
+    hintsPtBR:
+      - Calcule 200 * (1/2)^3.
+    referenceCases:
+      - userLatex: "25"
+        expectedLatex: "25"
+        shouldPass: true
+      - userLatex: "50"
+        expectedLatex: "25"
+        shouldPass: false
+    objectiveId: obj-l33-1
+  - id: ex-l33-2
+    promptPtBR: Resolva a equação exponencial 2^x = 32 e informe o valor de x.
+    form: equivalent
+    hintsPtBR:
+      - "Escreva 32 como potência de base 2: 32 = 2^5."
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "16"
+        expectedLatex: "5"
+        shouldPass: false
+    objectiveId: obj-l33-2
+auditAi:
+  id: audit-l33-exponential-growth-decay
+  promptPtBR: Uma IA calculou a massa restante de 100 mg após duas meias-vidas.
+  aiSteps:
+    - "Passo 1: Após 1 meia-vida, perde metade e restam 50 mg"
+    - "Passo 2: Na segunda meia-vida, perde mais 50 mg e chega a 0 mg"
+  faultyStepIndex: 1
+  errorTypes:
+    - Aplicou subtração linear em vez de fator multiplicativo exponencial
+    - Errou a conversão de log10 para ln
+    - Esqueceu de inverter o sinal da desigualdade
+  correctErrorType: Aplicou subtração linear em vez de fator multiplicativo exponencial
+  explanationPtBR: "No decaimento exponencial, cada meia-vida multiplica o valor
+    atual por 1/2: após 2 meias-vidas restam 50 * (1/2) = 25 mg, não 0 mg."

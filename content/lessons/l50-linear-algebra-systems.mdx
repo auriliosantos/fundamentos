@@ -1,0 +1,37 @@
+---
+id: l50-linear-algebra-systems
+nodeId: t1-linear-algebra-systems
+order: 50
+
+status: draft
+title:
+  ptBR: "Sistemas lineares, matrizes e espaços vetoriais"
+  en: "Linear Systems, Matrices & Vector Spaces"
+estimatedMinutes: 24
+visual: matrix-transform
+sources:
+  - ref: "Unicamp MA141 / MIT 18.06"
+    section: "Strang Linear Algebra §1–3"
+exerciseFile: "l50-linear-algebra-systems.yaml"
+---
+
+## 1. Intuição (*Strang Linear Algebra §1–3*)
+Sistemas de equações lineares `Ax = b` descrevem redes elétricas, regressões lineares e balanços de massa. Matrizes são transformações lineares que preservam origem e retas.
+
+## 2. Visual Interativo (*Strang Linear Algebra §1–3*)
+Ajuste os fatores de escala na matriz diagonal `2×2` abaixo e observe como a área do quadrado unitário é multiplicada por `det(A)`.
+
+## 3. Definição Formal (*Strang Linear Algebra §1–3*)
+Para `A = [[a, b], [c, d]]`, o **determinante** é `det(A) = ad - bc`. A matriz `A` é invertível se e somente se `det(A) ≠ 0`, caso em que `Ax = b` tem solução única `x = A^(-1)b`. Pelo teorema posto-nulidade, `rank(A) + nullity(A) = n`.
+
+## 4. Exemplo Resolvido (*Strang Linear Algebra §1–3*)
+Para `A = [[4, 2], [1, 3]]`, `det(A) = 4(3) - 2(1) = 12 - 2 = 10 ≠ 0`, logo `A` é invertível.
+
+## 5. Prática Auto-Corrigida (*Strang Linear Algebra §1–3*)
+Calcule determinantes `2×2` e verifique invertibilidade de sistemas lineares.
+
+## 6. Audit the AI (*Strang Linear Algebra §1–3*)
+Audite uma tentativa de inversão de matriz singular (`det(A) = 0`) gerada por IA.
+
+## 7. Recap (*Strang Linear Algebra §1–3*)
+Antes de inverter `A` ou assumir solução única em `Ax = b`, verifique sempre se `det(A) ≠ 0` (posto completo).

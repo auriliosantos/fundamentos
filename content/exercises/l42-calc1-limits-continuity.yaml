@@ -1,0 +1,28 @@
+lessonId: "l42-calc1-limits-continuity"
+nodeId: "t1-calc1-limits-continuity"
+exercises:
+  - id: "ex-l42-1"
+    promptPtBR: "Calcule o limite lim_{x->3} (x^2 - 9) / (x - 3)."
+    form: "equivalent"
+    hintsPtBR:
+      - "Fatore x^2 - 9 = (x - 3)(x + 3) e cancele (x - 3) para x != 3."
+    referenceCases:
+      - userLatex: "6"
+        expectedLatex: "6"
+        shouldPass: true
+      - userLatex: "0"
+        expectedLatex: "6"
+        shouldPass: false
+auditAi:
+  id: "audit-l42-calc1-limits-continuity"
+  promptPtBR: "Uma IA calculou lim_{x->0} (x + 2) / (x + 1) usando a regra de L'Hôpital."
+  aiSteps:
+    - "Passo 1: Deriva numerador e denominador separadamente: 1 / 1 = 1"
+    - "Passo 2: Conclui que o limite é 1"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Aplicou L'Hôpital fora de forma indeterminada (era 2/1 = 2)"
+    - "Errou a regra da cadeia"
+    - "Esqueceu constante de integração"
+  correctErrorType: "Aplicou L'Hôpital fora de forma indeterminada (era 2/1 = 2)"
+  explanationPtBR: "Em x = 0, (0 + 2)/(0 + 1) = 2/1 = 2 já é determinado; L'Hôpital não se aplica e produz resposta errada."
