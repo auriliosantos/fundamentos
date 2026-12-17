@@ -46,8 +46,8 @@ A Trilha 0 cobre o nivelamento do **Ensino Fundamental II (6º–9º ano)** ao *
 | `t1-analytic-geo-vectors` | 240 | **MAT3457** / **MAT0112** — Vetores e Geometria | **MA141** — Geometria Analítica e Vetores | **Álgebra Vetorial e Linear para Computação** |
 | `t1-linear-algebra-systems` | 240 | **MAT3457** — Álgebra Linear I | **MA327** — Álgebra Linear | **Álgebra Vetorial e Linear para Computação** |
 | `t1-linear-algebra-eigen` | 300 | **MAT0222** — Álgebra Linear II | **MA327** — Álgebra Linear | **Álgebra Vetorial e Linear para Computação** |
-| `t1-calc2-multivariable` | 240 | **MAT2454** — Cálculo Diferencial e Integral II | **MA211** — Cálculo II | — |
-| `t1-calc2-vector-integrals` | 300 | **MAT2455** — Cálculo Diferencial e Integral III | **MA211** — Cálculo II | — |
+| `t1-calc2-multivariable` | 240 | **MAT2454** — Cálculo Diferencial e Integral II | **MA211** — Cálculo II | **MA027** — Cálculo Diferencial e Integral 2 (IA0001) |
+| `t1-calc2-vector-integrals` | 300 | **MAT2455** — Cálculo Diferencial e Integral III | **MA211** — Cálculo II | **MA027** — Cálculo Diferencial e Integral 2 (IA0001) |
 | `t1-series-taylor` | 240 | **MAT2456** — Cálculo Diferencial e Integral IV | **MA311** — Cálculo III | — |
 | `t1-odes-laplace` | 300 | **MAT2456** — Cálculo Diferencial e Integral IV | **MA311** — Cálculo III | — |
 | `t1-prob-foundations` | 240 | **MAE0119** — Introdução à Probabilidade e à Estatística | **ME210** / **ME323** | **Estatística e Probabilidade para Computação** |
@@ -78,6 +78,9 @@ A Trilha 0 cobre o nivelamento do **Ensino Fundamental II (6º–9º ano)** ao *
   * **Matemática Discreta (60h):** *"Provas e Proposições; Teoria de Conjuntos; Indução Matemática e Definições Recursivas; Princípios de Contagem; Introdução a teoria dos números; Relações e Ordens Parciais."* — [PPC CIn UFPE 2024.1 PDF](https://drive.google.com/file/d/1931WD8m8MimDtOrrSzdlWB27CdP_wE4f/view?usp=sharing) (vinculado em [SecGrad CIn](https://secgrad.cin.ufpe.br/ciencia-da-computacao), `retrievedAt: 2026-12-17`)
   * **Lógica para Computação (60h):** *"Lógica proposicional: Sintaxe e Semântica. Provas por indução sobre conjuntos indutivos. Satisfatibilidade. Métodos de prova para lógica proposicional."* — [PPC CIn UFPE 2024.1 PDF](https://drive.google.com/file/d/1931WD8m8MimDtOrrSzdlWB27CdP_wE4f/view?usp=sharing) (`retrievedAt: 2026-12-17`)
   * **MA026 — Cálculo Diferencial e Integral 1 (60h):** *"Derivada de funções de uma variável; Propriedades básicas das funções de uma variável; Integrais de funções de uma variável."* — [PPC CIn UFPE 2024.1 PDF](https://drive.google.com/file/d/1931WD8m8MimDtOrrSzdlWB27CdP_wE4f/view?usp=sharing) (`retrievedAt: 2026-12-17`)
+* **UFPE CIn — Bacharelado em IA (`IA0001`, 2025) — Fontes Locais Verificadas:**
+  * **Grade `IA0001`:** Lista oficial com 76 componentes, incluindo `CIN0132` (Matemática Discreta para Computação, 60h), `CIN0138` (Álgebra Vetorial e Linear para Computação, 60h), `CIN0141` (Lógica para Computação, 60h), `CIN0142` (Estatística e Probabilidade para Computação, 60h), `MA026` e `MA027` (Cálculo 1 e 2, 60h cada), além de `CIN0215` (Avaliação de Modelos de IA, 60h), `CIN0211` (Ética em IA, 30h) e `CIN0220` (Inovações em Saúde com IA, 60h). — [ufpe-ia-IA0001.pdf](sources/ufpe-ia-IA0001.pdf) (`retrievedAt: 2026-12-17`)
+  * **`CIN0211` — Ética em Inteligência Artificial (30h):** *"Este curso aborda os desafios éticos e os impactos sociais da Inteligência Artificial (IA). O curso oferece uma visão abrangente sobre frameworks éticos, governança e aplicações práticas da ética em IA."* — [PPC IA completo.pdf](sources/PPC%20IA%20completo.pdf) (`retrievedAt: 2026-12-17`)
 
 ### 2.3 Decisões de Desenho onde as Universidades Divergem
 1. **Sequência de Cálculo (3 vs. 4 semestres):** A USP divide o cálculo em 4 disciplinas (`MAT2453`–`MAT2456`), enquanto a Unicamp condensa em 3 (`MA111`, `MA211`, `MA311`). **Escolha:** granularidade modular de 2–6 h (limites → derivadas → integrais → várias variáveis → cálculo vetorial → séries → EDOs/Laplace).
@@ -88,14 +91,13 @@ A Trilha 0 cobre o nivelamento do **Ensino Fundamental II (6º–9º ano)** ao *
 
 ## 3. Trilhas 2 a 7 — Nós Macro (Mapeamento Detalhado em Fases Futuras)
 
-* **Trilha 2 (Ciência da Computação):** Programação, Algoritmos & Complexidade, Arquitetura & Testes, Bancos de Dados, Arquitetura de Computadores/SO/Redes, Teoria da Computação.
+* **Trilha 2 (Ciência da Computação):** Programação (`CIN0133`), Algoritmos & Complexidade (`CIN0135`, `CIN0140`), Arquitetura & Testes (`CIN0136`, `CIN0163`, `CIN0168`), Bancos de Dados (`CIN0137`), Arquitetura de Computadores/SO/Redes (`CIN0134`, `CIN0018`), Teoria da Computação (`CIN0148`).
 * **Trilha 3 (Física & Química):** Mecânica essencial, Eletricidade & Magnetismo, Ondas & Semicondutores.
 * **Trilha 4 (Eletrônica & Embarcados):** Análise de Circuitos, Sinais/Sistemas/DSP/Controle, Eletrônica Analógica/Digital/Instrumentação, Microcontroladores/RTOS/Barramentos, PCB (KiCad)/Potência/EMC.
 * **Trilha 5 (Ponte Biomédica):** Fisiologia para Biossinais (ECG, SpO2, EEG, PA), Instrumentação Biomédica & Segurança Elétrica do Paciente.
 * **Trilha 6 (Validação de Sistemas Médicos):** IEC 62304, ISO 14971, ISO 13485, ANVISA RDC 657/2022 & RDC 751/2022, IEC 60601-1, IEC 62366-1, IEC 81001-5-1 e Projeto Integrador.
 * **Trilha 7 — Backlog (`status: "backlog"`, fora do MVP):** *Product, Design & Human Factors* (design thinking, pesquisa com usuários, elicitação de requisitos, escrita técnica, comunicação de risco, trabalho com equipe clínica). Avaliação via rubricas de autoavaliação + estudos de caso (nunca corrigida por LLM).
-* **Trilha 8 — Backlog (`status: "backlog"`, fora do MVP):** *AI/ML for Medical Systems* — foco em **validação de sistemas de ML**: métricas para dados clínicos desbalanceados, *data leakage*, calibração, viés/equidade (*bias/fairness*), *dataset shift*, validação clínica e expectativas regulatórias para SaMD baseado em ML. Todos os nós suportam *test-out*.
-  > ⚠ unverified (UFPE IA0001): Referência planejada para Trilhas 1–2 e Trilha 8 — **UFPE CIn Bacharelado em Inteligência Artificial (currículo `IA0001`, 2025)**: [SIGAA UFPE IA0001](https://sigaa.ufpe.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=6565537). A lista de disciplinas exige *postback* JS; aguardando exportação em PDF em `docs/sources/ufpe-ia-IA0001.pdf` para extração de códigos e ementas reais.
+* **Trilha 8 — Backlog (`status: "backlog"`, fora do MVP):** *AI/ML for Medical Systems* — foco em **validação de sistemas de ML**: métricas para dados clínicos desbalanceados, *data leakage*, calibração, viés/equidade (*bias/fairness*), *dataset shift*, validação clínica e expectativas regulatórias para SaMD baseado em ML. Todos os nós suportam *test-out*. Referências verificadas do currículo **UFPE CIn IA (`IA0001`, 2025)** em [ufpe-ia-IA0001.pdf](sources/ufpe-ia-IA0001.pdf) e [PPC IA completo.pdf](sources/PPC%20IA%20completo.pdf): `CIN0215` (*Avaliação de Modelos de IA*, 60h), `CIN0211` (*Ética em IA*, 30h), `CIN0220` (*Inovações em Saúde com IA*, 60h), `CIN0221` (*IA Explicável*, 60h) e `CIN0223` (*MLOps*, 60h).
 
 ---
 

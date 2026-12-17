@@ -809,7 +809,14 @@
       "estimatedMinutes": 180,
       "title": { "ptBR": "Métricas para Dados Clínicos Desbalanceados e Data Leakage", "en": "Evaluation Metrics for Imbalanced Clinical Data & Data Leakage" },
       "prerequisites": ["t1-statistical-inference", "t2-algorithms-complexity"],
-      "curriculumRefs": [],
+      "curriculumRefs": [
+        {
+          "source": "UFPE CIn IA0001 (CIN0215 - Avaliação de Modelos de IA)",
+          "url": "https://sigaa.ufpe.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=6565537",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "CIN0215 - AVALIAÇÃO DE MODELOS DE INTELIGÊNCIA ARTIFICIAL - 60h (Obrigatória, docs/sources/ufpe-ia-IA0001.pdf)."
+        }
+      ],
       "auditFocus": "Detectar vazamento de dados (patient-level split ausente) e uso enganoso de acurácia em classes clínicas raras."
     },
     {
@@ -822,7 +829,14 @@
       "estimatedMinutes": 180,
       "title": { "ptBR": "Calibração, Dataset Shift e Viés/Equidade", "en": "Calibration, Dataset Shift & Bias/Fairness" },
       "prerequisites": ["t8-ml-evaluation-imbalanced"],
-      "curriculumRefs": [],
+      "curriculumRefs": [
+        {
+          "source": "UFPE CIn IA0001 (CIN0211 - Ética em Inteligência Artificial)",
+          "url": "https://sigaa.ufpe.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=6565537",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Este curso aborda os desafios éticos e os impactos sociais da Inteligência Artificial (IA). O curso oferece uma visão abrangente sobre frameworks éticos, governança e aplicações práticas da ética em IA."
+        }
+      ],
       "auditFocus": "Auditar curvas de calibração, degradação por mudança de hospital/equipamento (dataset shift) e disparidades entre subgrupos."
     },
     {
@@ -835,7 +849,14 @@
       "estimatedMinutes": 180,
       "title": { "ptBR": "Validação Clínica e Expectativas Regulatórias para SaMD com ML", "en": "Clinical Validation & Regulatory Expectations for ML-based SaMD" },
       "prerequisites": ["t8-ml-calibration-shift-fairness", "t6-medical-standards-samd"],
-      "curriculumRefs": [],
+      "curriculumRefs": [
+        {
+          "source": "UFPE CIn IA0001 (CIN0220 - Inovações em Saúde com IA)",
+          "url": "https://sigaa.ufpe.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=6565537",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "CIN0220 - INOVAÇÕES EM SAÚDE COM INTELIGÊNCIA ARTIFICIAL - 60h (docs/sources/ufpe-ia-IA0001.pdf)."
+        }
+      ],
       "auditFocus": "Auditar plano de validação clínica e documentação regulatória (ANVISA/IEC) para modelo de ML médico proposto por IA."
     }
   ]
