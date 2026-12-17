@@ -34,3 +34,11 @@ export const fsrsCards = sqliteTable("fsrs_cards", {
   dueAt: text("due_at").notNull(),
   lastReviewedAt: text("last_reviewed_at"),
 });
+
+export const rubricEssays = sqliteTable("rubric_essays", {
+  lessonId: text("lesson_id").primaryKey(),
+  nodeId: text("node_id").notNull(),
+  essayText: text("essay_text").notNull(),
+  checkedCriteriaJson: text("checked_criteria_json").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
