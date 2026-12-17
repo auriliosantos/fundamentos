@@ -14,6 +14,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@fundamentos/math-engine": "workspace:*",
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"
   }

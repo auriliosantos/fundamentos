@@ -86,7 +86,16 @@ const CASES: Array<[string, string, MathForm, boolean]> = [
   ["25%", "0.25", "percentage", true],
   ["0.25", "25%", "percentage", false],
   ["50%", "\\frac{1}{2}", "percentage", true],
-  ["12.5%", "0.125", "percentage", true]
+  ["12.5%", "0.125", "percentage", true],
+
+  // Form negative control: mathematically equivalent but WRONG form (7)
+  ["\\frac{2}{4}", "\\frac{1}{2}", "lowest-terms", false],
+  ["2x + 3x", "5x", "simplified", false],
+  ["x^2 + 5x + 6", "(x + 2)(x + 3)", "factored", false],
+  ["(x + 2)(x + 3)", "x^2 + 5x + 6", "expanded", false],
+  ["1500", "1.5 \\times 10^3", "scientific-notation", false],
+  ["0.25", "25\\%", "percentage", false],
+  ["(2, 5)", "[2, 5)", "interval", false],
 ];
 
 describe("@fundamentos/math-engine", () => {
