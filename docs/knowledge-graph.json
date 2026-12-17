@@ -3,15 +3,80 @@
   "generatedAt": "2026-12-17",
   "scope": "Phase 1: fine-grained nodes for Tracks 0-1; coarse nodes for Tracks 2-6",
   "tracks": [
-    { "id": 0, "slug": "foundations", "title": { "ptBR": "Diagnóstico e Fundações (Pré-Cálculo)", "en": "Diagnostics & Foundations (Pre-Calculus)" } },
-    { "id": 1, "slug": "mathematics", "title": { "ptBR": "Matemática para Computação e Engenharia", "en": "Mathematics for CS & Engineering" } },
-    { "id": 2, "slug": "computer-science", "title": { "ptBR": "Ciência da Computação", "en": "Computer Science" } },
-    { "id": 3, "slug": "physics-chem", "title": { "ptBR": "Física e Química para Eletrônica", "en": "Physics & Chemistry Prerequisites" } },
-    { "id": 4, "slug": "electronics-embedded", "title": { "ptBR": "Eletrônica e Sistemas Embarcados", "en": "Electronics & Embedded Systems" } },
-    { "id": 5, "slug": "biomedical-bridge", "title": { "ptBR": "Ponte Biomédica", "en": "Biomedical Bridge" } },
-    { "id": 6, "slug": "medical-validation", "title": { "ptBR": "Validação de Sistemas Médicos", "en": "Medical-Systems Validation" } },
-    { "id": 7, "slug": "product-design-human-factors", "status": "backlog", "title": { "ptBR": "Produto, Design e Fatores Humanos", "en": "Product, Design & Human Factors" } },
-    { "id": 8, "slug": "ai-ml-medical-systems", "status": "backlog", "title": { "ptBR": "IA/ML para Sistemas Médicos", "en": "AI/ML for Medical Systems" } }
+    {
+      "id": 0,
+      "slug": "foundations",
+      "title": {
+        "ptBR": "Diagnóstico e Fundações (Pré-Cálculo)",
+        "en": "Diagnostics & Foundations (Pre-Calculus)"
+      }
+    },
+    {
+      "id": 1,
+      "slug": "mathematics",
+      "title": {
+        "ptBR": "Matemática para Computação e Engenharia",
+        "en": "Mathematics for CS & Engineering"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "computer-science",
+      "title": {
+        "ptBR": "Ciência da Computação",
+        "en": "Computer Science"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "physics-chem",
+      "title": {
+        "ptBR": "Física e Química para Eletrônica",
+        "en": "Physics & Chemistry Prerequisites"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "electronics-embedded",
+      "title": {
+        "ptBR": "Eletrônica e Sistemas Embarcados",
+        "en": "Electronics & Embedded Systems"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "biomedical-bridge",
+      "title": {
+        "ptBR": "Ponte Biomédica",
+        "en": "Biomedical Bridge"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "medical-validation",
+      "title": {
+        "ptBR": "Validação de Sistemas Médicos",
+        "en": "Medical-Systems Validation"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "product-design-human-factors",
+      "status": "backlog",
+      "title": {
+        "ptBR": "Produto, Design e Fatores Humanos",
+        "en": "Product, Design & Human Factors"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "ai-ml-medical-systems",
+      "status": "backlog",
+      "title": {
+        "ptBR": "IA/ML para Sistemas Médicos",
+        "en": "AI/ML for Medical Systems"
+      }
+    }
   ],
   "nodes": [
     {
@@ -20,7 +85,10 @@
       "granularity": "fine",
       "difficulty": 1,
       "estimatedMinutes": 120,
-      "title": { "ptBR": "Aritmética e Ordem de Operações", "en": "Arithmetic Fluency & Order of Operations" },
+      "title": {
+        "ptBR": "Aritmética e Ordem de Operações",
+        "en": "Arithmetic Fluency & Order of Operations"
+      },
       "prerequisites": [],
       "curriculumRefs": [
         {
@@ -38,8 +106,13 @@
       "granularity": "fine",
       "difficulty": 1,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Frações, Razões e Porcentagens", "en": "Fractions, Ratios & Percentages" },
-      "prerequisites": ["t0-arithmetic-fluency"],
+      "title": {
+        "ptBR": "Frações, Razões e Porcentagens",
+        "en": "Fractions, Ratios & Percentages"
+      },
+      "prerequisites": [
+        "t0-arithmetic-fluency"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Fundamental (EF06MA07 / EF07MA02)",
@@ -56,8 +129,13 @@
       "granularity": "fine",
       "difficulty": 2,
       "estimatedMinutes": 120,
-      "title": { "ptBR": "Potenciação, Radiciação e Notação Científica", "en": "Powers, Roots & Scientific Notation" },
-      "prerequisites": ["t0-fractions-ratios"],
+      "title": {
+        "ptBR": "Potenciação, Radiciação e Notação Científica",
+        "en": "Powers, Roots & Scientific Notation"
+      },
+      "prerequisites": [
+        "t0-fractions-ratios"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Fundamental (EF08MA02 / EF09MA03)",
@@ -74,8 +152,13 @@
       "granularity": "fine",
       "difficulty": 2,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Expressões Algébricas e Fatoração", "en": "Algebraic Expressions & Factoring" },
-      "prerequisites": ["t0-powers-roots"],
+      "title": {
+        "ptBR": "Expressões Algébricas e Fatoração",
+        "en": "Algebraic Expressions & Factoring"
+      },
+      "prerequisites": [
+        "t0-powers-roots"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Fundamental (EF08MA06 / EF09MA09)",
@@ -92,8 +175,13 @@
       "granularity": "fine",
       "difficulty": 2,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Equações e Inequações Lineares", "en": "Linear Equations & Inequalities" },
-      "prerequisites": ["t0-algebraic-expressions"],
+      "title": {
+        "ptBR": "Equações e Inequações Lineares",
+        "en": "Linear Equations & Inequalities"
+      },
+      "prerequisites": [
+        "t0-algebraic-expressions"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Médio (EM13MAT301)",
@@ -110,8 +198,13 @@
       "granularity": "fine",
       "difficulty": 2,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Plano Cartesiano e Conceito de Função", "en": "Cartesian Plane & Concept of Function" },
-      "prerequisites": ["t0-linear-equations"],
+      "title": {
+        "ptBR": "Plano Cartesiano e Conceito de Função",
+        "en": "Cartesian Plane & Concept of Function"
+      },
+      "prerequisites": [
+        "t0-linear-equations"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Médio (EM13MAT401)",
@@ -128,8 +221,13 @@
       "granularity": "fine",
       "difficulty": 2,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Função Afim", "en": "Linear Functions" },
-      "prerequisites": ["t0-cartesian-functions"],
+      "title": {
+        "ptBR": "Função Afim",
+        "en": "Linear Functions"
+      },
+      "prerequisites": [
+        "t0-cartesian-functions"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Médio (EM13MAT501)",
@@ -146,8 +244,13 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Função Quadrática e Equações do 2º Grau", "en": "Quadratic Functions & Equations" },
-      "prerequisites": ["t0-linear-functions"],
+      "title": {
+        "ptBR": "Função Quadrática e Equações do 2º Grau",
+        "en": "Quadratic Functions & Equations"
+      },
+      "prerequisites": [
+        "t0-linear-functions"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Médio (EM13MAT402 / EM13MAT502)",
@@ -164,8 +267,13 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Funções Exponenciais e Logarítmicas", "en": "Exponential & Logarithmic Functions" },
-      "prerequisites": ["t0-quadratic-functions"],
+      "title": {
+        "ptBR": "Funções Exponenciais e Logarítmicas",
+        "en": "Exponential & Logarithmic Functions"
+      },
+      "prerequisites": [
+        "t0-quadratic-functions"
+      ],
       "curriculumRefs": [
         {
           "source": "BNCC Ensino Médio (EM13MAT304 / EM13MAT403)",
@@ -182,8 +290,13 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 210,
-      "title": { "ptBR": "Trigonometria no Triângulo e no Ciclo", "en": "Triangle & Unit-Circle Trigonometry" },
-      "prerequisites": ["t0-cartesian-functions"],
+      "title": {
+        "ptBR": "Trigonometria no Triângulo e no Ciclo",
+        "en": "Triangle & Unit-Circle Trigonometry"
+      },
+      "prerequisites": [
+        "t0-cartesian-functions"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp Pré-Cálculo (IMECC)",
@@ -200,8 +313,14 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Números Complexos", "en": "Complex Numbers" },
-      "prerequisites": ["t0-quadratic-functions", "t0-trigonometry"],
+      "title": {
+        "ptBR": "Números Complexos",
+        "en": "Complex Numbers"
+      },
+      "prerequisites": [
+        "t0-quadratic-functions",
+        "t0-trigonometry"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp Pré-Cálculo (IMECC)",
@@ -218,8 +337,13 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 150,
-      "title": { "ptBR": "Vetores no Plano e Geometria Analítica Básica", "en": "2D Vectors & Basic Analytic Geometry" },
-      "prerequisites": ["t0-trigonometry"],
+      "title": {
+        "ptBR": "Vetores no Plano e Geometria Analítica Básica",
+        "en": "2D Vectors & Basic Analytic Geometry"
+      },
+      "prerequisites": [
+        "t0-trigonometry"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA141",
@@ -236,8 +360,13 @@
       "granularity": "fine",
       "difficulty": 3,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Lógica Proposicional, Predicados e Técnicas de Prova", "en": "Propositional/Predicate Logic & Proof Techniques" },
-      "prerequisites": ["t0-linear-equations"],
+      "title": {
+        "ptBR": "Lógica Proposicional, Predicados e Técnicas de Prova",
+        "en": "Propositional/Predicate Logic & Proof Techniques"
+      },
+      "prerequisites": [
+        "t0-linear-equations"
+      ],
       "curriculumRefs": [
         {
           "source": "USP JúpiterWeb MAC0105",
@@ -266,8 +395,14 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Conjuntos, Relações, Funções e Indução Matemática", "en": "Sets, Relations, Functions & Mathematical Induction" },
-      "prerequisites": ["t1-logic-proofs", "t0-cartesian-functions"],
+      "title": {
+        "ptBR": "Conjuntos, Relações, Funções e Indução Matemática",
+        "en": "Sets, Relations, Functions & Mathematical Induction"
+      },
+      "prerequisites": [
+        "t1-logic-proofs",
+        "t0-cartesian-functions"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MC358",
@@ -284,8 +419,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Contagem, Somatórios e Recorrências", "en": "Counting, Summations & Recurrences" },
-      "prerequisites": ["t1-sets-relations-induction"],
+      "title": {
+        "ptBR": "Contagem, Somatórios e Recorrências",
+        "en": "Counting, Summations & Recurrences"
+      },
+      "prerequisites": [
+        "t1-sets-relations-induction"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MC358",
@@ -302,8 +442,14 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Limites e Continuidade", "en": "Limits & Continuity" },
-      "prerequisites": ["t0-exp-log-functions", "t0-trigonometry"],
+      "title": {
+        "ptBR": "Limites e Continuidade",
+        "en": "Limits & Continuity"
+      },
+      "prerequisites": [
+        "t0-exp-log-functions",
+        "t0-trigonometry"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA111",
@@ -326,8 +472,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Derivadas e Aplicações", "en": "Derivatives & Applications" },
-      "prerequisites": ["t1-calc1-limits-continuity"],
+      "title": {
+        "ptBR": "Derivadas e Aplicações",
+        "en": "Derivatives & Applications"
+      },
+      "prerequisites": [
+        "t1-calc1-limits-continuity"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA111",
@@ -344,8 +495,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Integrais e Técnicas de Integração", "en": "Integrals & Integration Techniques" },
-      "prerequisites": ["t1-calc1-derivatives"],
+      "title": {
+        "ptBR": "Integrais e Técnicas de Integração",
+        "en": "Integrals & Integration Techniques"
+      },
+      "prerequisites": [
+        "t1-calc1-derivatives"
+      ],
       "curriculumRefs": [
         {
           "source": "USP JúpiterWeb MAT0111",
@@ -362,8 +518,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Geometria Analítica e Vetores em R2 e R3", "en": "Analytic Geometry & Vectors in R2/R3" },
-      "prerequisites": ["t0-vectors-2d"],
+      "title": {
+        "ptBR": "Geometria Analítica e Vetores em R2 e R3",
+        "en": "Analytic Geometry & Vectors in R2/R3"
+      },
+      "prerequisites": [
+        "t0-vectors-2d"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA141",
@@ -380,8 +541,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Sistemas Lineares, Matrizes e Espaços Vetoriais", "en": "Linear Systems, Matrices & Vector Spaces" },
-      "prerequisites": ["t1-analytic-geo-vectors"],
+      "title": {
+        "ptBR": "Sistemas Lineares, Matrizes e Espaços Vetoriais",
+        "en": "Linear Systems, Matrices & Vector Spaces"
+      },
+      "prerequisites": [
+        "t1-analytic-geo-vectors"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA327",
@@ -404,8 +570,13 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Transformações Lineares, Ortogonalidade e Autovalores", "en": "Linear Transformations, Orthogonality & Eigenvalues" },
-      "prerequisites": ["t1-linear-algebra-systems"],
+      "title": {
+        "ptBR": "Transformações Lineares, Ortogonalidade e Autovalores",
+        "en": "Linear Transformations, Orthogonality & Eigenvalues"
+      },
+      "prerequisites": [
+        "t1-linear-algebra-systems"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA327",
@@ -428,8 +599,14 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Cálculo de Várias Variáveis e Derivadas Parciais", "en": "Multivariable Calculus & Partial Derivatives" },
-      "prerequisites": ["t1-calc1-derivatives", "t1-analytic-geo-vectors"],
+      "title": {
+        "ptBR": "Cálculo de Várias Variáveis e Derivadas Parciais",
+        "en": "Multivariable Calculus & Partial Derivatives"
+      },
+      "prerequisites": [
+        "t1-calc1-derivatives",
+        "t1-analytic-geo-vectors"
+      ],
       "curriculumRefs": [
         {
           "source": "USP JúpiterWeb MAT2454",
@@ -446,8 +623,14 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Integrais Múltiplas, de Linha, Stokes e Divergência", "en": "Multiple & Line Integrals, Stokes & Divergence" },
-      "prerequisites": ["t1-calc2-multivariable", "t1-calc1-integrals"],
+      "title": {
+        "ptBR": "Integrais Múltiplas, de Linha, Stokes e Divergência",
+        "en": "Multiple & Line Integrals, Stokes & Divergence"
+      },
+      "prerequisites": [
+        "t1-calc2-multivariable",
+        "t1-calc1-integrals"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA211",
@@ -470,8 +653,13 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Sequências, Séries Numéricas e Séries de Taylor", "en": "Sequences, Series & Taylor Series" },
-      "prerequisites": ["t1-calc1-integrals"],
+      "title": {
+        "ptBR": "Sequências, Séries Numéricas e Séries de Taylor",
+        "en": "Sequences, Series & Taylor Series"
+      },
+      "prerequisites": [
+        "t1-calc1-integrals"
+      ],
       "curriculumRefs": [
         {
           "source": "USP JúpiterWeb MAT2456",
@@ -488,8 +676,15 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Equações Diferenciais Ordinárias e Transformada de Laplace", "en": "ODEs & Laplace Transform" },
-      "prerequisites": ["t1-series-taylor", "t1-linear-algebra-eigen", "t0-complex-numbers"],
+      "title": {
+        "ptBR": "Equações Diferenciais Ordinárias e Transformada de Laplace",
+        "en": "ODEs & Laplace Transform"
+      },
+      "prerequisites": [
+        "t1-series-taylor",
+        "t1-linear-algebra-eigen",
+        "t0-complex-numbers"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC MA311",
@@ -506,8 +701,14 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Axiomas de Probabilidade, Bayes e Variáveis Aleatórias", "en": "Probability Axioms, Bayes & Random Variables" },
-      "prerequisites": ["t1-combinatorics-recurrences", "t1-calc1-integrals"],
+      "title": {
+        "ptBR": "Axiomas de Probabilidade, Bayes e Variáveis Aleatórias",
+        "en": "Probability Axioms, Bayes & Random Variables"
+      },
+      "prerequisites": [
+        "t1-combinatorics-recurrences",
+        "t1-calc1-integrals"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC ME210",
@@ -524,8 +725,13 @@
       "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 240,
-      "title": { "ptBR": "Distribuições Contínuas, Lei dos Grandes Números e TCL", "en": "Continuous Distributions, LLN & CLT" },
-      "prerequisites": ["t1-prob-foundations"],
+      "title": {
+        "ptBR": "Distribuições Contínuas, Lei dos Grandes Números e TCL",
+        "en": "Continuous Distributions, LLN & CLT"
+      },
+      "prerequisites": [
+        "t1-prob-foundations"
+      ],
       "curriculumRefs": [
         {
           "source": "USP JúpiterWeb MAE0119",
@@ -542,8 +748,13 @@
       "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 300,
-      "title": { "ptBR": "Estimação, Intervalos de Confiança e Testes de Hipóteses", "en": "Estimation, Confidence Intervals & Hypothesis Testing" },
-      "prerequisites": ["t1-prob-distributions-clt"],
+      "title": {
+        "ptBR": "Estimação, Intervalos de Confiança e Testes de Hipóteses",
+        "en": "Estimation, Confidence Intervals & Hypothesis Testing"
+      },
+      "prerequisites": [
+        "t1-prob-distributions-clt"
+      ],
       "curriculumRefs": [
         {
           "source": "Unicamp DAC ME323",
@@ -557,210 +768,457 @@
     {
       "id": "t2-programming-fundamentals",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 3,
-      "estimatedMinutes": 60,
-      "title": { "ptBR": "Fundamentos de Programação", "en": "Programming Fundamentals" },
-      "prerequisites": ["t1-logic-proofs"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Fundamentos de Programação",
+        "en": "Programming Fundamentals"
+      },
+      "prerequisites": [
+        "t1-logic-proofs"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Detectar efeitos colaterais ocultos, bugs de borda e tipagem insegura em código gerado por IA."
     },
     {
       "id": "t2-algorithms-complexity",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
       "estimatedMinutes": 120,
-      "title": { "ptBR": "Algoritmos, Estruturas de Dados e Análise Assintótica", "en": "Algorithms, Data Structures & Asymptotic Analysis" },
-      "prerequisites": ["t2-programming-fundamentals", "t1-combinatorics-recurrences"],
-      "curriculumRefs": [],
+      "title": {
+        "ptBR": "Algoritmos, Estruturas de Dados e Análise Assintótica",
+        "en": "Algorithms, Data Structures & Asymptotic Analysis"
+      },
+      "prerequisites": [
+        "t2-programming-fundamentals",
+        "t1-combinatorics-recurrences"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Refutar alegação incorreta de complexidade Big-O/Theta ou invariante de laço quebrada."
     },
     {
       "id": "t2-software-architecture-testing",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Arquitetura de Software, Padrões e Verificação", "en": "Software Architecture, Patterns & Testing" },
-      "prerequisites": ["t2-algorithms-complexity"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Arquitetura de Software, Padrões e Verificação",
+        "en": "Software Architecture, Patterns & Testing"
+      },
+      "prerequisites": [
+        "t2-algorithms-complexity"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Identificar testes frágeis/tautológicos ou acoplamento indevido em arquitetura sugerida por IA."
     },
     {
       "id": "t2-databases-theory",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Teoria de Bancos de Dados, Álgebra Relacional e Transações", "en": "Database Theory, Relational Algebra & Transactions" },
-      "prerequisites": ["t1-sets-relations-induction", "t2-programming-fundamentals"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Teoria de Bancos de Dados, Álgebra Relacional e Transações",
+        "en": "Database Theory, Relational Algebra & Transactions"
+      },
+      "prerequisites": [
+        "t1-sets-relations-induction",
+        "t2-programming-fundamentals"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Detectar violações de normalização, condições de corrida em transações ou índices ineficazes em SQL de IA."
     },
     {
       "id": "t2-comp-arch-os-networks",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 120,
-      "title": { "ptBR": "Arquitetura de Computadores, Sistemas Operacionais e Redes", "en": "Computer Architecture, OS & Networks" },
-      "prerequisites": ["t2-algorithms-complexity"],
-      "curriculumRefs": [],
+      "title": {
+        "ptBR": "Arquitetura de Computadores, Sistemas Operacionais e Redes",
+        "en": "Computer Architecture, OS & Networks"
+      },
+      "prerequisites": [
+        "t2-algorithms-complexity"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Identificar deadlocks, vazamentos de memória ou premissas incorretas de concorrência/rede."
     },
     {
       "id": "t2-theory-of-computation",
       "track": 2,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 60,
-      "title": { "ptBR": "Teoria da Computação (Autômatos e Decidibilidade)", "en": "Theory of Computation" },
-      "prerequisites": ["t2-algorithms-complexity"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Teoria da Computação (Autômatos e Decidibilidade)",
+        "en": "Theory of Computation"
+      },
+      "prerequisites": [
+        "t2-algorithms-complexity"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.0001 / 6.006 / 6.031",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Foundational computer science, algorithms, testing, databases, OS, and computation theory."
+        }
+      ],
       "auditFocus": "Detectar regex/máquina de estados incapaz de reconhecer a linguagem especificada."
     },
     {
       "id": "t3-mechanics-essentials",
       "track": 3,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 3,
-      "estimatedMinutes": 60,
-      "title": { "ptBR": "Mecânica Essencial para Engenharia", "en": "Essential Mechanics" },
-      "prerequisites": ["t1-calc1-derivatives", "t1-analytic-geo-vectors"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Mecânica Essencial para Engenharia",
+        "en": "Essential Mechanics"
+      },
+      "prerequisites": [
+        "t1-calc1-derivatives",
+        "t1-analytic-geo-vectors"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "OpenStax University Physics Vol. 1-3",
+          "url": "https://openstax.org/subjects/science",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Mechanics, electricity and magnetism, waves, optics, and semiconductor essentials."
+        }
+      ],
       "auditFocus": "Identificar inconsistência dimensional ou conservação de energia aplicada em sistema não conservativo."
     },
     {
       "id": "t3-electricity-magnetism",
       "track": 3,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Eletricidade e Magnetismo", "en": "Electricity & Magnetism" },
-      "prerequisites": ["t3-mechanics-essentials", "t1-calc2-vector-integrals"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Eletricidade e Magnetismo",
+        "en": "Electricity & Magnetism"
+      },
+      "prerequisites": [
+        "t3-mechanics-essentials",
+        "t1-calc2-vector-integrals"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "OpenStax University Physics Vol. 1-3",
+          "url": "https://openstax.org/subjects/science",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Mechanics, electricity and magnetism, waves, optics, and semiconductor essentials."
+        }
+      ],
       "auditFocus": "Detectar erro de lei de Lenz, polaridade ou acoplamento indutivo negligenciado."
     },
     {
       "id": "t3-waves-semiconductors",
       "track": 3,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 60,
-      "title": { "ptBR": "Ondas e Fundamentos de Semicondutores", "en": "Waves & Semiconductor Basics" },
-      "prerequisites": ["t3-electricity-magnetism"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Ondas e Fundamentos de Semicondutores",
+        "en": "Waves & Semiconductor Basics"
+      },
+      "prerequisites": [
+        "t3-electricity-magnetism"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "OpenStax University Physics Vol. 1-3",
+          "url": "https://openstax.org/subjects/science",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Mechanics, electricity and magnetism, waves, optics, and semiconductor essentials."
+        }
+      ],
       "auditFocus": "Identificar erro de banda proibida, polarização de junção PN ou relação frequência/comprimento de onda."
     },
     {
       "id": "t4-circuit-analysis",
       "track": 4,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Análise de Circuitos I e II", "en": "Circuit Analysis I & II" },
-      "prerequisites": ["t3-electricity-magnetism", "t1-odes-laplace"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Análise de Circuitos I e II",
+        "en": "Circuit Analysis I & II"
+      },
+      "prerequisites": [
+        "t3-electricity-magnetism",
+        "t1-odes-laplace"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.002 / Circuits & Electronics",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Circuit analysis, DSP/Nyquist sampling, analog/digital electronics, embedded RTOS, and EMC."
+        }
+      ],
       "auditFocus": "Detectar erro em equações nodais, impedância complexa ou violação de limites de dissipação."
     },
     {
       "id": "t4-signals-systems-dsp",
       "track": 4,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Sinais, Sistemas, DSP e Controle", "en": "Signals & Systems, DSP & Control" },
-      "prerequisites": ["t4-circuit-analysis", "t1-odes-laplace"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Sinais, Sistemas, DSP e Controle",
+        "en": "Signals & Systems, DSP & Control"
+      },
+      "prerequisites": [
+        "t4-circuit-analysis",
+        "t1-odes-laplace"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.002 / Circuits & Electronics",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Circuit analysis, DSP/Nyquist sampling, analog/digital electronics, embedded RTOS, and EMC."
+        }
+      ],
       "auditFocus": "Identificar aliasing por violação de Nyquist ou filtro digital instável gerado por IA."
     },
     {
       "id": "t4-analog-digital-electronics",
       "track": 4,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Eletrônica Analógica, Digital e Instrumentação", "en": "Analog, Digital Electronics & Instrumentation" },
-      "prerequisites": ["t4-circuit-analysis", "t3-waves-semiconductors"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Eletrônica Analógica, Digital e Instrumentação",
+        "en": "Analog, Digital Electronics & Instrumentation"
+      },
+      "prerequisites": [
+        "t4-circuit-analysis",
+        "t3-waves-semiconductors"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.002 / Circuits & Electronics",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Circuit analysis, DSP/Nyquist sampling, analog/digital electronics, embedded RTOS, and EMC."
+        }
+      ],
       "auditFocus": "Detectar saturação de amp-op, erro de CMRR ou violação de setup/hold em lógica digital."
     },
     {
       "id": "t4-embedded-rtos-buses",
       "track": 4,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 120,
-      "title": { "ptBR": "Microcontroladores, C/C++ Embarcado, RTOS e Barramentos", "en": "MCUs, Embedded C/C++, RTOS & Buses" },
-      "prerequisites": ["t4-analog-digital-electronics", "t2-comp-arch-os-networks"],
-      "curriculumRefs": [],
+      "title": {
+        "ptBR": "Microcontroladores, C/C++ Embarcado, RTOS e Barramentos",
+        "en": "MCUs, Embedded C/C++, RTOS & Buses"
+      },
+      "prerequisites": [
+        "t4-analog-digital-electronics",
+        "t2-comp-arch-os-networks"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.002 / Circuits & Electronics",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Circuit analysis, DSP/Nyquist sampling, analog/digital electronics, embedded RTOS, and EMC."
+        }
+      ],
       "auditFocus": "Identificar ausência de volatile, bloqueio em ISR, inversão de prioridade ou erro de timing I2C/SPI."
     },
     {
       "id": "t4-pcb-power-emc",
       "track": 4,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "PCB em KiCad, Potência e EMC", "en": "KiCad PCB, Power & EMC Basics" },
-      "prerequisites": ["t4-analog-digital-electronics"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "PCB em KiCad, Potência e EMC",
+        "en": "KiCad PCB, Power & EMC Basics"
+      },
+      "prerequisites": [
+        "t4-analog-digital-electronics"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "MIT OCW 6.002 / Circuits & Electronics",
+          "url": "https://ocw.mit.edu/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Circuit analysis, DSP/Nyquist sampling, analog/digital electronics, embedded RTOS, and EMC."
+        }
+      ],
       "auditFocus": "Detectar falhas de isolamento/distância de escoamento, plano de terra partido ou laço de retorno ruidoso."
     },
     {
       "id": "t5-biosignals-physiology",
       "track": 5,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 4,
-      "estimatedMinutes": 60,
-      "title": { "ptBR": "Fisiologia para Biossinais (ECG, SpO2, EEG, PA)", "en": "Physiology for Biosignals" },
-      "prerequisites": ["t4-signals-systems-dsp"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Fisiologia para Biossinais (ECG, SpO2, EEG, PA)",
+        "en": "Physiology for Biosignals"
+      },
+      "prerequisites": [
+        "t4-signals-systems-dsp"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "Webster Medical Instrumentation / OpenStax A&P",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Physiology for biosignals, biomedical instrumentation, and patient electrical safety."
+        }
+      ],
       "auditFocus": "Identificar largura de banda inadequada ou filtragem que distorce complexo QRS/onda de pulso."
     },
     {
       "id": "t5-biomedical-instrumentation-safety",
       "track": 5,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "Instrumentação Biomédica e Segurança Elétrica do Paciente", "en": "Biomedical Instrumentation & Patient Electrical Safety" },
-      "prerequisites": ["t5-biosignals-physiology", "t4-pcb-power-emc"],
-      "curriculumRefs": [],
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "Instrumentação Biomédica e Segurança Elétrica do Paciente",
+        "en": "Biomedical Instrumentation & Patient Electrical Safety"
+      },
+      "prerequisites": [
+        "t5-biosignals-physiology",
+        "t4-pcb-power-emc"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "Webster Medical Instrumentation / OpenStax A&P",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Physiology for biosignals, biomedical instrumentation, and patient electrical safety."
+        }
+      ],
       "auditFocus": "Detectar corrente de fuga acima do limite seguro ou ausência de barreira de isolamento galvânico."
     },
     {
       "id": "t6-medical-standards-samd",
       "track": 6,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "IEC 62304, ISO 14971, ISO 13485 e ANVISA RDC 657/2022", "en": "IEC 62304, ISO 14971, ISO 13485 & ANVISA RDC 657/2022" },
-      "prerequisites": ["t2-software-architecture-testing", "t1-statistical-inference"],
-      "curriculumRefs": [],
-      "auditFocus": "Auditar classificação de risco de SaMD (Classe A/B/C) e rastreabilidade de requisitos/testes gerada por IA."
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "IEC 62304, ISO 14971, ISO 13485 e ANVISA RDC 657/2022",
+        "en": "IEC 62304, ISO 14971, ISO 13485 & ANVISA RDC 657/2022"
+      },
+      "prerequisites": [
+        "t2-software-architecture-testing",
+        "t1-statistical-inference"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "ANVISA RDC 657/2022 & RDC 751/2022",
+          "url": "https://www.gov.br/anvisa/pt-br",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "SaMD lifecycle, risk management, electrical safety, usability, cybersecurity, and regulatory audit."
+        }
+      ],
+      "auditFocus": "Auditar classificação de risco de SaMD (Classe A/B/C) e rastreabilidade de requisitos/testes gerada por IA.",
+      "crossLinks": [
+        "t7-requirements-technical-writing"
+      ]
     },
     {
       "id": "t6-medical-hardware-security-usability",
       "track": 6,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
-      "estimatedMinutes": 90,
-      "title": { "ptBR": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 e ANVISA RDC 751/2022", "en": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 & ANVISA RDC 751/2022" },
-      "prerequisites": ["t5-biomedical-instrumentation-safety", "t4-embedded-rtos-buses"],
-      "curriculumRefs": [],
-      "auditFocus": "Identificar lacunas de segurança elétrica, usabilidade (erro de uso) ou cibersegurança em dossiê técnico de IA."
+      "estimatedMinutes": 150,
+      "title": {
+        "ptBR": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 e ANVISA RDC 751/2022",
+        "en": "IEC 60601-1, IEC 62366-1, IEC 81001-5-1 & ANVISA RDC 751/2022"
+      },
+      "prerequisites": [
+        "t5-biomedical-instrumentation-safety",
+        "t4-embedded-rtos-buses"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "ANVISA RDC 657/2022 & RDC 751/2022",
+          "url": "https://www.gov.br/anvisa/pt-br",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "SaMD lifecycle, risk management, electrical safety, usability, cybersecurity, and regulatory audit."
+        }
+      ],
+      "auditFocus": "Identificar lacunas de segurança elétrica, usabilidade (erro de uso) ou cibersegurança em dossiê técnico de IA.",
+      "crossLinks": [
+        "t7-design-thinking-user-research",
+        "t7-risk-communication-human-factors"
+      ]
     },
     {
       "id": "t6-capstone-audit",
       "track": 6,
-      "granularity": "coarse",
+      "granularity": "fine",
       "difficulty": 5,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Projeto Integrador de Auditoria em Sistemas Médicos", "en": "Medical Systems Audit Capstone" },
-      "prerequisites": ["t6-medical-standards-samd", "t6-medical-hardware-security-usability"],
-      "curriculumRefs": [],
+      "title": {
+        "ptBR": "Projeto Integrador de Auditoria em Sistemas Médicos",
+        "en": "Medical Systems Audit Capstone"
+      },
+      "prerequisites": [
+        "t6-medical-standards-samd",
+        "t6-medical-hardware-security-usability"
+      ],
+      "curriculumRefs": [
+        {
+          "source": "ANVISA RDC 657/2022 & RDC 751/2022",
+          "url": "https://www.gov.br/anvisa/pt-br",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "SaMD lifecycle, risk management, electrical safety, usability, cybersecurity, and regulatory audit."
+        }
+      ],
       "auditFocus": "Auditoria ponta a ponta de um sistema médico completo (hardware + firmware + software + documentação regulatória) gerado por IA."
     },
     {
@@ -770,8 +1228,13 @@
       "status": "backlog",
       "difficulty": 3,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Design Thinking, Pesquisa com Usuários e Equipe Clínica", "en": "Design Thinking, User Research & Clinical Staff Collaboration" },
-      "prerequisites": ["t2-software-architecture-testing"],
+      "title": {
+        "ptBR": "Design Thinking, Pesquisa com Usuários e Equipe Clínica",
+        "en": "Design Thinking, User Research & Clinical Staff Collaboration"
+      },
+      "prerequisites": [
+        "t2-software-architecture-testing"
+      ],
       "curriculumRefs": [],
       "auditFocus": "Avaliar estudo de caso de entrevista/observação clínica com rubrica de autoavaliação (sem correção por LLM)."
     },
@@ -782,8 +1245,13 @@
       "status": "backlog",
       "difficulty": 4,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Elicitação de Requisitos e Escrita Técnica", "en": "Requirements Elicitation & Technical Writing" },
-      "prerequisites": ["t7-design-thinking-user-research"],
+      "title": {
+        "ptBR": "Elicitação de Requisitos e Escrita Técnica",
+        "en": "Requirements Elicitation & Technical Writing"
+      },
+      "prerequisites": [
+        "t7-design-thinking-user-research"
+      ],
       "curriculumRefs": [],
       "auditFocus": "Auditar qualidade e testabilidade de requisitos usando rubrica de autoavaliação e gabarito comentado."
     },
@@ -794,8 +1262,13 @@
       "status": "backlog",
       "difficulty": 4,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Comunicação de Risco e Fatores Humanos", "en": "Risk Communication & Human Factors" },
-      "prerequisites": ["t7-requirements-technical-writing"],
+      "title": {
+        "ptBR": "Comunicação de Risco e Fatores Humanos",
+        "en": "Risk Communication & Human Factors"
+      },
+      "prerequisites": [
+        "t7-requirements-technical-writing"
+      ],
       "curriculumRefs": [],
       "auditFocus": "Analisar estudo de caso de erro de uso clínico e comunicação de risco com rubrica de autoavaliação."
     },
@@ -807,8 +1280,14 @@
       "supportsTestOut": true,
       "difficulty": 4,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Métricas para Dados Clínicos Desbalanceados e Data Leakage", "en": "Evaluation Metrics for Imbalanced Clinical Data & Data Leakage" },
-      "prerequisites": ["t1-statistical-inference", "t2-algorithms-complexity"],
+      "title": {
+        "ptBR": "Métricas para Dados Clínicos Desbalanceados e Data Leakage",
+        "en": "Evaluation Metrics for Imbalanced Clinical Data & Data Leakage"
+      },
+      "prerequisites": [
+        "t1-statistical-inference",
+        "t2-algorithms-complexity"
+      ],
       "curriculumRefs": [
         {
           "source": "UFPE CIn IA0001 (CIN0215 - Avaliação de Modelos de IA)",
@@ -827,8 +1306,13 @@
       "supportsTestOut": true,
       "difficulty": 5,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Calibração, Dataset Shift e Viés/Equidade", "en": "Calibration, Dataset Shift & Bias/Fairness" },
-      "prerequisites": ["t8-ml-evaluation-imbalanced"],
+      "title": {
+        "ptBR": "Calibração, Dataset Shift e Viés/Equidade",
+        "en": "Calibration, Dataset Shift & Bias/Fairness"
+      },
+      "prerequisites": [
+        "t8-ml-evaluation-imbalanced"
+      ],
       "curriculumRefs": [
         {
           "source": "UFPE CIn IA0001 (CIN0211 - Ética em Inteligência Artificial)",
@@ -847,8 +1331,14 @@
       "supportsTestOut": true,
       "difficulty": 5,
       "estimatedMinutes": 180,
-      "title": { "ptBR": "Validação Clínica e Expectativas Regulatórias para SaMD com ML", "en": "Clinical Validation & Regulatory Expectations for ML-based SaMD" },
-      "prerequisites": ["t8-ml-calibration-shift-fairness", "t6-medical-standards-samd"],
+      "title": {
+        "ptBR": "Validação Clínica e Expectativas Regulatórias para SaMD com ML",
+        "en": "Clinical Validation & Regulatory Expectations for ML-based SaMD"
+      },
+      "prerequisites": [
+        "t8-ml-calibration-shift-fairness",
+        "t6-medical-standards-samd"
+      ],
       "curriculumRefs": [
         {
           "source": "UFPE CIn IA0001 (CIN0220 - Inovações em Saúde com IA)",
@@ -858,6 +1348,46 @@
         }
       ],
       "auditFocus": "Auditar plano de validação clínica e documentação regulatória (ANVISA/IEC) para modelo de ML médico proposto por IA."
+    },
+    {
+      "id": "t1-stochastic-simulation",
+      "track": 1,
+      "granularity": "coarse",
+      "status": "draft",
+      "difficulty": 4,
+      "estimatedMinutes": 240,
+      "title": {
+        "ptBR": "Modelagem de Fenômenos Estocásticos e Simulação",
+        "en": "Stochastic Modeling & Simulation"
+      },
+      "prerequisites": [
+        "t1-prob-distributions-clt",
+        "t1-statistical-inference",
+        "t2-programming-fundamentals"
+      ],
+      "crossLinks": [
+        "t4-circuit-analysis",
+        "t4-pcb-power-emc",
+        "t5-biomedical-instrumentation-safety",
+        "t6-medical-standards-samd",
+        "t8-ml-evaluation-imbalanced"
+      ],
+      "curriculumRefs": [],
+      "auditFocus": "Detectar amostras insuficientes sem estimativa de erro padrão, escolha errada de distribuição, correlação de entradas ignorada, mau uso de seed ou ausência de verificação de convergência. Regra de avaliação: usar seeds fixas ou bandas de aceitação baseadas no erro padrão (nunca igualdade exata em saída aleatória).",
+      "openResources": [
+        {
+          "source": "MIT OCW 6.262: Discrete Stochastic Processes",
+          "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Probabilistic systems that evolve in time via random changes at discrete fixed or random intervals; Poisson processes, Markov chains, queueing."
+        },
+        {
+          "source": "MIT OCW 6.0002: Lecture 6 — Monte Carlo Simulation",
+          "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-6-monte-carlo-simulation/",
+          "retrievedAt": "2026-12-17",
+          "excerpt": "Monte Carlo methods, inferential statistics, population vs. sample variance, and stochastic estimation."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,37 @@
+---
+id: l58-databases-theory
+nodeId: t2-databases-theory
+order: 58
+
+status: draft
+title:
+  ptBR: "Bancos de dados relacionais, normalização e ACID"
+  en: "Relational Databases, Normalization & ACID"
+estimatedMinutes: 22
+visual: area-model
+sources:
+  - ref: "CMU 15-445 / Silberschatz"
+    section: "Silberschatz Database System Concepts §7, §14"
+exerciseFile: "l58-databases-theory.yaml"
+---
+
+## 1. Intuição (*Silberschatz Database System Concepts §7, §14*)
+Prontuários e trilhas de auditoria médica exigem integridade transacional: uma gravação parcial entre duas tabelas nunca pode deixar o banco inconsistente.
+
+## 2. Visual Interativo (*Silberschatz Database System Concepts §7, §14*)
+Um `INNER JOIN` combina tuplas relacionadas assim como um produto cartesiano filtrado pela igualdade de chave estrangeira.
+
+## 3. Definição Formal (*Silberschatz Database System Concepts §7, §14*)
+As propriedades **ACID** garantem **Atomicidade** (tudo ou nada), **Consistência** (invariantes preservados), **Isolamento** (transações concorrentes não corrompem leituras) e **Durabilidade** (persistência após commit). Na **3FN**, atributos não-chave dependem apenas da chave primária.
+
+## 4. Exemplo Resolvido (*Silberschatz Database System Concepts §7, §14*)
+Uma consulta sem índice em `1.000.000` de linhas faz varredura `O(n)`, enquanto uma árvore B+ reduz a busca para `O(log_B n)` (~3–4 leituras de página).
+
+## 5. Prática Auto-Corrigida (*Silberschatz Database System Concepts §7, §14*)
+Calcule custos de busca em índices e cardinalidades relacionais.
+
+## 6. Audit the AI (*Silberschatz Database System Concepts §7, §14*)
+Audite uma rotina SQL gerada por IA vulnerável a SQL Injection ou sem transação atômica.
+
+## 7. Recap (*Silberschatz Database System Concepts §7, §14*)
+Sempre use consultas parametrizadas (nunca concatenação de strings) e envolva atualizações multi-tabela em transações ACID.

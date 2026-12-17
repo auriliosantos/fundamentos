@@ -1,0 +1,47 @@
+lessonId: l22-notable-products-squares
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l22-1
+    promptPtBR: "Expanda o produto notável: (x + 3)^2."
+    form: expanded
+    hintsPtBR:
+      - Use (a + b)^2 = a^2 + 2ab + b^2.
+    referenceCases:
+      - userLatex: x^2 + 6x + 9
+        expectedLatex: (x + 3)^2
+        shouldPass: true
+      - userLatex: (x + 3)^2
+        expectedLatex: x^2 + 6x + 9
+        shouldPass: false
+      - userLatex: x^2 + 9
+        expectedLatex: (x + 3)^2
+        shouldPass: false
+    objectiveId: obj-l22-1
+  - id: ex-l22-2
+    promptPtBR: "Fatore a diferença de quadrados: x^2 - 16."
+    form: factored
+    hintsPtBR:
+      - Escreva 16 como 4^2 e aplique a^2 - b^2 = (a - b)(a + b).
+    referenceCases:
+      - userLatex: (x - 4)(x + 4)
+        expectedLatex: x^2 - 16
+        shouldPass: true
+      - userLatex: x^2 - 16
+        expectedLatex: (x - 4)(x + 4)
+        shouldPass: false
+    objectiveId: obj-l22-2
+auditAi:
+  id: audit-l22-notable-products-squares
+  promptPtBR: Uma IA expandiu (x + 5)^2.
+  aiSteps:
+    - "Passo 1: Expressão (x + 5)^2"
+    - "Passo 2: Eleva cada termo ao quadrado: x^2 + 5^2"
+    - "Passo 3: Resultado = x^2 + 25"
+  faultyStepIndex: 1
+  errorTypes:
+    - Omitiu o termo cruzado 2ab ao expandir quadrado da soma
+    - Erro de sinal
+    - Cancelamento ilegal
+  correctErrorType: Omitiu o termo cruzado 2ab ao expandir quadrado da soma
+  explanationPtBR: "Potenciação não distribui sobre adição: (x + 5)^2 = x^2 +
+    2(5)x + 25 = x^2 + 10x + 25."

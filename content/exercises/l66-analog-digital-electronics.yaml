@@ -1,0 +1,28 @@
+lessonId: "l66-analog-digital-electronics"
+nodeId: "t4-analog-digital-electronics"
+exercises:
+  - id: "ex-l66-1"
+    promptPtBR: "Quantos níveis discretos (2^N) possui um conversor ADC de 10 bits?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule 2^10."
+    referenceCases:
+      - userLatex: "1024"
+        expectedLatex: "1024"
+        shouldPass: true
+      - userLatex: "512"
+        expectedLatex: "1024"
+        shouldPass: false
+auditAi:
+  id: "audit-l66-analog-digital-electronics"
+  promptPtBR: "Uma IA projetou um amplificador não-inversor com R_f = 10 kΩ e R_g = 10 kΩ afirmando ganho unitário G = 1."
+  aiSteps:
+    - "Passo 1: Calcula R_f / R_g = 10 / 10 = 1"
+    - "Passo 2: Conclui que o ganho não-inversor é G = 1"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Esqueceu o termo +1 na fórmula do ganho não-inversor (G = 1 + R_f/R_g = 2)"
+    - "Violou o critério de Nyquist"
+    - "Erro de paridade em CRC"
+  correctErrorType: "Esqueceu o termo +1 na fórmula do ganho não-inversor (G = 1 + R_f/R_g = 2)"
+  explanationPtBR: "No amplificador não-inversor, G = 1 + R_f/R_g = 1 + 1 = 2; para ganho unitário usa-se seguidor de tensão (R_f = 0, R_g = ∞)."

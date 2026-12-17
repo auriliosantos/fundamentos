@@ -1,0 +1,41 @@
+---
+id: l73-capstone-audit
+nodeId: t6-capstone-audit
+order: 73
+
+status: draft
+title:
+  ptBR: "Projeto integrador: auditoria ponta a ponta de sistema médico"
+  en: "Capstone: End-to-End Medical System Audit"
+estimatedMinutes: 25
+visual: matrix-transform
+sources:
+  - ref: "ANVISA RDC 657/2022 & RDC 751/2022"
+    section: "End-to-End System Audit Capstone"
+exerciseFile: "l73-capstone-audit.yaml"
+---
+
+## 1. Intuição (*End-to-End System Audit Capstone*)
+Na prática profissional, falhas raramente vivem isoladas em um único arquivo: um erro de amostragem no firmware (`t4`), combinado com filtro inadequado (`t5`) e falta de rastreabilidade (`t6`), produz um sistema perigoso mesmo quando cada peça parece "funcionar" isoladamente.
+
+## 2. Visual Interativo (*End-to-End System Audit Capstone*)
+Assim como uma matriz compõe transformações em cadeia, a auditoria ponta a ponta verifica a propagação de incertezas desde o sensor analógico até o laudo clínico e dossiê regulatório.
+
+## 3. Definição Formal (*End-to-End System Audit Capstone*)
+Uma **auditoria integradora** verifica simultaneamente:
+1. **Hardware & Segurança Elétrica**: isolamento galvânico, 2 MOPP, orçamento térmico.
+2. **Firmware & DSP**: Nyquist (`f_s > 2 f_max`), ISRs não bloqueantes, integridade numérica.
+3. **Software & Estatística**: testes determinísticos de fronteira, validação clínica sem viés de taxa-base.
+4. **Regulatório**: rastreabilidade ISO 14971 / IEC 62304 / IEC 62366-1 / IEC 81001-5-1.
+
+## 4. Exemplo Resolvido (*End-to-End System Audit Capstone*)
+Em um oxímetro conectado: verificar LED/fotodiodo (`t3`), ganho de TIA (`t4`), `f_s >= 100 Hz` (`t4`), cálculo de `SpO2` com limites válidos `[0, 100]%` (`t2`), isolamento do paciente (`t5`) e atualização assinada (`t6`).
+
+## 5. Prática Auto-Corrigida (*End-to-End System Audit Capstone*)
+Valide orçamentos quantitativos integrados de aquisição e margem de segurança.
+
+## 6. Audit the AI (*End-to-End System Audit Capstone*)
+Audite uma arquitetura completa de dispositivo médico gerada por IA e identifique a falha crítica de integração entre subsistemas.
+
+## 7. Recap (*End-to-End System Audit Capstone*)
+Auditorias eficazes conectam matemática, física, eletrônica, software e normas regulatórias em uma cadeia única e verificável de evidências.

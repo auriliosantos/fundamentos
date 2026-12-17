@@ -1,0 +1,43 @@
+lessonId: l36-radians-sine-cosine-waves
+nodeId: t0-trigonometry
+exercises:
+  - id: ex-l36-1
+    promptPtBR: Converta 120° para radianos em função de \pi.
+    form: equivalent
+    hintsPtBR:
+      - Multiplique 120 por \pi / 180 e simplifique.
+    referenceCases:
+      - userLatex: \frac{2\pi}{3}
+        expectedLatex: \frac{2\pi}{3}
+        shouldPass: true
+      - userLatex: \frac{3\pi}{2}
+        expectedLatex: \frac{2\pi}{3}
+        shouldPass: false
+    objectiveId: obj-l36-1
+  - id: ex-l36-2
+    promptPtBR: Calcule cos(0) + sin(\pi/2).
+    form: equivalent
+    hintsPtBR:
+      - cos(0) = 1 e sin(\pi/2) = 1.
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: "1"
+        expectedLatex: "2"
+        shouldPass: false
+    objectiveId: obj-l36-2
+auditAi:
+  id: audit-l36-radians-sine-cosine-waves
+  promptPtBR: Uma IA converteu 45° para radianos.
+  aiSteps:
+    - "Passo 1: Usa o fator de conversão 180 / π"
+    - "Passo 2: Calcula 45 * (180 / π) = 8100 / π rad"
+  faultyStepIndex: 0
+  errorTypes:
+    - Inverteu o fator de conversão graus-radianos (usou 180/π em vez de π/180)
+    - Errou a paridade do cosseno
+    - Dividiu por zero
+  correctErrorType: Inverteu o fator de conversão graus-radianos (usou 180/π em vez de π/180)
+  explanationPtBR: "Para converter de graus para radianos, multiplicamos por π /
+    180: 45 * π / 180 = π/4 rad."

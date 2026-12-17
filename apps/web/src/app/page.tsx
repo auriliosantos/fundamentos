@@ -11,7 +11,8 @@ export default function KnowledgeMapPage() {
     graph: KnowledgeGraph;
     states: Record<string, string>;
     completedLessons?: string[];
-    nodeLessons?: Record<string, Array<{ id: string; order: number; title: { ptBR: string; en: string } }>>;
+    nodeLessons?: Record<string, Array<{ id: string; order: number; title: { ptBR: string; en: string }; status?: string }>>;
+    nodeMasterability?: Record<string, { uniqueItems: number; requiredItems: number; hasGenerator: boolean; masterable: boolean }>;
   } | null>(null);
 
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function KnowledgeMapPage() {
 
   if (!data) return <p>Carregando Mapa de Conhecimento...</p>;
 
-  const { graph, states, completedLessons = [], nodeLessons = {} } = data;
+  const { graph, states, completedLessons = [], nodeLessons = {}, nodeMasterability = {} } = data;
   const completedSet = new Set(completedLessons);
 
   return (
@@ -50,6 +51,7 @@ export default function KnowledgeMapPage() {
               {nodes.map((node) => {
                 const st = states[node.id] ?? "locked";
                 const lessons = nodeLessons[node.id] ?? [];
+                const mInfo = nodeMasterability[node.id];
                 return (
                   <article key={node.id} className="card">
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem" }}>
@@ -70,7 +72,9 @@ export default function KnowledgeMapPage() {
                             ? t("statusUnlocked")
                             : st === "backlog"
                               ? t("statusBacklog")
-                              : t("statusLocked")}
+                              : st === "draft"
+                                ? "⚠ rascunho (draft)"
+                                : t("statusLocked")}
                       </strong>
                     </div>
                     <h3 style={{ margin: "0.4rem 0", fontSize: "1rem" }}>
@@ -79,6 +83,13 @@ export default function KnowledgeMapPage() {
                     <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: "0.25rem 0 0.6rem" }}>
                       {node.auditFocus}
                     </p>
+                    {mInfo && st !== "backlog" && st !== "draft" && !mInfo.masterable && (
+                      <div style={{ fontSize: "0.75rem", color: "var(--warn)", marginBottom: "0.5rem" }}>
+                        {locale === "pt-BR"
+                          ? `Não dominável (${mInfo.uniqueItems}/${mInfo.requiredItems} itens únicos • Test-out desabilitado)`
+                          : `Not masterable (${mInfo.uniqueItems}/${mInfo.requiredItems} unique items • Test-out disabled)`}
+                      </div>
+                    )}
                     {lessons.length > 0 && st !== "locked" && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
                         {lessons.map((l, idx) => {

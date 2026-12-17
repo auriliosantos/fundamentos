@@ -1,0 +1,28 @@
+lessonId: "l55-programming-fundamentals"
+nodeId: "t2-programming-fundamentals"
+exercises:
+  - id: "ex-l55-1"
+    promptPtBR: "Um array 0-indexado possui 12 elementos. Qual é o último índice válido?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Em arrays de tamanho n, os índices vão de 0 a n - 1."
+    referenceCases:
+      - userLatex: "11"
+        expectedLatex: "11"
+        shouldPass: true
+      - userLatex: "12"
+        expectedLatex: "11"
+        shouldPass: false
+auditAi:
+  id: "audit-l55-programming-fundamentals"
+  promptPtBR: "Uma IA escreveu `for (let i = 0; i <= arr.length; i++) sum += arr[i];`."
+  aiSteps:
+    - "Passo 1: Inicia i = 0"
+    - "Passo 2: Usa condição i <= arr.length e soma arr[i]"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Erro off-by-one (acessa arr[arr.length] fora dos limites)"
+    - "Comparação exata de float"
+    - "Condição de corrida em thread"
+  correctErrorType: "Erro off-by-one (acessa arr[arr.length] fora dos limites)"
+  explanationPtBR: "O último índice válido é arr.length - 1; usar i <= arr.length acessa undefined (ou memória inválida em C)."

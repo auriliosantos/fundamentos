@@ -1,0 +1,44 @@
+lessonId: l19-algebraic-terms-like-terms
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l19-1
+    promptPtBR: "Reduza os termos semelhantes: 3x + 5x - 2x."
+    form: expanded
+    hintsPtBR:
+      - "Some e subtraia apenas os coeficientes de x: (3 + 5 - 2)x."
+    referenceCases:
+      - userLatex: 6x
+        expectedLatex: 3x + 5x - 2x
+        shouldPass: true
+      - userLatex: 8x
+        expectedLatex: 3x + 5x - 2x
+        shouldPass: false
+    objectiveId: obj-l19-1
+  - id: ex-l19-2
+    promptPtBR: "Reduza os termos semelhantes: 4a + 2b - a + 3b."
+    form: expanded
+    hintsPtBR:
+      - Agrupe os termos com a e os termos com b separadamente.
+    referenceCases:
+      - userLatex: 3a + 5b
+        expectedLatex: 4a + 2b - a + 3b
+        shouldPass: true
+      - userLatex: 8ab
+        expectedLatex: 4a + 2b - a + 3b
+        shouldPass: false
+    objectiveId: obj-l19-2
+auditAi:
+  id: audit-l19-algebraic-terms-like-terms
+  promptPtBR: Uma IA simplificou 3x + 2x^2 + x.
+  aiSteps:
+    - "Passo 1: Expressão inicial 3x + 2x^2 + x"
+    - "Passo 2: Agrupa 3x + x = 4x"
+    - "Passo 3: Soma 4x + 2x^2 = 6x^3"
+  faultyStepIndex: 2
+  errorTypes:
+    - Somou termos não semelhantes com expoentes diferentes
+    - Erro de sinal
+    - Erro de fatoração
+  correctErrorType: Somou termos não semelhantes com expoentes diferentes
+  explanationPtBR: 4x e 2x^2 não são termos semelhantes porque têm expoentes
+    distintos (1 e 2); a forma reduzida correta é 2x^2 + 4x.

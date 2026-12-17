@@ -1,0 +1,37 @@
+---
+id: l65-signals-systems-dsp
+nodeId: t4-signals-systems-dsp
+order: 65
+
+status: draft
+title:
+  ptBR: "Sinais, sistemas, amostragem de Nyquist e DSP"
+  en: "Signals, Systems, Nyquist Sampling & DSP"
+estimatedMinutes: 24
+visual: unit-circle
+sources:
+  - ref: "Oppenheim & Schafer"
+    section: "Oppenheim Signals & Systems §1, §7"
+exerciseFile: "l65-signals-systems-dsp.yaml"
+---
+
+## 1. Intuição (*Oppenheim Signals & Systems §1, §7*)
+Se um ECG possui componentes úteis até `150 Hz` e o firmware amostra a `200 Hz`, ocorre *aliasing*: frequências altas se dobram e aparecem como batimentos falsos.
+
+## 2. Visual Interativo (*Oppenheim Signals & Systems §1, §7*)
+No ciclo trigonométrico abaixo, girar rápido demais com poucos passos por volta produz a ilusão de girar para trás — exatamente o fenômeno de *aliasing*.
+
+## 3. Definição Formal (*Oppenheim Signals & Systems §1, §7*)
+Pelo **Teorema de Nyquist-Shannon**, um sinal limitado em banda `f_max` é reconstruído sem *aliasing* se a frequência de amostragem satisfizer `f_s > 2 f_max`. Na prática clínica, usa-se filtro anti-aliasing analógico antes do ADC e `f_s >= 4 f_max` a `10 f_max`.
+
+## 4. Exemplo Resolvido (*Oppenheim Signals & Systems §1, §7*)
+Para um sinal com `f_max = 250 Hz`, a frequência mínima teórica de Nyquist é `2 · 250 = 500 Hz`.
+
+## 5. Prática Auto-Corrigida (*Oppenheim Signals & Systems §1, §7*)
+Calcule taxas de Nyquist e frequências de *aliasing*.
+
+## 6. Audit the AI (*Oppenheim Signals & Systems §1, §7*)
+Audite uma configuração de ADC gerada por IA que escolheu `f_s < 2 f_max` sem filtro anti-aliasing.
+
+## 7. Recap (*Oppenheim Signals & Systems §1, §7*)
+Sempre garanta `f_s > 2 f_max` e filtro passa-baixas analógico antes da amostragem para evitar *aliasing* irreversível.

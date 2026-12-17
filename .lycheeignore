@@ -1,0 +1,5 @@
+# Known bot-blocked hosts (explicit allowlist for lychee with fail: true)
+# ITA portal returns HTTP 403 via Cloudflare bot protection (documented in docs/curriculum-map.md)
+^https?://(www\.)?ita\.br(/|$)
+# MEC BNCC PDF host blocks automated CI user-agents with 403/timeout
+^https?://basenacionalcomum\.mec\.gov\.br(/|$)

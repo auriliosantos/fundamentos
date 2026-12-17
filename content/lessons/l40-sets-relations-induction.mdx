@@ -1,0 +1,40 @@
+---
+id: l40-sets-relations-induction
+nodeId: t1-sets-relations-induction
+order: 40
+
+status: draft
+title:
+  ptBR: "Conjuntos, relações e indução matemática"
+  en: "Sets, Relations & Mathematical Induction"
+estimatedMinutes: 22
+visual: area-model
+sources:
+  - ref: "Unicamp MC358"
+    section: "Unicamp MC358 / MIT 6.042J §4–5"
+exerciseFile: "l40-sets-relations-induction.yaml"
+---
+
+## 1. Intuição (*Unicamp MC358 / MIT 6.042J §4–5*)
+A indução matemática é o equivalente formal de um laço `for` ou recursão: se o caso-base funciona e cada passo `k` garante o passo `k + 1`, a propriedade vale para todos os naturais.
+
+## 2. Visual Interativo (*Unicamp MC358 / MIT 6.042J §4–5*)
+Relacione o produto cartesiano `A × B` com o modelo de área retangular: `|A × B| = |A| · |B|`.
+
+## 3. Definição Formal (*Unicamp MC358 / MIT 6.042J §4–5*)
+Para provar `∀n >= n₀, P(n)` por **indução**, demonstramos:
+1. **Caso-base**: `P(n₀)` é verdadeiro.
+2. **Passo indutivo**: assumindo `P(k)` (hipótese indutiva), provamos `P(k + 1)`.
+Para conjuntos finitos, o conjunto das partes tem cardinalidade `|P(A)| = 2^|A|`.
+
+## 4. Exemplo Resolvido (*Unicamp MC358 / MIT 6.042J §4–5*)
+A soma dos `n` primeiros inteiros positivos é `n(n + 1) / 2`. Para `n = 10`: `10 · 11 / 2 = 55`.
+
+## 5. Prática Auto-Corrigida (*Unicamp MC358 / MIT 6.042J §4–5*)
+Calcule cardinalidades de conjuntos das partes e somas indutivas.
+
+## 6. Audit the AI (*Unicamp MC358 / MIT 6.042J §4–5*)
+Identifique um erro clássico de caso-base ausente em uma prova por indução gerada por IA.
+
+## 7. Recap (*Unicamp MC358 / MIT 6.042J §4–5*)
+Sem caso-base validado, o passo indutivo sozinho pode "provar" afirmações falsas como `n = n + 1`.

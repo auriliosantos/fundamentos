@@ -1,0 +1,37 @@
+---
+id: l57-software-architecture-testing
+nodeId: t2-software-architecture-testing
+order: 57
+
+status: draft
+title:
+  ptBR: "Engenharia de software, arquitetura e testes determinísticos"
+  en: "Software Engineering, Architecture & Deterministic Testing"
+estimatedMinutes: 22
+visual: area-model
+sources:
+  - ref: "MIT 6.031 / Sommerville"
+    section: "MIT 6.031 Readings: Testing & Specifications"
+exerciseFile: "l57-software-architecture-testing.yaml"
+---
+
+## 1. Intuição (*MIT 6.031 Readings: Testing & Specifications*)
+Cobertura de linhas de 100% não garante ausência de bugs se os testes não verificam valores de fronteira (*boundary values*) nem asserções reais.
+
+## 2. Visual Interativo (*MIT 6.031 Readings: Testing & Specifications*)
+Particione o espaço de entradas como regiões retangulares disjuntas (classes de equivalência) e teste cada fronteira entre regiões.
+
+## 3. Definição Formal (*MIT 6.031 Readings: Testing & Specifications*)
+Um contrato de função define **pré-condições** (exigidas do chamador) e **pós-condições** (garantidas pela função). A **análise de valor limite** testa exatamente `min - 1`, `min`, `max` e `max + 1`.
+
+## 4. Exemplo Resolvido (*MIT 6.031 Readings: Testing & Specifications*)
+Para uma faixa válida de idade `[18, 65]`, os valores mínimos de fronteira são `17, 18` (limite inferior) e `65, 66` (limite superior).
+
+## 5. Prática Auto-Corrigida (*MIT 6.031 Readings: Testing & Specifications*)
+Calcule contagens de casos de teste em partições e fronteiras.
+
+## 6. Audit the AI (*MIT 6.031 Readings: Testing & Specifications*)
+Audite um teste unitário gerado por IA que apenas mocka a própria função testada ou omite casos de borda.
+
+## 7. Recap (*MIT 6.031 Readings: Testing & Specifications*)
+Testes confiáveis exercitam invariantes e valores de fronteira sem mockar o comportamento sob teste.

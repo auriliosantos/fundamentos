@@ -1,0 +1,45 @@
+lessonId: l24-algebraic-fractions-audit
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l24-1
+    promptPtBR: "Simplifique a fração algébrica (x ≠ -3): (x^2 - 9)/(x + 3)."
+    form: equivalent
+    hintsPtBR:
+      - Fatore o numerador usando diferença de quadrados antes de cancelar (x +
+        3).
+    referenceCases:
+      - userLatex: x - 3
+        expectedLatex: \frac{x^2 - 9}{x + 3}
+        shouldPass: true
+      - userLatex: x + 3
+        expectedLatex: \frac{x^2 - 9}{x + 3}
+        shouldPass: false
+    objectiveId: obj-l24-1
+  - id: ex-l24-2
+    promptPtBR: "Simplifique a expressão: (2x + 6)/2."
+    form: equivalent
+    hintsPtBR:
+      - "Coloque 2 em evidência no numerador: 2(x + 3)/2."
+    referenceCases:
+      - userLatex: x + 3
+        expectedLatex: \frac{2x + 6}{2}
+        shouldPass: true
+      - userLatex: x + 6
+        expectedLatex: \frac{2x + 6}{2}
+        shouldPass: false
+    objectiveId: obj-l24-2
+auditAi:
+  id: audit-l24-algebraic-fractions-audit
+  promptPtBR: Uma IA simplificou (x + 4)/x (com x ≠ 0).
+  aiSteps:
+    - "Passo 1: Expressão (x + 4)/x"
+    - "Passo 2: Cancela x no numerador com x no denominador"
+    - "Passo 3: Resultado = 4"
+  faultyStepIndex: 1
+  errorTypes:
+    - Cancelamento ilegal de parcela em soma
+    - Erro de sinal
+    - Erro de arredondamento
+  correctErrorType: Cancelamento ilegal de parcela em soma
+  explanationPtBR: "x é uma parcela da soma x + 4, não um fator multiplicativo. Só
+    é possível dividir ambos os termos: (x + 4)/x = 1 + 4/x."

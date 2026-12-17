@@ -1,0 +1,37 @@
+---
+id: l55-programming-fundamentals
+nodeId: t2-programming-fundamentals
+order: 55
+
+status: draft
+title:
+  ptBR: "Fundamentos de programação, memória e invariantes"
+  en: "Programming Fundamentals, Memory & Invariants"
+estimatedMinutes: 22
+visual: pemdas-tree
+sources:
+  - ref: "MIT 6.0001 / USP MAC0110"
+    section: "MIT 6.0001 §1–4"
+exerciseFile: "l55-programming-fundamentals.yaml"
+---
+
+## 1. Intuição (*MIT 6.0001 §1–4*)
+Programas confiáveis tratam variáveis, escopo e invariantes de laço como contratos matemáticos: um erro *off-by-one* em um índice de buffer pode corromper leituras de sensores.
+
+## 2. Visual Interativo (*MIT 6.0001 §1–4*)
+A precedência de operadores em expressões segue uma árvore sintática determinística, evitando ambiguidades em condições de parada.
+
+## 3. Definição Formal (*MIT 6.0001 §1–4*)
+Um **invariante de laço** é uma propriedade verdadeira antes da primeira iteração e preservada ao final de cada iteração, garantindo correção na terminação. Em aritmética de ponto flutuante IEEE 754, igualdades exatas (`==`) podem falhar por erro de arredondamento (`|a - b| < ε`).
+
+## 4. Exemplo Resolvido (*MIT 6.0001 §1–4*)
+Em um laço `for (i = 0; i < n; i++)`, o número exato de iterações é `n` (índices `0` até `n - 1`). Para `n = 10`, o último índice válido é `9`.
+
+## 5. Prática Auto-Corrigida (*MIT 6.0001 §1–4*)
+Calcule contagens de iterações e limites de índices em laços.
+
+## 6. Audit the AI (*MIT 6.0001 §1–4*)
+Audite um laço gerado por IA que sofre de erro *off-by-one* (`<=` em vez de `<` em índice 0-based).
+
+## 7. Recap (*MIT 6.0001 §1–4*)
+Em arrays 0-indexados de tamanho `n`, os índices válidos são `0 .. n - 1`; evite `<= n` e evite `==` direto em números de ponto flutuante.

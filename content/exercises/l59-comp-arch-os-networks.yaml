@@ -1,0 +1,28 @@
+lessonId: "l59-comp-arch-os-networks"
+nodeId: "t2-comp-arch-os-networks"
+exercises:
+  - id: "ex-l59-1"
+    promptPtBR: "Um enlace transmite a 8 Mbps (8 * 10^6 bits/s). Quantos megabytes (MB, sendo 1 byte = 8 bits) transmite em 10 segundos?"
+    form: "equivalent"
+    hintsPtBR:
+      - "8 Mbps = 1 MB/s; multiplique por 10 s."
+    referenceCases:
+      - userLatex: "10"
+        expectedLatex: "10"
+        shouldPass: true
+      - userLatex: "80"
+        expectedLatex: "10"
+        shouldPass: false
+auditAi:
+  id: "audit-l59-comp-arch-os-networks"
+  promptPtBR: "Uma IA implementou transferência entre contas usando dois mutexes."
+  aiSteps:
+    - "Passo 1: Thread 1 faz lock(contaA) e depois lock(contaB)"
+    - "Passo 2: Thread 2 faz lock(contaB) e depois lock(contaA)"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Espera circular por ordem invertida de locks causando risco de deadlock"
+    - "Vulnerabilidade de SQL Injection"
+    - "Erro de ponto flutuante"
+  correctErrorType: "Espera circular por ordem invertida de locks causando risco de deadlock"
+  explanationPtBR: "Adquirir locks em ordens opostas cria espera circular (deadlock); ambas as threads devem travar na mesma ordem global (ex.: menor ID primeiro)."

@@ -1,0 +1,47 @@
+lessonId: l30-linear-modeling-audit
+nodeId: t0-linear-functions
+exercises:
+  - id: ex-l30-1
+    promptPtBR: Um sensor tem leitura T(x) = 5x + 20 (°C para x em volts). Qual a
+      temperatura em x = 4 V?
+    form: equivalent
+    hintsPtBR:
+      - Substitua x = 4 em 5x + 20.
+    referenceCases:
+      - userLatex: "40"
+        expectedLatex: "40"
+        shouldPass: true
+      - userLatex: "85"
+        expectedLatex: "40"
+        shouldPass: false
+    objectiveId: obj-l30-1
+  - id: ex-l30-2
+    promptPtBR: Escreva a função linear (em x) para um reservatório que inicia com
+      120 L e esvazia a 15 L/min.
+    form: expanded
+    hintsPtBR:
+      - Taxa negativa (-15) multiplica x, somada ao volume inicial 120.
+    referenceCases:
+      - userLatex: 120 - 15x
+        expectedLatex: -15x + 120
+        shouldPass: true
+      - userLatex: 15x + 120
+        expectedLatex: -15x + 120
+        shouldPass: false
+    objectiveId: obj-l30-2
+auditAi:
+  id: audit-l30-linear-modeling-audit
+  promptPtBR: Uma IA interpretou a curva de calibração y = 12x + 0.5 (pressão em
+    mmHg para tensão x em V).
+  aiSteps:
+    - "Passo 1: Lê a equação y = 12x + 0.5"
+    - "Passo 2: Afirma que o ganho do sensor é 0.5 mmHg/V e o offset em 0 V é 12
+      mmHg"
+  faultyStepIndex: 1
+  errorTypes:
+    - Confundiu coeficiente angular (ganho) com intercepto (offset)
+    - Errou a inversão de sinal da desigualdade
+    - Dividiu por zero ao calcular a raiz
+  correctErrorType: Confundiu coeficiente angular (ganho) com intercepto (offset)
+  explanationPtBR: Em y = 12x + 0.5, o coeficiente angular (ganho) é 12 mmHg/V e o
+    intercepto (offset em x = 0) é 0.5 mmHg.

@@ -1,0 +1,37 @@
+---
+id: l59-comp-arch-os-networks
+nodeId: t2-comp-arch-os-networks
+order: 59
+
+status: draft
+title:
+  ptBR: "Arquitetura de computadores, SO, concorrência e redes"
+  en: "Computer Architecture, OS, Concurrency & Networks"
+estimatedMinutes: 24
+visual: scientific-scale
+sources:
+  - ref: "OSTEP / Tanenbaum / Kurose"
+    section: "OSTEP §26–32 (Concurrency)"
+exerciseFile: "l59-comp-arch-os-networks.yaml"
+---
+
+## 1. Intuição (*OSTEP §26–32 (Concurrency)*)
+Sistemas embarcados e servidores clínicos compartilham CPU, memória e rede entre múltiplas tarefas: sem sincronização correta, condições de corrida ou *deadlocks* podem congelar alarmes críticos.
+
+## 2. Visual Interativo (*OSTEP §26–32 (Concurrency)*)
+Use a escala científica abaixo para comparar ordens de grandeza de latência: registrador/cache L1 (`10^-9 s`), RAM (`10^-7 s`), SSD (`10^-4 s`) e rede (`10^-2 s`).
+
+## 3. Definição Formal (*OSTEP §26–32 (Concurrency)*)
+Um **deadlock** ocorre quando há simultaneamente: (1) exclusão mútua, (2) posse e espera (*hold and wait*), (3) não preempção e (4) espera circular. Ordenar a aquisição de *locks* elimina a espera circular.
+
+## 4. Exemplo Resolvido (*OSTEP §26–32 (Concurrency)*)
+Se a Thread A adquire `lock1` depois `lock2`, e a Thread B adquire `lock2` depois `lock1`, pode ocorrer *deadlock*. Se ambas adquirirem `lock1 -> lock2`, o ciclo é impossível.
+
+## 5. Prática Auto-Corrigida (*OSTEP §26–32 (Concurrency)*)
+Calcule latências e taxas de transferência em redes e memória.
+
+## 6. Audit the AI (*OSTEP §26–32 (Concurrency)*)
+Identifique uma inversão na ordem de aquisição de *locks* capaz de causar *deadlock* em código concorrente gerado por IA.
+
+## 7. Recap (*OSTEP §26–32 (Concurrency)*)
+Proteja seções críticas com *mutex* e imponha uma ordem global de aquisição de *locks* para prevenir *deadlocks*.

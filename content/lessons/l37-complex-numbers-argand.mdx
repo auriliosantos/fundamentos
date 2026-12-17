@@ -1,0 +1,43 @@
+---
+id: l37-complex-numbers-argand
+nodeId: t0-complex-numbers
+order: 37
+status: draft
+title:
+  ptBR: 'Números complexos, conjugado e plano de Argand-Gauss'
+  en: 'Complex Numbers, Conjugate & Argand Plane'
+estimatedMinutes: 22
+visual: complex-plane
+sources:
+  - ref: Unicamp Pré-Cálculo (IMECC)
+    section: Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4
+exerciseFile: l37-complex-numbers-argand.yaml
+objectives:
+  - id: obj-l37-1
+    text: Calcule o módulo |z| de z = 3 + 4i.
+  - id: obj-l37-2
+    text: Calcule o produto z * z̄ para z = 2 + 5i.
+---
+## 1. Intuição (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Números complexos estendem a reta real para um plano 2D, permitindo representar simultaneamente amplitude e fase em filtros digitais, circuitos AC e transformadas de Fourier/Laplace.
+
+## 2. Visual Interativo (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Mova `Re(z)` e `Im(z)` no plano de Argand-Gauss abaixo para ver `z` (azul) e seu conjugado `z̄` (verde, refletido no eixo real).
+
+## 3. Definição Formal (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Um **número complexo** tem forma retangular `z = a + bi`, onde `i^2 = -1`. Seu **conjugado** é `z̄ = a - bi`, seu **módulo** é `|z| = sqrt(a^2 + b^2)` (tal que `z · z̄ = |z|^2 = a^2 + b^2`), e na forma polar `z = |z|(cos θ + i sin θ)`.
+
+## 4. Exemplo Resolvido (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Para `z = 3 + 4i`:
+- Conjugado: `z̄ = 3 - 4i`.
+- Módulo: `|z| = sqrt(3^2 + 4^2) = 5`.
+- Produto: `(3 + 4i)(3 - 4i) = 9 - 16i^2 = 9 + 16 = 25`.
+
+## 5. Prática Auto-Corrigida (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Calcule módulos e operações com números complexos.
+
+## 6. Audit the AI (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+Audite uma solução gerada por IA quanto ao sinal do conjugado complexo ou quadrante de `arg(z)`.
+
+## 7. Recap (*Unicamp Pré-Cálculo / OpenStax College Algebra 2e §2.4*)
+O conjugado inverte apenas o sinal da parte imaginária (`b -> -b`), e `i^2 = -1` garante que `z · z̄ = a^2 + b^2 >= 0`.

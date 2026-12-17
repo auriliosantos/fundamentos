@@ -1,0 +1,38 @@
+---
+id: l49-analytic-geo-vectors
+nodeId: t1-analytic-geo-vectors
+order: 49
+
+status: draft
+title:
+  ptBR: "Geometria analítica 3D, planos e produto vetorial"
+  en: "3D Analytic Geometry, Planes & Cross Product"
+estimatedMinutes: 22
+visual: vector-2d
+sources:
+  - ref: "Unicamp MA141"
+    section: "Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5"
+exerciseFile: "l49-analytic-geo-vectors.yaml"
+---
+
+## 1. Intuição (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+Em robótica médica, gráficos 3D e campos magnéticos, o produto vetorial `u × v` produz um vetor perpendicular a ambos os vetores, orientando planos e superfícies no espaço.
+
+## 2. Visual Interativo (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+Estenda a intuição do vetor 2D abaixo para `R^3 = (x, y, z)`: o produto escalar continua medindo projeção e o produto vetorial mede área orientada.
+
+## 3. Definição Formal (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+- **Produto vetorial**: `u × v` é ortogonal a `u` e `v`, com `||u × v|| = ||u|| ||v|| sin θ`, e é **anticomutativo**: `u × v = -(v × u)`.
+- Um **plano** `ax + by + cz = d` tem vetor normal `n = (a, b, c)`.
+
+## 4. Exemplo Resolvido (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+Para `u = (1, 0, 0)` e `v = (0, 1, 0)`, temos `u × v = (0, 0, 1)`, enquanto `v × u = (0, 0, -1)`.
+
+## 5. Prática Auto-Corrigida (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+Calcule normas de produtos vetoriais e componentes de vetores normais.
+
+## 6. Audit the AI (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+Audite uma solução gerada por IA que assumiu comutatividade no produto vetorial (`u × v = v × u`).
+
+## 7. Recap (*Unicamp MA141 / OpenStax Calculus Vol. 3 §2.4–2.5*)
+O produto vetorial é anticomutativo (`u × v = -(v × u)`), e os coeficientes de `ax + by + cz = d` formam o vetor normal `(a, b, c)`.

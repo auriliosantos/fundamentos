@@ -1,0 +1,28 @@
+lessonId: "l50-linear-algebra-systems"
+nodeId: "t1-linear-algebra-systems"
+exercises:
+  - id: "ex-l50-1"
+    promptPtBR: "Calcule o determinante det(A) da matriz A = [[5, 2], [3, 4]]."
+    form: "equivalent"
+    hintsPtBR:
+      - "Use det(A) = 5*4 - 2*3."
+    referenceCases:
+      - userLatex: "14"
+        expectedLatex: "14"
+        shouldPass: true
+      - userLatex: "26"
+        expectedLatex: "14"
+        shouldPass: false
+auditAi:
+  id: "audit-l50-linear-algebra-systems"
+  promptPtBR: "Uma IA afirmou que o sistema Ax = b com A = [[2, 4], [1, 2]] possui solução única via A^(-1)b."
+  aiSteps:
+    - "Passo 1: Lê a matriz A = [[2, 4], [1, 2]]"
+    - "Passo 2: Afirma que existe inversa única A^(-1) e resolve x = A^(-1)b"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Assumiu invertibilidade para matriz singular com det(A) = 0"
+    - "Errou a ordem do produto vetorial"
+    - "Esqueceu caso-base"
+  correctErrorType: "Assumiu invertibilidade para matriz singular com det(A) = 0"
+  explanationPtBR: "Como det(A) = 2*2 - 4*1 = 0, a matriz A é singular (linhas linearmente dependentes) e não possui inversa."

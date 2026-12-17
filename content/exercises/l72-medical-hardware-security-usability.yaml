@@ -1,0 +1,36 @@
+lessonId: "l72-medical-hardware-security-usability"
+nodeId: "t6-medical-hardware-security-usability"
+exercises:
+  - id: "ex-l72-1"
+    promptPtBR: "Quantas Medidas Independentes de Proteção ao Paciente (MOPP) são exigidas pela arquitetura da IEC 60601-1?"
+    form: "equivalent"
+    hintsPtBR:
+      - "A norma adota o princípio de redundância contra falha única (2 MOPP)."
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: "1"
+        expectedLatex: "2"
+        shouldPass: false
+auditAi:
+  id: "audit-l72-medical-hardware-security-usability"
+  promptPtBR: "Uma IA avaliou um botão de desligar colocado ao lado do botão de silenciar alarme sem confirmação."
+  aiSteps:
+    - "Passo 1: Reconhece risco de desligamento acidental durante emergência"
+    - "Passo 2: Conclui que basta adicionar uma frase no manual culpando o operador se apertar errado"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Transferiu erro de uso previsível para treinamento/manual sem mitigação de design (viola IEC 62366-1)"
+    - "Subestimou classe de risco IEC 62304"
+    - "Erro de cálculo de resistor paralelo"
+  correctErrorType: "Transferiu erro de uso previsível para treinamento/manual sem mitigação de design (viola IEC 62366-1)"
+  explanationPtBR: "Na engenharia de usabilidade (IEC 62366-1), erros de uso previsíveis devem ser mitigados no projeto (ex.: proteção física, separação ou confirmação), não apenas com aviso no manual."
+rubricEssay:
+  id: "essay-l72-usability-security"
+  promptPtBR: "Analise um monitor multiparamétrico conectado via Wi-Fi que usa senha fixa de manutenção e possui botão de reset idêntico ao de alarme: proponha mitigações integradas de cibersegurança e usabilidade."
+  rubricCriteria:
+    - "Eliminou credencial fixa/padrão e propôs autenticação única + firmware assinado (IEC 81001-5-1)"
+    - "Propôs diferenciação física/visual ou confirmação para evitar erro de uso (IEC 62366-1)"
+    - "Considerou impacto em segurança do paciente caso a rede seja comprometida"
+  answerKeyPtBR: "Substituir senha fixa por provisionamento único por dispositivo, assinar atualizações OTA criptograficamente e isolar rede clínica; no painel, separar fisicamente e diferenciar cor/tato/confirmação do reset em relação ao botão de alarme."

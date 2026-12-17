@@ -1,0 +1,47 @@
+lessonId: l25-linear-equations
+nodeId: t0-linear-equations
+exercises:
+  - id: ex-l25-1
+    promptPtBR: Resolva a equação 3x - 7 = 14 e informe o valor de x.
+    form: equivalent
+    hintsPtBR:
+      - Some 7 aos dois lados para obter 3x = 21 e depois divida por 3.
+    referenceCases:
+      - userLatex: "7"
+        expectedLatex: "7"
+        shouldPass: true
+      - userLatex: 21/3
+        expectedLatex: "7"
+        shouldPass: true
+      - userLatex: "3"
+        expectedLatex: "7"
+        shouldPass: false
+    objectiveId: obj-l25-1
+  - id: ex-l25-2
+    promptPtBR: Resolva 5x + 4 = 2x + 19 e informe o valor de x.
+    form: equivalent
+    hintsPtBR:
+      - "Subtraia 2x e 4 de ambos os lados: 3x = 15."
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "3"
+        expectedLatex: "5"
+        shouldPass: false
+    objectiveId: obj-l25-2
+auditAi:
+  id: audit-l25-linear-equations
+  promptPtBR: Uma IA resolveu 4x - 8 = 12.
+  aiSteps:
+    - "Passo 1: Equação inicial 4x - 8 = 12"
+    - "Passo 2: Subtrai 8 do lado direito: 4x = 12 - 8 = 4"
+    - "Passo 3: Divide por 4 e conclui x = 1"
+  faultyStepIndex: 1
+  errorTypes:
+    - Sinal invertido ao transpor termo
+    - Divisão incorreta
+    - Erro de fatoração
+  correctErrorType: Sinal invertido ao transpor termo
+  explanationPtBR: Para eliminar -8 do lado esquerdo, devemos somar 8 aos dois
+    lados (4x = 12 + 8 = 20), obtendo x = 5.

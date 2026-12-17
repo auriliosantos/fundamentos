@@ -1,0 +1,28 @@
+lessonId: "l62-electricity-magnetism"
+nodeId: "t3-electricity-magnetism"
+exercises:
+  - id: "ex-l62-1"
+    promptPtBR: "Calcule a carga Q = C * V (em Coulombs) de um capacitor de 4 F submetido a 3 V."
+    form: "equivalent"
+    hintsPtBR:
+      - "Multiplique C = 4 por V = 3."
+    referenceCases:
+      - userLatex: "12"
+        expectedLatex: "12"
+        shouldPass: true
+      - userLatex: "18"
+        expectedLatex: "12"
+        shouldPass: false
+auditAi:
+  id: "audit-l62-electricity-magnetism"
+  promptPtBR: "Uma IA calculou a tensão induzida em uma bobina fixa sob campo magnético constante B = 2 T."
+  aiSteps:
+    - "Passo 1: Calcula o fluxo constante Φ_B = B * A"
+    - "Passo 2: Afirma que a tensão induzida contínua é ε = Φ_B = 2 * A Volts"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Ignorou que a Lei de Faraday depende da derivada temporal dΦ_B/dt (fluxo constante gera ε = 0)"
+    - "Inconsistência dimensional em mecânica"
+    - "Erro de Nyquist"
+  correctErrorType: "Ignorou que a Lei de Faraday depende da derivada temporal dΦ_B/dt (fluxo constante gera ε = 0)"
+  explanationPtBR: "Pela Lei de Faraday, ε = -dΦ_B/dt; se o fluxo magnético é constante no tempo, sua derivada é zero e não há tensão induzida."

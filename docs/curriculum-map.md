@@ -54,7 +54,7 @@ A Trilha 0 cobre o nivelamento do **Ensino Fundamental II (6º–9º ano)** ao *
 | `t1-prob-distributions-clt` | 240 | **MAE0119** — Introdução à Probabilidade e à Estatística | **ME210** / **ME310** | **Estatística e Probabilidade para Computação** |
 | `t1-statistical-inference` | 300 | **MAE0119** — Introdução à Probabilidade e à Estatística | **ME323** — Introdução aos Modelos Probabilísticos | **Estatística e Probabilidade para Computação** |
 
-> ⚠ unverified (ITA): O portal oficial do ITA (`https://www.ita.br/graduacao`) retornou HTTP 403 (proteção Cloudflare) na coleta automatizada — **fonte bloqueada, não verificada**. Códigos de disciplinas como `MAT-12`, `MAT-17`, `MAT-22`, `MAT-27`, `MAT-32` e `MAT-36` apareceram apenas em resultados indexados de terceiros (`scribd.com`, `docsity.com`) e snippets de busca, e por isso foram **removidos do `knowledge-graph.json`** até eventual verificação manual.
+> ⚠ unverified (ITA): O portal oficial do ITA (`https://www.ita.br/graduacao`) retornou HTTP 403 (proteção Cloudflare) na coleta automatizada — **fonte bloqueada, não verificada**. Códigos de disciplinas apareceram apenas em agregadores de terceiros não verificados e snippets de busca, e por isso foram **removidos do `knowledge-graph.json`** até eventual verificação manual.
 
 ### 2.2 Fontes Oficiais Verificadas (URLs, Datas e Trechos)
 
@@ -86,6 +86,17 @@ A Trilha 0 cobre o nivelamento do **Ensino Fundamental II (6º–9º ano)** ao *
 1. **Sequência de Cálculo (3 vs. 4 semestres):** A USP divide o cálculo em 4 disciplinas (`MAT2453`–`MAT2456`), enquanto a Unicamp condensa em 3 (`MA111`, `MA211`, `MA311`). **Escolha:** granularidade modular de 2–6 h (limites → derivadas → integrais → várias variáveis → cálculo vetorial → séries → EDOs/Laplace).
 2. **Geometria Analítica + Álgebra Linear:** A Unicamp separa `MA141` de `MA327`; a UFPE consolida em *Álgebra Vetorial e Linear para Computação*. **Escolha:** iniciar com `t1-analytic-geo-vectors` (ponte visual 2D→3D) antes de sistemas/espaços abstratos (`t1-linear-algebra-systems`).
 3. **Inferência Estatística para Validação Clínica:** `t1-statistical-inference` recebe peso dedicado (5 h) por ser pré-requisito direto de validação clínica e SaMD.
+
+* **Modelagem de Fenômenos Estocásticos e Simulação (`t1-stochastic-simulation`, `granularity: "coarse"`, `status: "draft"`, sem lições ainda):**
+  * **Escopo:** revisão de variáveis aleatórias e distribuições, geração pseudo-aleatória e *seeding*, Monte Carlo (integração, estimação, convergência, erro padrão, redução de variância), *bootstrap*, cadeias de Markov, processos de Poisson e teoria de filas, simulação a eventos discretos e propagação de incerteza (GUM / JCGM 101).
+  * **Pré-requisitos:** Probabilidade e Estatística (Trilha 1: `t1-prob-distributions-clt`, `t1-statistical-inference`) e Programação (Trilha 2: `t2-programming-fundamentals`).
+  * **Vínculos cruzados (*cross-links*):** Trilha 4 (análise de tolerância por Monte Carlo em circuitos/PCB), Trilha 5 (incerteza de medição em instrumentação biomédica), Trilha 6 (estimativa de probabilidade e confiabilidade na ISO 14971) e Trilha 8 (incerteza em métricas de modelos).
+  * **Regra de avaliação:** exercícios estocásticos usam **seeds fixas** ou **bandas de aceitação derivadas do erro padrão** — nunca comparação exata (*exact-match*) sobre saída aleatória.
+  * **Ideias de "Audit the AI":** amostras insuficientes sem estimativa de erro, escolha errada de distribuição, correlação entre entradas ignorada, mau uso de *seed* e ausência de checagem de convergência.
+  * **Recursos abertos (MIT OCW):**
+    * **MIT 6.262 (Discrete Stochastic Processes):** *"Probabilistic systems that evolve in time via random changes at discrete fixed or random intervals."* — [MIT OCW 6.262](https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/) (`retrievedAt: 2026-12-17`)
+    * **MIT 6.0002 (Lecture 6 — Monte Carlo Simulation):** *"Monte Carlo methods, inferential statistics, population vs. sample variance."* — [MIT OCW 6.0002 L6](https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-6-monte-carlo-simulation/) (`retrievedAt: 2026-12-17`)
+    * > ⚠ unverified: guia metrológico **GUM / JCGM 101** — pendente de verificação de URL canônica direta; disciplinas brasileiras de Processos Estocásticos / Simulação aguardando verificação de PPC PDF oficial.
 
 ---
 

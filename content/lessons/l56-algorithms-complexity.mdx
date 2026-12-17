@@ -1,0 +1,37 @@
+---
+id: l56-algorithms-complexity
+nodeId: t2-algorithms-complexity
+order: 56
+
+status: draft
+title:
+  ptBR: "Algoritmos, estruturas de dados e complexidade Big-O"
+  en: "Algorithms, Data Structures & Big-O Complexity"
+estimatedMinutes: 24
+visual: exp-log-curve
+sources:
+  - ref: "MIT 6.006 / CLRS"
+    section: "CLRS §1–3, §10–12"
+exerciseFile: "l56-algorithms-complexity.yaml"
+---
+
+## 1. Intuição (*CLRS §1–3, §10–12*)
+Um algoritmo `O(n^2)` pode travar o processamento em tempo real de um monitor multiparamétrico quando `n` cresce, enquanto uma solução `O(n log n)` ou `O(n)` responde em milissegundos.
+
+## 2. Visual Interativo (*CLRS §1–3, §10–12*)
+Compare o crescimento exponencial/quadrático com o logarítmico `log_2(n)` abaixo: dobrar `n` adiciona apenas `1` passo em busca binária!
+
+## 3. Definição Formal (*CLRS §1–3, §10–12*)
+`f(n) = O(g(n))` significa que existem `c > 0` e `n₀` tais que `f(n) <= c · g(n)` para todo `n >= n₀`. Busca binária em vetor ordenado custa `O(log n)`; ordenação por comparação ótima custa `Θ(n log n)`.
+
+## 4. Exemplo Resolvido (*CLRS §1–3, §10–12*)
+Em um vetor ordenado com `1024` elementos (`2^10`), a busca binária realiza no máximo `log_2(1024) + 1 = 11` comparações no pior caso.
+
+## 5. Prática Auto-Corrigida (*CLRS §1–3, §10–12*)
+Calcule custos assintóticos e número de passos em busca binária.
+
+## 6. Audit the AI (*CLRS §1–3, §10–12*)
+Audite uma análise de complexidade gerada por IA que ignorou um laço aninhado ou usou busca binária em vetor não ordenado.
+
+## 7. Recap (*CLRS §1–3, §10–12*)
+Busca binária exige pré-condição de ordenação; laços aninhados dependentes de `n` multiplicam complexidades.

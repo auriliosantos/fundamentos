@@ -1,0 +1,37 @@
+---
+id: l51-linear-algebra-eigen
+nodeId: t1-linear-algebra-eigen
+order: 51
+
+status: draft
+title:
+  ptBR: "Autovalores, autovetores, SVD e PCA"
+  en: "Eigenvalues, Eigenvectors, SVD & PCA"
+estimatedMinutes: 24
+visual: matrix-transform
+sources:
+  - ref: "Unicamp MA141 / MIT 18.06"
+    section: "Strang Linear Algebra §6–7"
+exerciseFile: "l51-linear-algebra-eigen.yaml"
+---
+
+## 1. Intuição (*Strang Linear Algebra §6–7*)
+Autovetores são as direções invariantes de uma transformação linear `A`: ao aplicar `A`, esses vetores apenas esticam ou encolhem pelo fator `λ` (autovalor) — base de PCA, PageRank e análise modal de vibrações.
+
+## 2. Visual Interativo (*Strang Linear Algebra §6–7*)
+Na matriz diagonal `diag(s_x, s_y)` abaixo, os eixos `x` e `y` são autovetores com autovalores `s_x` e `s_y`.
+
+## 3. Definição Formal (*Strang Linear Algebra §6–7*)
+`λ` é **autovalor** de `A` se existe `v ≠ 0` tal que `Av = λv`, o que equivale a `det(A - λI) = 0` (**polinômio característico**). Além disso, a soma dos autovalores é o **traço** `tr(A)` e o produto é `det(A)`.
+
+## 4. Exemplo Resolvido (*Strang Linear Algebra §6–7*)
+Para `A = [[4, 0], [0, 7]]`, `det(A - λI) = (4 - λ)(7 - λ) = 0`, logo os autovalores são `λ₁ = 4` e `λ₂ = 7` (traço `4 + 7 = 11`, determinante `4 · 7 = 28`).
+
+## 5. Prática Auto-Corrigida (*Strang Linear Algebra §6–7*)
+Calcule autovalores e traços de matrizes `2×2`.
+
+## 6. Audit the AI (*Strang Linear Algebra §6–7*)
+Identifique um erro no polinômio característico `det(A - λI) = 0` ou na interpretação do vetor nulo como autovetor.
+
+## 7. Recap (*Strang Linear Algebra §6–7*)
+Um autovetor é sempre **não nulo** (`v ≠ 0`), e para matrizes `2×2` temos `λ₁ + λ₂ = tr(A)` e `λ₁ λ₂ = det(A)`.

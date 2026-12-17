@@ -1,0 +1,39 @@
+---
+id: l68-pcb-power-emc
+nodeId: t4-pcb-power-emc
+order: 68
+
+status: draft
+title:
+  ptBR: "PCB, fontes de alimentação, integridade de sinal e EMC"
+  en: "PCB Design, Power Supplies, Signal Integrity & EMC"
+estimatedMinutes: 22
+visual: scientific-scale
+sources:
+  - ref: "Ott EMC / TI App Notes"
+    section: "Henry Ott Electromagnetic Compatibility §1–3"
+exerciseFile: "l68-pcb-power-emc.yaml"
+---
+
+## 1. Intuição (*Henry Ott Electromagnetic Compatibility §1–3*)
+Um circuito que funciona na protoboard pode falhar em ensaios de EMC ou aquecer demais na PCB se não houver capacitores de desacoplamento, plano de terra contínuo e cálculo térmico de reguladores.
+
+## 2. Visual Interativo (*Henry Ott Electromagnetic Compatibility §1–3*)
+Compare na escala científica capacitores de desacoplamento (`100 nF = 10^-7 F`) e correntes térmicas em reguladores lineares.
+
+## 3. Definição Formal (*Henry Ott Electromagnetic Compatibility §1–3*)
+- **Potência dissipada em regulador linear (LDO)**: `P_diss = (V_in - V_out) · I_load`.
+- **Elevação de temperatura**: `ΔT = P_diss · R_θJA`.
+- **Integridade e EMC**: minimizar a área do laço de retorno de corrente reduz emissão irradiada e *crosstalk*.
+
+## 4. Exemplo Resolvido (*Henry Ott Electromagnetic Compatibility §1–3*)
+Um LDO recebendo `12 V` e fornecendo `3.3 V` a `0.5 A` dissipa `P = (12 - 3.3) · 0.5 = 8.7 · 0.5 = 4.35 W` — exigindo dissipador ou substituição por conversor buck.
+
+## 5. Prática Auto-Corrigida (*Henry Ott Electromagnetic Compatibility §1–3*)
+Calcule dissipação térmica em reguladores lineares e eficiência de fontes.
+
+## 6. Audit the AI (*Henry Ott Electromagnetic Compatibility §1–3*)
+Audite um projeto de fonte linear gerado por IA que ignorou a potência térmica `(V_in - V_out) * I_load` em um encapsulamento pequeno.
+
+## 7. Recap (*Henry Ott Electromagnetic Compatibility §1–3*)
+Sempre calcule `P_diss = (V_in - V_out) · I_load` e `T_J = T_amb + P_diss · R_θJA` antes de aprovar um regulador linear.

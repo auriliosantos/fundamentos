@@ -1,0 +1,36 @@
+lessonId: "l70-biomedical-instrumentation-safety"
+nodeId: "t5-biomedical-instrumentation-safety"
+exercises:
+  - id: "ex-l70-1"
+    promptPtBR: "Se uma tensão de falha de 0.02 V aparece sobre uma impedância de paciente de 1000 Ω, qual a corrente (em microamperes, µA)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "I = 0.02 / 1000 = 0.00002 A; converta para µA multiplicando por 10^6."
+    referenceCases:
+      - userLatex: "20"
+        expectedLatex: "20"
+        shouldPass: true
+      - userLatex: "200"
+        expectedLatex: "20"
+        shouldPass: false
+auditAi:
+  id: "audit-l70-biomedical-instrumentation-safety"
+  promptPtBR: "Uma IA projetou um monitor de ECG alimentado por rede AC sem transformador isolador nem isolador digital na interface UART/USB."
+  aiSteps:
+    - "Passo 1: Conecta o eletrodo de referência diretamente ao GND da placa"
+    - "Passo 2: Liga o GND da placa diretamente ao terra da fonte AC e ao USB do PC"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Ausência de barreira de isolamento galvânico expondo o paciente a risco de choque"
+    - "Corte passa-altas de 5 Hz"
+    - "Erro de fórmula de série"
+  correctErrorType: "Ausência de barreira de isolamento galvânico expondo o paciente a risco de choque"
+  explanationPtBR: "Sem isolamento galvânico na alimentação e na comunicação (USB/UART), falhas na fonte AC ou no PC criam caminho de corrente perigoso através do paciente."
+rubricEssay:
+  id: "essay-l70-safety"
+  promptPtBR: "Justifique a diferença entre macrochoque e microchoque e descreva duas barreiras arquiteturais para proteger um paciente com cateter intracardíaco."
+  rubricCriteria:
+    - "Diferenciou entrada pela pele intacta (macrochoque, mA) de contato direto cardíaco (microchoque, µA)"
+    - "Citou isolamento galvânico na alimentação e na comunicação de dados"
+    - "Mencionou equipotencialização ou classificação flutuante CF"
+  answerKeyPtBR: "No microchoque, a corrente contorna a resistência da pele e entra direto no miocárdio (limiar ~10–20 µA). A proteção exige parte aplicada flutuante (CF) com conversor DC-DC isolado médico e isoladores digitais/ópticos nas linhas de sinal."

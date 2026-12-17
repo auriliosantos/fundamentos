@@ -1,0 +1,37 @@
+---
+id: l45-calc2-multivariable
+nodeId: t1-calc2-multivariable
+order: 45
+
+status: draft
+title:
+  ptBR: "Derivadas parciais, gradiente e otimização multivariável"
+  en: "Partial Derivatives, Gradient & Multivariable Optimization"
+estimatedMinutes: 24
+visual: tangent-explorer
+sources:
+  - ref: "Unicamp MA211 / USP MAT2454"
+    section: "OpenStax Calculus Vol. 3 §4.3–4.6"
+exerciseFile: "l45-calc2-multivariable.yaml"
+---
+
+## 1. Intuição (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+Modelos de aprendizado de máquina e sistemas físicos dependem de dezenas de variáveis `f(x, y, ...)`. O vetor gradiente aponta na direção de maior crescimento da função.
+
+## 2. Visual Interativo (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+A derivada parcial `∂f/∂x` fixa `y` como constante e reduz o corte da superfície a uma curva 1D com tangente familiar.
+
+## 3. Definição Formal (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+O **gradiente** de `f(x, y)` é `∇f = (∂f/∂x, ∂f/∂y)`. Os pontos críticos satisfazem `∇f = (0, 0)`, e sua natureza (mínimo, máximo ou sela) é classificada pelo determinante da matriz Hessiana `H`.
+
+## 4. Exemplo Resolvido (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+Para `f(x, y) = x^2 + 3xy`: `∂f/∂x = 2x + 3y` e `∂f/∂y = 3x`. No ponto `(1, 2)`, `∇f(1, 2) = (8, 3)`.
+
+## 5. Prática Auto-Corrigida (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+Calcule derivadas parciais avaliadas em pontos específicos.
+
+## 6. Audit the AI (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+Identifique quando uma IA derivou uma variável que deveria ser tratada como constante na derivada parcial.
+
+## 7. Recap (*OpenStax Calculus Vol. 3 §4.3–4.6*)
+Ao calcular `∂f/∂x`, trate todas as outras variáveis como constantes; e `∇f = 0` pode ser ponto de sela, não apenas mínimo/máximo.

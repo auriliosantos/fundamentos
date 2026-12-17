@@ -1,0 +1,38 @@
+---
+id: l70-biomedical-instrumentation-safety
+nodeId: t5-biomedical-instrumentation-safety
+order: 70
+
+status: draft
+title:
+  ptBR: "Instrumentação biomédica e segurança elétrica do paciente"
+  en: "Biomedical Instrumentation & Patient Electrical Safety"
+estimatedMinutes: 24
+visual: scientific-scale
+sources:
+  - ref: "Webster Medical Instrumentation"
+    section: "Webster §14 (Electrical Safety)"
+exerciseFile: "l70-biomedical-instrumentation-safety.yaml"
+---
+
+## 1. Intuição (*Webster §14 (Electrical Safety)*)
+Correntes de `100 µA` aplicadas diretamente ao miocárdio (microchoque) podem causar fibrilação ventricular, mesmo sendo imperceptíveis na pele. Por isso, partes aplicadas ao paciente exigem isolamento galvânico rigoroso.
+
+## 2. Visual Interativo (*Webster §14 (Electrical Safety)*)
+Na escala científica, observe a distância crítica entre correntes de rede (`10^0 A`), macrochoque (`10^-2 A`) e microchoque (`10^-5 A = 10 µA`).
+
+## 3. Definição Formal (*Webster §14 (Electrical Safety)*)
+- **Partes aplicadas Tipo B / BF / CF**: Tipo CF (*Cardiac Floating*) possui o limite mais restrito de corrente de fuga ao paciente (`<= 10 µA` em condição normal).
+- **Isolamento galvânico**: barreiras ópticas, capacitivas ou magnéticas com tensão de suportabilidade e distância de escoamento (*creepage/clearance*) adequadas, sem conexão direta ao terra de proteção na parte flutuante.
+
+## 4. Exemplo Resolvido (*Webster §14 (Electrical Safety)*)
+Com resistência interna cardíaca aproximada de `1000 Ω`, uma tensão espúria de apenas `0.05 V` (`50 mV`) gera `I = 0.05 / 1000 = 50 µA`, já acima do limiar de `10 µA` para Tipo CF.
+
+## 5. Prática Auto-Corrigida (*Webster §14 (Electrical Safety)*)
+Calcule correntes de fuga pela Lei de Ohm e compare com limites de segurança.
+
+## 6. Audit the AI (*Webster §14 (Electrical Safety)*)
+Audite um esquemático gerado por IA que conectou diretamente o terra do paciente ao terra da fonte AC ou omitiu barreira de isolamento.
+
+## 7. Recap (*Webster §14 (Electrical Safety)*)
+Partes aplicadas BF/CF devem permanecer eletricamente flutuantes (isoladas da rede AC), mantendo correntes de fuga dentro dos limites seguros (`10 µA` em CF normal).

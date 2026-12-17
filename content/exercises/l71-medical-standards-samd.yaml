@@ -1,0 +1,36 @@
+lessonId: "l71-medical-standards-samd"
+nodeId: "t6-medical-standards-samd"
+exercises:
+  - id: "ex-l71-1"
+    promptPtBR: "Em uma matriz de risco 4x4 (severidade 1..4, probabilidade 1..4), qual o índice de risco R = S * P para S = 4 e P = 3?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Multiplique severidade 4 por probabilidade 3."
+    referenceCases:
+      - userLatex: "12"
+        expectedLatex: "12"
+        shouldPass: true
+      - userLatex: "7"
+        expectedLatex: "12"
+        shouldPass: false
+auditAi:
+  id: "audit-l71-medical-standards-samd"
+  promptPtBR: "Uma IA classificou o firmware de controle de fluxo de uma bomba de infusão intravenosa como Classe A na IEC 62304."
+  aiSteps:
+    - "Passo 1: Observa que o código possui poucas linhas e interface simples"
+    - "Passo 2: Classifica o módulo como Classe A (sem risco de lesão)"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Subestimou classe de risco de software (deve ser Classe C pelo potencial de dano grave/fatal)"
+    - "Violou critério de Nyquist"
+    - "Erro de cálculo de LDO"
+  correctErrorType: "Subestimou classe de risco de software (deve ser Classe C pelo potencial de dano grave/fatal)"
+  explanationPtBR: "A classificação da IEC 62304 depende da severidade do dano ao paciente em caso de falha, não do tamanho do código; falha em bomba de infusão pode causar lesão grave ou morte (Classe C)."
+rubricEssay:
+  id: "essay-l71-samd"
+  promptPtBR: "Estruture uma matriz de rastreabilidade mínima conectando um perigo da ISO 14971 (sobredosagem por erro de unidade) ao requisito de software, controle de risco e evidência de teste."
+  rubricCriteria:
+    - "Definiu o perigo, situação perigosa e dano potencial ao paciente"
+    - "Especificou controle de risco de engenharia (validação de unidade/faixa, nunca apenas aviso no manual)"
+    - "Conectou requisito -> implementação -> caso de teste determinístico com critério de aceitação"
+  answerKeyPtBR: "Perigo: erro de unidade mg vs µg -> Situação perigosa: administração 1000x maior -> Dano: toxicidade grave. Controle: tipagem explícita de unidade e bloqueio de faixa física no software (verificado por testes unitários de fronteira e teste de integração)."

@@ -44,6 +44,13 @@ export function getDb() {
       due_at TEXT NOT NULL,
       last_reviewed_at TEXT
     );
+    CREATE TABLE IF NOT EXISTS rubric_essays (
+      lesson_id TEXT PRIMARY KEY,
+      node_id TEXT NOT NULL,
+      essay_text TEXT NOT NULL,
+      checked_criteria_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   dbInstance = drizzle(sqlite, { schema });

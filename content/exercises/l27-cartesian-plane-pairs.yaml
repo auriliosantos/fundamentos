@@ -1,0 +1,46 @@
+lessonId: l27-cartesian-plane-pairs
+nodeId: t0-cartesian-functions
+exercises:
+  - id: ex-l27-1
+    promptPtBR: Calcule a distância euclidiana entre os pontos (1, 2) e (4, 6).
+    form: equivalent
+    hintsPtBR:
+      - Use d = sqrt((4 - 1)^2 + (6 - 2)^2).
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: \sqrt{25}
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "7"
+        expectedLatex: "5"
+        shouldPass: false
+    objectiveId: obj-l27-1
+  - id: ex-l27-2
+    promptPtBR: Qual é a coordenada x do ponto médio entre (-2, 5) e (8, 1)?
+    form: equivalent
+    hintsPtBR:
+      - "Some as abscissas e divida por 2: (-2 + 8) / 2."
+    referenceCases:
+      - userLatex: "3"
+        expectedLatex: "3"
+        shouldPass: true
+      - userLatex: "5"
+        expectedLatex: "3"
+        shouldPass: false
+    objectiveId: obj-l27-2
+auditAi:
+  id: audit-l27-cartesian-plane-pairs
+  promptPtBR: Uma IA calculou a distância entre P(0, 3) e Q(4, 0).
+  aiSteps:
+    - "Passo 1: Identifica Δx = 4 - 0 = 4 e Δy = 0 - 3 = -3"
+    - "Passo 2: Calcula d = sqrt(4^2 - 3^2) = sqrt(7)"
+  faultyStepIndex: 1
+  errorTypes:
+    - Subtraiu quadrados em vez de somar na fórmula da distância
+    - Inverteu x e y no par ordenado
+    - Erro de simplificação de fração
+  correctErrorType: Subtraiu quadrados em vez de somar na fórmula da distância
+  explanationPtBR: Como (-3)^2 = +9, a soma dos quadrados é 4^2 + (-3)^2 = 16 + 9
+    = 25, logo d = 5.

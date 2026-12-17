@@ -1,0 +1,28 @@
+lessonId: "l63-waves-semiconductors"
+nodeId: "t3-waves-semiconductors"
+exercises:
+  - id: "ex-l63-1"
+    promptPtBR: "Uma onda propaga-se a 300 m/s com frequência de 60 Hz. Qual é o seu comprimento de onda λ (em metros)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Use λ = v / f = 300 / 60."
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "18000"
+        expectedLatex: "5"
+        shouldPass: false
+auditAi:
+  id: "audit-l63-waves-semiconductors"
+  promptPtBR: "Uma IA calculou o comprimento de onda de um sinal a v = 340 m/s e f = 100 Hz."
+  aiSteps:
+    - "Passo 1: Lê v = 340 m/s e f = 100 Hz"
+    - "Passo 2: Calcula λ = v * f = 34000 m"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Multiplicou v * f em vez de dividir v / f na relação v = λ f"
+    - "Ignorou Lei de Faraday"
+    - "Erro off-by-one"
+  correctErrorType: "Multiplicou v * f em vez de dividir v / f na relação v = λ f"
+  explanationPtBR: "Como v = λ * f, temos λ = v / f = 340 / 100 = 3.4 m."

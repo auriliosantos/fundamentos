@@ -1,0 +1,39 @@
+---
+id: l72-medical-hardware-security-usability
+nodeId: t6-medical-hardware-security-usability
+order: 72
+
+status: draft
+title:
+  ptBR: "Segurança elétrica, usabilidade e cibersegurança médica (IEC 60601 / 62366 / 81001 / RDC 751)"
+  en: "Electrical Safety, Usability & Cybersecurity (IEC 60601 / 62366 / 81001 / RDC 751)"
+estimatedMinutes: 25
+visual: scientific-scale
+sources:
+  - ref: "ANVISA RDC 751/2022"
+    section: "ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts"
+exerciseFile: "l72-medical-hardware-security-usability.yaml"
+---
+
+## 1. Intuição (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Um equipamento médico eletricamente seguro ainda pode causar dano grave se sua interface induzir erro de uso em emergência (IEC 62366-1) ou se uma porta de rede exposta permitir adulteração de parâmetros (IEC 81001-5-1).
+
+## 2. Visual Interativo (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Compare na escala científica margens de isolamento elétrico (`10^3 V` de suportabilidade dielétrica) e correntes de fuga permitidas (`10^-5 A`).
+
+## 3. Definição Formal (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+- **IEC 60601-1**: exige duas medidas de proteção (2 MOPP para paciente / 2 MOOP para operador) contra choque elétrico.
+- **IEC 62366-1**: engenharia de usabilidade focada em identificar **erros de uso** em cenários críticos e validar com usuários representativos (ligando-se aos conceitos de pesquisa com usuários).
+- **IEC 81001-5-1 / ANVISA RDC 751/2022**: modelagem de ameaças, SBOM, atualização segura assinada e mínimo privilégio.
+
+## 4. Exemplo Resolvido (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Se um dispositivo alimentado em `240 V AC` exige `2 MOPP`, o isolamento entre rede e parte aplicada deve suportar tensão de ensaio dielétrico de `4000 V AC` (4 kV) e distâncias mínimas de escoamento/folga.
+
+## 5. Prática Auto-Corrigida (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Calcule margens de proteção e contagens de controles em dossiês técnicos.
+
+## 6. Audit the AI (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Audite um dossiê gerado por IA que atribuiu erro de uso à "culpa do operador" ou deixou credenciais padrão em interface de serviço.
+
+## 7. Recap (*ANVISA RDC 751/2022 & IEC 60601-1 / 62366-1 / 81001-5-1 Concepts*)
+Erros de uso previsíveis devem ser mitigados pelo design (IEC 62366-1), segurança elétrica exige 2 MOPP ao paciente, e cibersegurança exige atualização assinada e sem senhas fixas.

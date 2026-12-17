@@ -1,0 +1,42 @@
+lessonId: l38-vectors-2d-dot-product
+nodeId: t0-vectors-2d
+exercises:
+  - id: ex-l38-1
+    promptPtBR: Calcule a norma euclidiana ||v|| do vetor v = (6, 8).
+    form: equivalent
+    hintsPtBR:
+      - Use ||v|| = sqrt(6^2 + 8^2).
+    referenceCases:
+      - userLatex: "10"
+        expectedLatex: "10"
+        shouldPass: true
+      - userLatex: "14"
+        expectedLatex: "10"
+        shouldPass: false
+    objectiveId: obj-l38-1
+  - id: ex-l38-2
+    promptPtBR: Calcule o produto escalar u · v para u = (3, -2) e v = (4, 5).
+    form: equivalent
+    hintsPtBR:
+      - "Multiplique componente a componente e some: 3*4 + (-2)*5."
+    referenceCases:
+      - userLatex: "2"
+        expectedLatex: "2"
+        shouldPass: true
+      - userLatex: "22"
+        expectedLatex: "2"
+        shouldPass: false
+    objectiveId: obj-l38-2
+auditAi:
+  id: audit-l38-vectors-2d-dot-product
+  promptPtBR: Uma IA calculou a norma euclidiana de v = (3, 4).
+  aiSteps:
+    - "Passo 1: Recebe v = (3, 4)"
+    - "Passo 2: Calcula ||v|| = 3 + 4 = 7"
+  faultyStepIndex: 1
+  errorTypes:
+    - Confundiu norma euclidiana (L2) com soma das componentes (L1)
+    - Inverteu sinal do produto escalar
+    - Erro de conversão graus-radianos
+  correctErrorType: Confundiu norma euclidiana (L2) com soma das componentes (L1)
+  explanationPtBR: A norma euclidiana é sqrt(3^2 + 4^2) = sqrt(25) = 5, e não 3 + 4 = 7.

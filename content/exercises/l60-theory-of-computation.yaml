@@ -1,0 +1,28 @@
+lessonId: "l60-theory-of-computation"
+nodeId: "t2-theory-of-computation"
+exercises:
+  - id: "ex-l60-1"
+    promptPtBR: "Um AFD possui 5 estados e alfabeto de 2 símbolos. Quantas transições existem na sua função de transição total δ: Q × Σ -> Q?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Cada estado tem 1 transição por símbolo do alfabeto: |Q| * |Σ|."
+    referenceCases:
+      - userLatex: "10"
+        expectedLatex: "10"
+        shouldPass: true
+      - userLatex: "7"
+        expectedLatex: "10"
+        shouldPass: false
+auditAi:
+  id: "audit-l60-theory-of-computation"
+  promptPtBR: "Uma IA afirmou que uma expressão regular padrão (sem recursão) valida qualquer profundidade de parênteses balanceados."
+  aiSteps:
+    - "Passo 1: Assume que parênteses balanceados formam uma linguagem regular"
+    - "Passo 2: Tenta construir um AFD de estados finitos para contar profundidade arbitrária"
+  faultyStepIndex: 0
+  errorTypes:
+    - "Confundiu linguagem livre de contexto com linguagem regular"
+    - "Erro de SQL Injection"
+    - "Esqueceu o fator jacobiano"
+  correctErrorType: "Confundiu linguagem livre de contexto com linguagem regular"
+  explanationPtBR: "Parênteses balanceados exigem memória de pilha (não finita) para profundidade arbitrária, portanto não são uma linguagem regular."

@@ -1,0 +1,28 @@
+lessonId: "l53-prob-distributions-clt"
+nodeId: "t1-prob-distributions-clt"
+exercises:
+  - id: "ex-l53-1"
+    promptPtBR: "Para X ~ Binomial(n = 100, p = 0.5), calcule o desvio-padrão \\sigma = \\sqrt{np(1-p)}."
+    form: "equivalent"
+    hintsPtBR:
+      - "Var(X) = 100 * 0.5 * 0.5 = 25; tire a raiz quadrada."
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "25"
+        expectedLatex: "5"
+        shouldPass: false
+auditAi:
+  id: "audit-l53-prob-distributions-clt"
+  promptPtBR: "Uma IA calculou o desvio-padrão de X + Y para X, Y independentes com σ_X = 3 e σ_Y = 4."
+  aiSteps:
+    - "Passo 1: Identifica σ_X = 3 e σ_Y = 4"
+    - "Passo 2: Soma diretamente e conclui σ_{X+Y} = 3 + 4 = 7"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Somou desvios-padrão diretamente em vez de somar variâncias"
+    - "Confundiu P(A|B) com P(B|A)"
+    - "Aceitou vetor nulo como autovetor"
+  correctErrorType: "Somou desvios-padrão diretamente em vez de somar variâncias"
+  explanationPtBR: "Para variáveis independentes, Var(X + Y) = 3^2 + 4^2 = 25, portanto σ_{X+Y} = sqrt(25) = 5."

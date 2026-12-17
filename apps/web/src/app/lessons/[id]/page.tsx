@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { loadAllLessons } from "@/lib/content";
 import { getDb } from "@/db/client";
-import { lessonCompletions } from "@/db/schema";
+import { lessonCompletions, nodeStates, rubricEssays } from "@/db/schema";
 import { LessonPlayer } from "@/components/LessonPlayer";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +19,9 @@ export default async function LessonPage({
   if (idx < 0) notFound();
 
   const lesson = all[idx]!;
+  const nodeStaticItems = all
+    .filter((l) => l.frontmatter.nodeId === lesson.frontmatter.nodeId)
+    .reduce((acc, l) => acc + l.exercises.exercises.length, 0);
   const prev = idx > 0 ? all[idx - 1]! : null;
   const next = idx + 1 < all.length ? all[idx + 1]! : null;
 
@@ -28,6 +31,16 @@ export default async function LessonPage({
     .from(lessonCompletions)
     .where(eq(lessonCompletions.lessonId, id))
     .get();
+  const nodeStateRow = db
+    .select()
+    .from(nodeStates)
+    .where(eq(nodeStates.nodeId, lesson.frontmatter.nodeId))
+    .get();
+  const savedEssay = db
+    .select()
+    .from(rubricEssays)
+    .where(eq(rubricEssays.lessonId, id))
+    .get();
 
   return (
     <LessonPlayer
@@ -35,6 +48,16 @@ export default async function LessonPage({
       body={lesson.body}
       exercises={lesson.exercises}
       initiallyCompleted={Boolean(done)}
+      nodeMastered={nodeStateRow?.status === "mastered"}
+      nodeStaticItems={nodeStaticItems}
+      initialEssay={
+        savedEssay
+          ? {
+              essayText: savedEssay.essayText,
+              checkedCriteria: JSON.parse(savedEssay.checkedCriteriaJson) as Record<number, boolean>,
+            }
+          : null
+      }
       prevLesson={prev ? { id: prev.frontmatter.id, title: prev.frontmatter.title } : null}
       nextLesson={next ? { id: next.frontmatter.id, title: next.frontmatter.title } : null}
     />

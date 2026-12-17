@@ -1,0 +1,40 @@
+---
+id: l28-function-concept-domain
+nodeId: t0-cartesian-functions
+order: 28
+status: draft
+title:
+  ptBR: 'Conceito de função, domínio e imagem'
+  en: 'Concept of Function, Domain & Range'
+estimatedMinutes: 22
+visual: cartesian-line
+sources:
+  - ref: BNCC EM13MAT401
+    section: BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2
+exerciseFile: l28-function-concept-domain.yaml
+objectives:
+  - id: obj-l28-1
+    text: 'Dada f(x) = 3x^2 - 2x + 1, calcule f(2).'
+  - id: obj-l28-2
+    text: Determine o domínio real de g(x) = sqrt(x - 5) em notação de intervalo.
+---
+## 1. Intuição (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Uma função é um contrato determinístico: para cada entrada válida `x`, existe exatamente uma saída `f(x)`. Se um algoritmo de dosagem devolvesse dois volumes diferentes para o mesmo peso, o sistema seria inseguro.
+
+## 2. Visual Interativo (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+No gráfico cartesiano abaixo, qualquer reta vertical cruza a reta `f(x) = ax + b` em apenas um ponto — esse é o teste da reta vertical.
+
+## 3. Definição Formal (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Uma **função** `f: D -> R` associa a cada `x` do **domínio** (*domain*) `D` um único `y = f(x)` na **imagem** (*range*). Em expressões reais, o domínio exclui valores que zeram denominadores ou tornam negativos os radicandos de raízes de índice par.
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Para `f(x) = 1 / (x - 3)`, exigimos `x - 3 ≠ 0`, logo `x ≠ 3`. Para `g(x) = sqrt(x - 2)`, exigimos `x - 2 >= 0`, ou seja, domínio `[2, \infty)`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Avalie funções e determine restrições de domínio em forma de inequação ou intervalo.
+
+## 6. Audit the AI (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Audite uma função gerada por IA e identifique a restrição de domínio ignorada.
+
+## 7. Recap (*BNCC EM13MAT401 / OpenStax College Algebra 2e §3.1–3.2*)
+Antes de avaliar ou plotar uma função, verifique sempre divisões por zero e raízes pares de números negativos.

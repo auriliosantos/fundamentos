@@ -1,29 +1,30 @@
-lessonId: "l16-roots-fractional-exponents"
-nodeId: "t0-powers-roots"
+lessonId: l16-roots-fractional-exponents
+nodeId: t0-powers-roots
 exercises:
-  - id: "ex-l16-1"
-    promptPtBR: "Calcule 16^(1/2) na forma simplificada."
-    form: "simplified"
+  - id: ex-l16-1
+    promptPtBR: Calcule 16^(1/2) na forma simplificada.
+    form: simplified
     hintsPtBR:
-      - "16^(1/2) = sqrt(16)."
+      - 16^(1/2) = sqrt(16).
     referenceCases:
       - userLatex: "4"
-        expectedLatex: "16^{1/2}"
+        expectedLatex: 16^{1/2}
         shouldPass: true
       - userLatex: "8"
-        expectedLatex: "16^{1/2}"
+        expectedLatex: 16^{1/2}
         shouldPass: false
+    objectiveId: obj-l16-1
 auditAi:
-  id: "audit-l16-roots-fractional-exponents"
-  promptPtBR: "Uma IA simplificou sqrt(9 + 16)."
+  id: audit-l16-roots-fractional-exponents
+  promptPtBR: Uma IA simplificou sqrt(9 + 16).
   aiSteps:
     - "Passo 1: Expressão sqrt(9 + 16)"
     - "Passo 2: Separa a raiz na soma: sqrt(9) + sqrt(16)"
     - "Passo 3: 3 + 4 = 7"
   faultyStepIndex: 1
   errorTypes:
-    - "Distribuiu raiz sobre soma ilegalmente"
-    - "Erro de multiplicação"
-    - "Erro de sinal"
-  correctErrorType: "Distribuiu raiz sobre soma ilegalmente"
+    - Distribuiu raiz sobre soma ilegalmente
+    - Erro de multiplicação
+    - Erro de sinal
+  correctErrorType: Distribuiu raiz sobre soma ilegalmente
   explanationPtBR: "Radiciação não distribui sobre adição: sqrt(9 + 16) = sqrt(25) = 5, não 7."

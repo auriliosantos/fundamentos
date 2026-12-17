@@ -1,0 +1,40 @@
+---
+id: l24-algebraic-fractions-audit
+nodeId: t0-algebraic-expressions
+order: 24
+status: draft
+title:
+  ptBR: Frações algébricas e auditoria de cancelamentos
+  en: Rational Expressions & Illegal Cancellation Audit
+estimatedMinutes: 25
+visual: area-model
+sources:
+  - ref: BNCC EF09MA09
+    section: BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1
+exerciseFile: l24-algebraic-fractions-audit.yaml
+objectives:
+  - id: obj-l24-1
+    text: 'Simplifique a fração algébrica (x ≠ -3): (x^2 - 9)/(x + 3).'
+  - id: obj-l24-2
+    text: 'Simplifique a expressão: (2x + 6)/2.'
+---
+## 1. Intuição (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Em derivações algébricas geradas por IA, uma falha clássica é "cortar" termos em uma soma, como transformar `(x + 4)/x` em `4`. Testar com `x = 2` expõe o erro na hora: `(2 + 4)/2 = 3 ≠ 4`.
+
+## 2. Visual Interativo (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Use o modelo de área para relembrar que só podemos cancelar **fatores** que multiplicam todo o numerador e todo o denominador.
+
+## 3. Definição Formal (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Uma **expressão racional** (*rational expression*) `P(x)/Q(x)` (com `Q(x) ≠ 0`) só pode ser simplificada dividindo numerador e denominador por um **fator comum** (*common factor*): `(A · C)/(B · C) = A/B` (`C ≠ 0`). Cancelar parcelas de uma soma (**cancelamento ilegal**, *illegal cancellation*) invalida a igualdade.
+
+## 4. Exemplo Resolvido (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Para simplificar `(x^2 - 9)/(x + 3)` (com `x ≠ -3`), primeiro fatoramos o numerador: `((x - 3)(x + 3))/(x + 3)`. Agora `(x + 3)` é um fator comum multiplicando todo o numerador e todo o denominador, logo o resultado é `x - 3`.
+
+## 5. Prática Auto-Corrigida (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Simplifique as expressões racionais abaixo fatorando antes de cancelar.
+
+## 6. Audit the AI (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Analise a solução passo a passo gerada por IA, identifique o passo defeituoso e classifique o tipo de erro.
+
+## 7. Recap (*BNCC EF09MA09 / OpenStax Elementary Algebra 2e §7.1*)
+Regra de ouro de auditoria: **fatore primeiro, cancele depois** — nunca cancele termos ligados por `+` ou `-`.

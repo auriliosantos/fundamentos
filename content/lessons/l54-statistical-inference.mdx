@@ -1,0 +1,37 @@
+---
+id: l54-statistical-inference
+nodeId: t1-statistical-inference
+order: 54
+
+status: draft
+title:
+  ptBR: "Inferência estatística, intervalos de confiança e p-valor"
+  en: "Statistical Inference, Confidence Intervals & p-Values"
+estimatedMinutes: 24
+visual: distribution-curve
+sources:
+  - ref: "Unicamp ME310 / MIT 18.05"
+    section: "OpenIntro Statistics §5–7"
+exerciseFile: "l54-statistical-inference.yaml"
+---
+
+## 1. Intuição (*OpenIntro Statistics §5–7*)
+Na validação clínica de algoritmos e testes A/B, não basta comparar médias amostrais: precisamos quantificar a incerteza com intervalos de confiança e controlar erros Tipo I (`α`) e Tipo II (`β`).
+
+## 2. Visual Interativo (*OpenIntro Statistics §5–7*)
+As caudas da distribuição normal abaixo representam regiões críticas de rejeição `H₀`: quanto menor `α`, mais extremo precisa ser o escore `z` para rejeitar `H₀`.
+
+## 3. Definição Formal (*OpenIntro Statistics §5–7*)
+Um **intervalo de confiança de 95%** para a média é `x̄ ± z* · (σ / sqrt(n))` (com `z* ≈ 1.96`). O **p-valor** é `P(estatística >= observada | H₀ verdadeira)` — **não** é a probabilidade de `H₀` ser verdadeira.
+
+## 4. Exemplo Resolvido (*OpenIntro Statistics §5–7*)
+Com `x̄ = 100`, `σ = 10` e `n = 25`, o erro padrão é `10 / sqrt(25) = 2`, e o intervalo aproximado `x̄ ± 2 · SE` é `[96, 104]`.
+
+## 5. Prática Auto-Corrigida (*OpenIntro Statistics §5–7*)
+Calcule erros padrão e limites de intervalos de confiança.
+
+## 6. Audit the AI (*OpenIntro Statistics §5–7*)
+Detecte a interpretação errada do p-valor como `P(H₀ verdadeira | dados)` em um relatório gerado por IA.
+
+## 7. Recap (*OpenIntro Statistics §5–7*)
+O p-valor assume `H₀` verdadeira (`P(dados | H₀)`), nunca é `P(H₀ | dados)`, e significância estatística (`p < 0.05`) não garante relevância clínica.

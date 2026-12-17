@@ -1,0 +1,28 @@
+lessonId: "l65-signals-systems-dsp"
+nodeId: "t4-signals-systems-dsp"
+exercises:
+  - id: "ex-l65-1"
+    promptPtBR: "Um sinal biomédico tem largura de banda máxima f_max = 150 Hz. Qual é a frequência mínima de Nyquist (2 * f_max, em Hz)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule 2 * 150."
+    referenceCases:
+      - userLatex: "300"
+        expectedLatex: "300"
+        shouldPass: true
+      - userLatex: "150"
+        expectedLatex: "300"
+        shouldPass: false
+auditAi:
+  id: "audit-l65-signals-systems-dsp"
+  promptPtBR: "Uma IA configurou um ADC para amostrar um sinal de até 400 Hz a f_s = 500 Hz."
+  aiSteps:
+    - "Passo 1: Identifica f_max = 400 Hz"
+    - "Passo 2: Escolhe f_s = 500 Hz alegando que 500 > 400 evita aliasing"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Violou o critério de Nyquist f_s > 2 f_max causando aliasing"
+    - "Erro de fórmula de série vs paralelo"
+    - "Deadlock em mutex"
+  correctErrorType: "Violou o critério de Nyquist f_s > 2 f_max causando aliasing"
+  explanationPtBR: "O critério de Nyquist exige f_s > 2 * 400 = 800 Hz; amostrar a 500 Hz provoca aliasing irreversível."

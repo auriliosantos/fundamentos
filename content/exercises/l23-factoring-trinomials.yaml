@@ -1,0 +1,44 @@
+lessonId: l23-factoring-trinomials
+nodeId: t0-algebraic-expressions
+exercises:
+  - id: ex-l23-1
+    promptPtBR: "Fatore o trinômio: x^2 + 5x + 6."
+    form: factored
+    hintsPtBR:
+      - Procure dois números cuja soma seja 5 e o produto seja 6.
+    referenceCases:
+      - userLatex: (x + 2)(x + 3)
+        expectedLatex: x^2 + 5x + 6
+        shouldPass: true
+      - userLatex: x^2 + 5x + 6
+        expectedLatex: (x + 2)(x + 3)
+        shouldPass: false
+    objectiveId: obj-l23-1
+  - id: ex-l23-2
+    promptPtBR: "Fatore o trinômio: x^2 - x - 6."
+    form: factored
+    hintsPtBR:
+      - Procure dois números cuja soma seja -1 e o produto seja -6.
+    referenceCases:
+      - userLatex: (x - 3)(x + 2)
+        expectedLatex: x^2 - x - 6
+        shouldPass: true
+      - userLatex: x^2 - x - 6
+        expectedLatex: (x - 3)(x + 2)
+        shouldPass: false
+    objectiveId: obj-l23-2
+auditAi:
+  id: audit-l23-factoring-trinomials
+  promptPtBR: Uma IA fatorou x^2 + 5x - 6.
+  aiSteps:
+    - "Passo 1: Busca p + q = 5 e p * q = -6"
+    - "Passo 2: Escolhe p = 2 e q = 3 porque 2 + 3 = 5"
+    - "Passo 3: Escreve (x + 2)(x + 3)"
+  faultyStepIndex: 1
+  errorTypes:
+    - Produto dos fatores com sinal incompatível com o termo constante
+    - Esqueceu o fator comum
+    - Cancelamento ilegal
+  correctErrorType: Produto dos fatores com sinal incompatível com o termo constante
+  explanationPtBR: "Embora 2 + 3 = 5, o produto é +6 e não -6. Os números corretos
+    são 6 e -1: (x + 6)(x - 1)."

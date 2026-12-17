@@ -1,0 +1,28 @@
+lessonId: "l68-pcb-power-emc"
+nodeId: "t4-pcb-power-emc"
+exercises:
+  - id: "ex-l68-1"
+    promptPtBR: "Um regulador linear (LDO) reduz 9 V para 3 V fornecendo 0.5 A. Qual a potência dissipada (em Watts)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule P = (V_in - V_out) * I_load = (9 - 3) * 0.5."
+    referenceCases:
+      - userLatex: "3"
+        expectedLatex: "3"
+        shouldPass: true
+      - userLatex: "4.5"
+        expectedLatex: "3"
+        shouldPass: false
+auditAi:
+  id: "audit-l68-pcb-power-emc"
+  promptPtBR: "Uma IA especificou um LDO SOT-23 (R_θJA = 200 °C/W) alimentado em 12 V para gerar 3.3 V a 0.2 A sem dissipador."
+  aiSteps:
+    - "Passo 1: Verifica que 0.2 A está abaixo do limite nominal de corrente do CI"
+    - "Passo 2: Aprova o projeto sem calcular P_diss = (12 - 3.3) * 0.2 = 1.74 W e ΔT ≈ 348 °C"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Ignorou orçamento térmico P_diss * R_θJA levando à queima do LDO"
+    - "Chamou função bloqueante em ISR"
+    - "Erro de Nyquist"
+  correctErrorType: "Ignorou orçamento térmico P_diss * R_θJA levando à queima do LDO"
+  explanationPtBR: "Com ΔT = 1.74 W * 200 °C/W = 348 °C, a junção ultrapassaria em muito o limite de 125–150 °C; é necessário conversor buck."

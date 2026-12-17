@@ -1,0 +1,44 @@
+---
+id: l38-vectors-2d-dot-product
+nodeId: t0-vectors-2d
+order: 38
+status: draft
+title:
+  ptBR: 'Vetores no plano, norma e produto escalar'
+  en: '2D Vectors, Norm & Dot Product'
+estimatedMinutes: 22
+visual: vector-2d
+sources:
+  - ref: Unicamp DAC MA141
+    section: Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3
+exerciseFile: l38-vectors-2d-dot-product.yaml
+objectives:
+  - id: obj-l38-1
+    text: 'Calcule a norma euclidiana ||v|| do vetor v = (6, 8).'
+  - id: obj-l38-2
+    text: 'Calcule o produto escalar u · v para u = (3, -2) e v = (4, 5).'
+---
+## 1. Intuição (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Vetores representam grandezas com direção e intensidade — como força, velocidade ou gradientes de otimização. O produto escalar mede o quanto dois vetores apontam na mesma direção.
+
+## 2. Visual Interativo (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Ajuste `v_x` e `v_y` abaixo para observar a norma euclidiana `||v||` e a projeção no eixo horizontal.
+
+## 3. Definição Formal (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Para `u = (u_x, u_y)` e `v = (v_x, v_y)`:
+- **Norma euclidiana**: `||u|| = sqrt(u_x^2 + u_y^2)`.
+- **Produto escalar** (*dot product*): `u · v = u_x v_x + u_y v_y = ||u|| ||v|| cos θ`.
+Dois vetores não nulos são **ortogonais** se e somente se `u · v = 0`.
+
+## 4. Exemplo Resolvido (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Para `u = (3, 4)` e `v = (2, -1)`:
+`||u|| = sqrt(3^2 + 4^2) = 5`, e `u · v = 3(2) + 4(-1) = 6 - 4 = 2`.
+
+## 5. Prática Auto-Corrigida (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Calcule normas euclidianas e produtos escalares em `R^2`.
+
+## 6. Audit the AI (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+Audite uma solução gerada por IA que confundiu norma euclidiana com soma de componentes.
+
+## 7. Recap (*Unicamp DAC MA141 / OpenStax Calculus Vol. 3 §2.1–2.3*)
+A norma euclidiana usa a raiz da soma dos quadrados (`L2`), nunca a soma direta das componentes (`L1`).

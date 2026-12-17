@@ -1,30 +1,31 @@
-lessonId: "l11-decimals-conversions"
-nodeId: "t0-fractions-ratios"
+lessonId: l11-decimals-conversions
+nodeId: t0-fractions-ratios
 exercises:
-  - id: "ex-l11-1"
-    promptPtBR: "Converta 0.75 para fração irredutível."
-    form: "lowest-terms"
+  - id: ex-l11-1
+    promptPtBR: Converta 0.75 para fração irredutível.
+    form: lowest-terms
     hintsPtBR:
-      - "Escreva 75/100."
-      - "Divida numerador e denominador por 25."
+      - Escreva 75/100.
+      - Divida numerador e denominador por 25.
     referenceCases:
-      - userLatex: "\\frac{3}{4}"
+      - userLatex: \frac{3}{4}
         expectedLatex: "0.75"
         shouldPass: true
-      - userLatex: "\\frac{75}{100}"
-        expectedLatex: "\\frac{3}{4}"
+      - userLatex: \frac{75}{100}
+        expectedLatex: \frac{3}{4}
         shouldPass: false
+    objectiveId: obj-l11-1
 auditAi:
-  id: "audit-l11-decimals-conversions"
-  promptPtBR: "Uma IA converteu 0.05 para fração."
+  id: audit-l11-decimals-conversions
+  promptPtBR: Uma IA converteu 0.05 para fração.
   aiSteps:
     - "Passo 1: Número decimal 0.05"
     - "Passo 2: Uma casa após a vírgula -> 5/10"
     - "Passo 3: Simplifica para 1/2"
   faultyStepIndex: 1
   errorTypes:
-    - "Contagem incorreta de casas decimais"
-    - "Erro de simplificação"
-    - "Erro de sinal"
-  correctErrorType: "Contagem incorreta de casas decimais"
+    - Contagem incorreta de casas decimais
+    - Erro de simplificação
+    - Erro de sinal
+  correctErrorType: Contagem incorreta de casas decimais
   explanationPtBR: "0.05 tem duas casas decimais (centésimos): 5/100 = 1/20, não 5/10."

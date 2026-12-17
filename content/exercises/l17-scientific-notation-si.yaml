@@ -1,33 +1,34 @@
-lessonId: "l17-scientific-notation-si"
-nodeId: "t0-powers-roots"
+lessonId: l17-scientific-notation-si
+nodeId: t0-powers-roots
 exercises:
-  - id: "ex-l17-1"
-    promptPtBR: "Escreva 0.0045 em notação científica (use \times 10^{-3})."
-    form: "scientific-notation"
+  - id: ex-l17-1
+    promptPtBR: Escreva 0.0045 em notação científica (use 	imes 10^{-3}).
+    form: scientific-notation
     hintsPtBR:
       - "Desloque a vírgula 3 casas à direita: 4.5."
-      - "Use expoente -3."
+      - Use expoente -3.
     referenceCases:
-      - userLatex: "4.5 \\times 10^{-3}"
+      - userLatex: 4.5 \times 10^{-3}
         expectedLatex: "0.0045"
         shouldPass: true
-      - userLatex: "45 \\times 10^{-4}"
+      - userLatex: 45 \times 10^{-4}
         expectedLatex: "0.0045"
         shouldPass: false
       - userLatex: "0.0045"
-        expectedLatex: "4.5 \\times 10^{-3}"
+        expectedLatex: 4.5 \times 10^{-3}
         shouldPass: false
+    objectiveId: obj-l17-1
 auditAi:
-  id: "audit-l17-scientific-notation-si"
-  promptPtBR: "Uma IA converteu 0.00052 A para notação científica."
+  id: audit-l17-scientific-notation-si
+  promptPtBR: Uma IA converteu 0.00052 A para notação científica.
   aiSteps:
     - "Passo 1: Valor 0.00052"
     - "Passo 2: Move a vírgula 4 casas à direita -> mantissa 5.2"
     - "Passo 3: Escreve 5.2 * 10^4"
   faultyStepIndex: 2
   errorTypes:
-    - "Sinal do expoente invertido para número menor que 1"
-    - "Mantissa fora do intervalo [1, 10)"
-    - "Erro de arredondamento"
-  correctErrorType: "Sinal do expoente invertido para número menor que 1"
+    - Sinal do expoente invertido para número menor que 1
+    - Mantissa fora do intervalo [1, 10)
+    - Erro de arredondamento
+  correctErrorType: Sinal do expoente invertido para número menor que 1
   explanationPtBR: "Números entre 0 e 1 têm expoente negativo: 0.00052 = 5.2 * 10^-4, não 10^4."

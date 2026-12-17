@@ -1,0 +1,44 @@
+---
+id: l29-affine-function-slope
+nodeId: t0-linear-functions
+order: 29
+status: draft
+title:
+  ptBR: 'Função afim, coeficiente angular e intercepto'
+  en: 'Affine Function, Slope & Intercept'
+estimatedMinutes: 22
+visual: cartesian-line
+sources:
+  - ref: BNCC EM13MAT501
+    section: BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1
+exerciseFile: l29-affine-function-slope.yaml
+objectives:
+  - id: obj-l29-1
+    text: 'Calcule o coeficiente angular da reta que passa por (2, 3) e (6, 11).'
+  - id: obj-l29-2
+    text: >-
+      Escreva a expressão algébrica (em x) da função afim com coeficiente
+      angular 3 e intercepto vertical -4.
+---
+## 1. Intuição (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+Uma função afim descreve processos com taxa de variação constante: uma bomba de infusão a fluxo constante começa com um volume inicial `b` e adiciona `a` mL por minuto.
+
+## 2. Visual Interativo (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+Altere `a` (inclinação) e `b` (ponto de corte no eixo y) no plano cartesiano abaixo para observar retas crescentes (`a > 0`), decrescentes (`a < 0`) e constantes (`a = 0`).
+
+## 3. Definição Formal (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+A **função afim** é definida por `f(x) = ax + b`, onde `a = (y₂ - y₁) / (x₂ - x₁)` é o **coeficiente angular** (*slope*) e `b = f(0)` é o **intercepto vertical** (*y-intercept*). A raiz da função ocorre em `x = -b / a`.
+
+## 4. Exemplo Resolvido (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+Encontre a função afim que passa por `(1, 5)` e `(3, 11)`:
+1. `a = (11 - 5) / (3 - 1) = 6 / 2 = 3`.
+2. `5 = 3(1) + b => b = 2`. Logo, `f(x) = 3x + 2`.
+
+## 5. Prática Auto-Corrigida (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+Calcule coeficientes angulares e expressões de funções afins.
+
+## 6. Audit the AI (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+Verifique se a IA calculou `Δy / Δx` na ordem correta ou inverteu para `Δx / Δy`.
+
+## 7. Recap (*BNCC EM13MAT501 / OpenStax College Algebra 2e §4.1*)
+O coeficiente angular `a` é sempre variação vertical dividida pela variação horizontal (`Δy / Δx`), e `b` é o valor de `f(0)`.

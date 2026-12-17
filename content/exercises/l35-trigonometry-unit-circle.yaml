@@ -1,0 +1,44 @@
+lessonId: l35-trigonometry-unit-circle
+nodeId: t0-trigonometry
+exercises:
+  - id: ex-l35-1
+    promptPtBR: Em um triângulo retângulo com catetos 3 e 4, qual é o seno do ângulo
+      oposto ao cateto 3?
+    form: lowest-terms
+    hintsPtBR:
+      - A hipotenusa é sqrt(3^2 + 4^2) = 5; seno = cateto oposto / hipotenusa.
+    referenceCases:
+      - userLatex: \frac{3}{5}
+        expectedLatex: \frac{3}{5}
+        shouldPass: true
+      - userLatex: \frac{4}{5}
+        expectedLatex: \frac{3}{5}
+        shouldPass: false
+    objectiveId: obj-l35-1
+  - id: ex-l35-2
+    promptPtBR: Calcule o valor exato de sin^2(\pi/7) + cos^2(\pi/7).
+    form: equivalent
+    hintsPtBR:
+      - Aplique a identidade fundamental sin^2(θ) + cos^2(θ) = 1.
+    referenceCases:
+      - userLatex: "1"
+        expectedLatex: "1"
+        shouldPass: true
+      - userLatex: "0"
+        expectedLatex: "1"
+        shouldPass: false
+    objectiveId: obj-l35-2
+auditAi:
+  id: audit-l35-trigonometry-unit-circle
+  promptPtBR: Uma IA escreveu código para calcular o seno de 90 graus usando Math.sin(90).
+  aiSteps:
+    - "Passo 1: Recebe o ângulo θ = 90 graus"
+    - "Passo 2: Calcula Math.sin(90) ≈ 0.894 e assume que é o valor de sin(90°)"
+  faultyStepIndex: 1
+  errorTypes:
+    - Misturou graus com radianos ao chamar função trigonométrica
+    - Trocou seno por cosseno
+    - Erro de sinal no conjugado
+  correctErrorType: Misturou graus com radianos ao chamar função trigonométrica
+  explanationPtBR: "Funções trigonométricas em bibliotecas padrão recebem
+    radianos: 90° = π/2 rad, logo sin(π/2) = 1, não 0.894."

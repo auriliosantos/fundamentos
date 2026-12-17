@@ -1,0 +1,28 @@
+lessonId: "l49-analytic-geo-vectors"
+nodeId: "t1-analytic-geo-vectors"
+exercises:
+  - id: "ex-l49-1"
+    promptPtBR: "Para o plano 3x - 2y + 5z = 12, qual a soma das componentes do vetor normal n = (3, -2, 5)?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Some 3 + (-2) + 5."
+    referenceCases:
+      - userLatex: "6"
+        expectedLatex: "6"
+        shouldPass: true
+      - userLatex: "12"
+        expectedLatex: "6"
+        shouldPass: false
+auditAi:
+  id: "audit-l49-analytic-geo-vectors"
+  promptPtBR: "Uma IA calculou v × u sabendo que u × v = (2, -3, 1)."
+  aiSteps:
+    - "Passo 1: Lê que u × v = (2, -3, 1)"
+    - "Passo 2: Afirma que v × u = (2, -3, 1) por simetria"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Assumiu comutatividade no produto vetorial (ignorou inversão de orientação)"
+    - "Confundiu norma com soma de componentes"
+    - "Erro no determinante"
+  correctErrorType: "Assumiu comutatividade no produto vetorial (ignorou inversão de orientação)"
+  explanationPtBR: "O produto vetorial é anticomutativo: v × u = -(u × v) = (-2, 3, -1)."

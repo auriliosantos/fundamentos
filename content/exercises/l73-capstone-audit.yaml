@@ -1,0 +1,36 @@
+lessonId: "l73-capstone-audit"
+nodeId: "t6-capstone-audit"
+exercises:
+  - id: "ex-l73-1"
+    promptPtBR: "Um sistema médico integra 3 canais de ECG a 500 Hz cada, com 16 bits (2 bytes) por amostra. Quantos bytes por segundo são gerados no total?"
+    form: "equivalent"
+    hintsPtBR:
+      - "Calcule 3 canais * 500 amostras/s * 2 bytes/amostra."
+    referenceCases:
+      - userLatex: "3000"
+        expectedLatex: "3000"
+        shouldPass: true
+      - userLatex: "1500"
+        expectedLatex: "3000"
+        shouldPass: false
+auditAi:
+  id: "audit-l73-capstone-audit"
+  promptPtBR: "Uma IA projetou um monitor de ECG portátil com ADC a 120 Hz (para sinal até 150 Hz), sem isolamento USB e classificado como Classe A."
+  aiSteps:
+    - "Passo 1: Define f_s = 120 Hz para sinal com banda até 150 Hz"
+    - "Passo 2: Liga USB direto ao paciente sem isolador e classifica o software como Classe A"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Múltiplas violações integradas: aliasing (Nyquist), choque (sem isolamento) e subestimação IEC 62304"
+    - "Erro simples de arredondamento"
+    - "Troca de sinal no conjugado"
+  correctErrorType: "Múltiplas violações integradas: aliasing (Nyquist), choque (sem isolamento) e subestimação IEC 62304"
+  explanationPtBR: "O projeto viola Nyquist (exige f_s > 300 Hz), viola segurança elétrica do paciente (exige isolador galvânico USB/alimentação) e subestima a classe de risco de software."
+rubricEssay:
+  id: "essay-l73-capstone"
+  promptPtBR: "Redija um parecer de auditoria ponta a ponta para um sistema de bomba de infusão inteligente gerado por IA, cobrindo pelo menos 1 risco de hardware/firmware, 1 de software/matemática e 1 regulatório."
+  rubricCriteria:
+    - "Identificou risco de hardware/firmware (ex.: ISR bloqueante, LDO superaquecido ou falta de watchdog)"
+    - "Identificou risco de software/matemática (ex.: erro de unidade, off-by-one ou ausência de testes de fronteira)"
+    - "Propôs controles rastreáveis alinhados a IEC 62304 / ISO 14971 / IEC 62366-1"
+  answerKeyPtBR: "Hardware/firmware: watchdog independente de hardware e ISR não bloqueante com fila FromISR. Software/matemática: validação determinística de limites de taxa de infusão e conversão de unidades. Regulatório: classificação Classe C (IEC 62304), análise de falha única (ISO 14971) e confirmação física contra erro de uso (IEC 62366-1)."

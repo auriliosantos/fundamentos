@@ -1,0 +1,28 @@
+lessonId: "l41-combinatorics-recurrences"
+nodeId: "t1-combinatorics-recurrences"
+exercises:
+  - id: "ex-l41-1"
+    promptPtBR: "Calcule a combinação C(6, 2) (número de subconjuntos de tamanho 2 em um conjunto de 6 elementos)."
+    form: "equivalent"
+    hintsPtBR:
+      - "C(6, 2) = (6 * 5) / (2 * 1)."
+    referenceCases:
+      - userLatex: "15"
+        expectedLatex: "15"
+        shouldPass: true
+      - userLatex: "30"
+        expectedLatex: "15"
+        shouldPass: false
+auditAi:
+  id: "audit-l41-combinatorics-recurrences"
+  promptPtBR: "Uma IA contou o número de duplas (sem ordem) que podem ser formadas com 5 pessoas."
+  aiSteps:
+    - "Passo 1: Escolhe a 1ª pessoa de 5 formas e a 2ª de 4 formas"
+    - "Passo 2: Conclui que existem 5 * 4 = 20 duplas distintas"
+  faultyStepIndex: 1
+  errorTypes:
+    - "Gerou dupla contagem por não dividir por 2! quando a ordem não importa"
+    - "Aplicou caso-base errado"
+    - "Erro de sinal no discriminante"
+  correctErrorType: "Gerou dupla contagem por não dividir por 2! quando a ordem não importa"
+  explanationPtBR: "Como a dupla {A, B} é igual a {B, A}, devemos dividir por 2!: C(5, 2) = 20 / 2 = 10."

@@ -1,0 +1,37 @@
+---
+id: l39-logic-proofs
+nodeId: t1-logic-proofs
+order: 39
+
+status: draft
+title:
+  ptBR: "Lógica proposicional, predicados e técnicas de prova"
+  en: "Propositional Logic, Predicates & Proof Techniques"
+estimatedMinutes: 22
+visual: pemdas-tree
+sources:
+  - ref: "USP MAC0105 / Unicamp MC358"
+    section: "USP MAC0105 / MIT 6.042J §1–2"
+exerciseFile: "l39-logic-proofs.yaml"
+---
+
+## 1. Intuição (*USP MAC0105 / MIT 6.042J §1–2*)
+Especificações formais de software e regras de segurança clínica exigem precisão lógica: confundir implicação (`P => Q`) com sua recíproca (`Q => P`) gera falsos positivos ou falhas silenciosas de invariantes.
+
+## 2. Visual Interativo (*USP MAC0105 / MIT 6.042J §1–2*)
+Assim como a árvore de precedência aritmética, conectivos lógicos obedecem à ordem `¬` (negação), `∧` (e), `∨` (ou), `=>` (implicação).
+
+## 3. Definição Formal (*USP MAC0105 / MIT 6.042J §1–2*)
+A implicação `P => Q` é equivalente à sua **contrapositiva** `¬Q => ¬P`, e sua negação é `P ∧ ¬Q`. Pelas **leis de De Morgan**, `¬(P ∧ Q) ≡ ¬P ∨ ¬Q` e `¬(∀x P(x)) ≡ ∃x ¬P(x)`.
+
+## 4. Exemplo Resolvido (*USP MAC0105 / MIT 6.042J §1–2*)
+Para provar por contrapositiva que "se `n^2` é par, então `n` é par", assumimos `n` ímpar (`n = 2k + 1`) e mostramos `n^2 = 4k^2 + 4k + 1`, que é ímpar.
+
+## 5. Prática Auto-Corrigida (*USP MAC0105 / MIT 6.042J §1–2*)
+Resolva problemas numéricos ligados a tabelas-verdade e equivalências booleanas (`1` = verdadeiro, `0` = falso).
+
+## 6. Audit the AI (*USP MAC0105 / MIT 6.042J §1–2*)
+Audite uma demonstração gerada por IA que cometeu a falácia da afirmação do consequente (`P => Q` e `Q` não implica `P`).
+
+## 7. Recap (*USP MAC0105 / MIT 6.042J §1–2*)
+Apenas a contrapositiva `¬Q => ¬P` é equivalente a `P => Q`; a recíproca `Q => P` e a inversa `¬P => ¬Q` não são equivalentes.

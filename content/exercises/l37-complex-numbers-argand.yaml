@@ -1,0 +1,43 @@
+lessonId: l37-complex-numbers-argand
+nodeId: t0-complex-numbers
+exercises:
+  - id: ex-l37-1
+    promptPtBR: Calcule o módulo |z| de z = 3 + 4i.
+    form: equivalent
+    hintsPtBR:
+      - Use |z| = sqrt(3^2 + 4^2).
+    referenceCases:
+      - userLatex: "5"
+        expectedLatex: "5"
+        shouldPass: true
+      - userLatex: "7"
+        expectedLatex: "5"
+        shouldPass: false
+    objectiveId: obj-l37-1
+  - id: ex-l37-2
+    promptPtBR: Calcule o produto z * z̄ para z = 2 + 5i.
+    form: equivalent
+    hintsPtBR:
+      - z * z̄ = a^2 + b^2 = 2^2 + 5^2.
+    referenceCases:
+      - userLatex: "29"
+        expectedLatex: "29"
+        shouldPass: true
+      - userLatex: "-21"
+        expectedLatex: "29"
+        shouldPass: false
+    objectiveId: obj-l37-2
+auditAi:
+  id: audit-l37-complex-numbers-argand
+  promptPtBR: Uma IA calculou a fase arg(z) de z = -1 + i (no 2º quadrante).
+  aiSteps:
+    - "Passo 1: Calcula atan(1 / -1) = atan(-1) = -π/4"
+    - "Passo 2: Conclui que arg(z) = -π/4"
+  faultyStepIndex: 1
+  errorTypes:
+    - Erro de quadrante ao usar atan(b/a) sem ajustar para o 2º quadrante
+    - Errou o sinal do conjugado
+    - Assumiu i^2 = +1
+  correctErrorType: Erro de quadrante ao usar atan(b/a) sem ajustar para o 2º quadrante
+  explanationPtBR: O ponto (-1, 1) está no 2º quadrante (Re < 0, Im > 0), logo
+    arg(z) = π - π/4 = 3π/4, e não -π/4 (4º quadrante).
