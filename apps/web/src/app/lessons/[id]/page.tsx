@@ -1,3 +1,7 @@
+import Markdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import React from "react";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -8,11 +12,7 @@ import { LessonPlayer } from "@/components/LessonPlayer";
 
 export const dynamic = "force-dynamic";
 
-export default async function LessonPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const all = loadAllLessons();
   const idx = all.findIndex((l) => l.frontmatter.id === id);
@@ -26,26 +26,23 @@ export default async function LessonPage({
   const next = idx + 1 < all.length ? all[idx + 1]! : null;
 
   const db = getDb();
-  const done = db
-    .select()
-    .from(lessonCompletions)
-    .where(eq(lessonCompletions.lessonId, id))
-    .get();
+  const done = db.select().from(lessonCompletions).where(eq(lessonCompletions.lessonId, id)).get();
   const nodeStateRow = db
     .select()
     .from(nodeStates)
     .where(eq(nodeStates.nodeId, lesson.frontmatter.nodeId))
     .get();
-  const savedEssay = db
-    .select()
-    .from(rubricEssays)
-    .where(eq(rubricEssays.lessonId, id))
-    .get();
+  const savedEssay = db.select().from(rubricEssays).where(eq(rubricEssays.lessonId, id)).get();
 
   return (
     <LessonPlayer
+      key={id}
       frontmatter={lesson.frontmatter}
-      body={lesson.body}
+      body={
+        <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+          {lesson.body}
+        </Markdown>
+      }
       exercises={lesson.exercises}
       initiallyCompleted={Boolean(done)}
       nodeMastered={nodeStateRow?.status === "mastered"}

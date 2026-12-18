@@ -1,6 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Layers, Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { UI_STRINGS, type Locale } from "@/lib/i18n";
 
@@ -19,66 +21,66 @@ export function useApp() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [locale, setLocale] = useState<Locale>("pt-BR");
   const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
+    if (localStorage.getItem("locale") === "en") setLocale("en");
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = locale;
+  }, [theme, locale]);
 
   const t = (key: string) => UI_STRINGS[locale][key] ?? key;
 
   return (
     <Ctx.Provider value={{ locale, t }}>
-      <header
-        style={{
-          borderBottom: "1px solid var(--border)",
-          background: "var(--surface)",
-        }}
-      >
-        <div
-          className="container"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "0.75rem",
-          }}
-        >
-          <div>
-            <Link href="/" style={{ fontWeight: 800, fontSize: "1.2rem", textDecoration: "none" }}>
-              {t("appName")}
-            </Link>
-            <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>{t("tagline")}</div>
-          </div>
-
-          <nav
-            aria-label="Primary"
-            style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}
-          >
-            <Link href="/">{t("navMap")}</Link>
-            <Link href="/diagnostic">{t("navDiagnostic")}</Link>
-            <Link href="/review">{t("navReview")}</Link>
-            <Link href="/glossary">{t("navGlossary")}</Link>
-            <Link href="/settings">{t("navBackup")}</Link>
+      <header className="site-head">
+        <div className="container head-row">
+          <Link href="/" className="brand">
+            <Layers aria-hidden />
+            {t("appName")}
+          </Link>
+          <nav aria-label="Principal">
+            {[
+              ["/", "navMap"],
+              ["/diagnostic", "navDiagnostic"],
+              ["/review", "navReview"],
+              ["/glossary", "navGlossary"],
+              ["/settings", "navBackup"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href!} aria-current={pathname === href ? "page" : undefined}>
+                {t(label!)}
+              </Link>
+            ))}
+          </nav>
+          <div className="actions">
             <button
-              type="button"
               className="btn-secondary"
-              onClick={() => setLocale((l) => (l === "pt-BR" ? "en" : "pt-BR"))}
-              aria-label="Switch language"
+              onClick={() => {
+                const next = locale === "en" ? "pt-BR" : "en";
+                localStorage.setItem("locale", next);
+                setLocale(next);
+              }}
             >
               {t("toggleLang")}
             </button>
             <button
-              type="button"
               className="btn-secondary"
-              onClick={() => setTheme((th) => (th === "dark" ? "light" : "dark"))}
-              aria-label="Toggle color theme"
+              aria-label={t("toggleTheme")}
+              onClick={() => {
+                const next = theme === "dark" ? "light" : "dark";
+                localStorage.setItem("theme", next);
+                setTheme(next);
+              }}
             >
-              {t("toggleTheme")}: {theme}
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-          </nav>
+          </div>
         </div>
       </header>
       <main className="container">{children}</main>
