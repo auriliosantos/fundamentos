@@ -44,12 +44,41 @@ describe("@fundamentos/web", () => {
         mode: "module",
       }),
     });
-    const res = await submitPractice(req);
+    // The legacy request contains its own answer key and no lesson identity.
+    expect((await submitPractice(req)).status).toBe(400);
+    const { loadAllLessons } = await import("../src/lib/content");
+    const { questions } = await import("../src/lib/questions");
+    const lesson = loadAllLessons().find(l => l.frontmatter.nodeId === "t0-arithmetic-fluency")!;
+    const item = questions(lesson.frontmatter.nodeId, 42)[0]!;
+    const submit = (userLatex: string) => submitPractice(new Request("http://127.0.0.1/api/practice/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lessonId: lesson.frontmatter.id, seed: 42, index: 0,
+        mode: "practice", userLatex, expectedLatex: "999999",
+      }),
+    }));
+    const res = await submit(item.expectedLatex);
     expect(res.status).toBe(200);
     const body = (await res.json()) as { check: { ok: boolean }; mastery: { mastered: boolean; uniqueItems: number } };
     expect(body.check.ok).toBe(true);
     expect(body.mastery.uniqueItems).toBe(1);
     expect(body.mastery.mastered).toBe(false);
+    const retry = await (await submit("999999")).json();
+    expect(retry.check.ok).toBe(false);
+    expect(retry.mastery.uniqueItems).toBe(1);
+    expect(retry.mastery.correctCount).toBe(1);
+  });
+
+  it("requires distinct diagnostic questions and rejects client-provided scores", async () => {
+    const { POST } = await import("../src/app/api/diagnostic/submit/route");
+    const send = (body: unknown) => POST(new Request("http://127.0.0.1/api/diagnostic/submit", {
+      method: "POST", body: JSON.stringify(body),
+    }));
+    expect((await send({ results: [] })).status).toBe(400);
+    expect((await send({ seed: 1, screening: false, rounds: [["1"]] })).status).toBe(400);
+    const triage = await send({ seed: 1, screening: true, rounds: [["999999", "999999"]] });
+    expect(await triage.json()).toEqual({ stop: true });
   });
 
   it("persists rubric essays and gates essay section behind completion/mastery", async () => {

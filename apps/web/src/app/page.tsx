@@ -11,114 +11,139 @@ export default function KnowledgeMapPage() {
     graph: KnowledgeGraph;
     states: Record<string, string>;
     completedLessons?: string[];
-    nodeLessons?: Record<string, Array<{ id: string; order: number; title: { ptBR: string; en: string }; status?: string }>>;
-    nodeMasterability?: Record<string, { uniqueItems: number; requiredItems: number; hasGenerator: boolean; masterable: boolean }>;
+    nodeLessons?: Record<
+      string,
+      Array<{ id: string; order: number; title: { ptBR: string; en: string }; status?: string }>
+    >;
+    nodeMasterability?: Record<
+      string,
+      { uniqueItems: number; requiredItems: number; hasGenerator: boolean; masterable: boolean }
+    >;
   } | null>(null);
 
+  const [due, setDue] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     fetch("/api/graph")
       .then((r) => r.json())
-      .then(setData);
+      .then(setData)
+      .catch(() => setFailed(true));
+    fetch("/api/fsrs")
+      .then((r) => r.json())
+      .then((d) => setDue(d.due.length))
+      .catch(() => setDue(null));
   }, []);
 
+  if (failed) return <p role="alert">Não foi possível carregar o mapa.</p>;
   if (!data) return <p>Carregando Mapa de Conhecimento...</p>;
 
   const { graph, states, completedLessons = [], nodeLessons = {}, nodeMasterability = {} } = data;
   const completedSet = new Set(completedLessons);
 
+  const pt = locale === "pt-BR";
+  const eligible = graph.nodes.filter((n) => ["mastered", "unlocked"].includes(states[n.id] ?? ""));
+  const next = eligible
+    .filter((n) => states[n.id] === "unlocked")
+    .flatMap((n) => nodeLessons[n.id] ?? [])
+    .find((l) => !completedSet.has(l.id) && l.status !== "draft");
+  const mastered = eligible.filter((n) => states[n.id] === "mastered").length;
+
   return (
     <div>
-      <h1>{t("navMap")}</h1>
-      <p style={{ color: "var(--text-muted)" }}>{t("masteryRule")}</p>
-
+      <section className="card overview">
+        <div>
+          <strong className="eyebrow">{pt ? "Plano de estudos" : "Study plan"}</strong>
+          <h1>{next ? (pt ? next.title.ptBR : next.title.en) : t("navMap")}</h1>
+          <div className="actions">
+            {next && (
+              <Link className="btn" href={"/lessons/" + next.id}>
+                {pt ? "Estudar agora" : "Study now"} →
+              </Link>
+            )}
+            <Link className="btn-secondary" href="/review">
+              {t("navReview")} {due ?? ""}
+            </Link>
+          </div>
+        </div>
+        <div className="metrics">
+          <span>
+            <b>{completedSet.size}</b>
+            {pt ? "Lições concluídas" : "Lessons completed"}
+          </span>
+          <span>
+            <b>{mastered}</b>
+            {pt ? "Módulos dominados" : "Modules mastered"}
+          </span>
+        </div>
+      </section>
+      <h2>{t("navMap")}</h2>
+      <p className="meta">{t("masteryRule")}</p>
       {graph.tracks.map((track) => {
         const nodes = graph.nodes.filter((n) => n.track === track.id);
         return (
-          <section key={track.id} style={{ marginBottom: "1.5rem" }}>
-            <h2>
-              {track.id}. {locale === "pt-BR" ? track.title.ptBR : track.title.en}{" "}
-              {track.status === "backlog" && (
-                <span style={{ fontSize: "0.75rem", color: "var(--warn)" }}>[{t("statusBacklog")}]</span>
-              )}
-            </h2>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(270px, 1fr))",
-                gap: "0.75rem",
-              }}
-            >
+          <details key={track.id} open={track.status !== "backlog"}>
+            <summary>
+              {pt ? track.title.ptBR : track.title.en} · {nodes.length}
+            </summary>
+            <div className="modules">
               {nodes.map((node) => {
                 const st = states[node.id] ?? "locked";
                 const lessons = nodeLessons[node.id] ?? [];
-                const mInfo = nodeMasterability[node.id];
+                const count = lessons.filter((l) => completedSet.has(l.id)).length;
+                const available = st === "unlocked" || st === "mastered";
+                const labels: Record<string, string> = {
+                  mastered: t("statusMastered"),
+                  unlocked: t("statusUnlocked"),
+                  locked: t("statusLocked"),
+                  draft: pt ? "Rascunho" : "Draft",
+                  backlog: t("statusBacklog"),
+                };
                 return (
-                  <article key={node.id} className="card">
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem" }}>
-                      <span>{node.estimatedMinutes} min</span>
-                      <strong
-                        style={{
-                          color:
-                            st === "mastered"
-                              ? "var(--success)"
-                              : st === "unlocked"
-                                ? "var(--accent)"
-                                : "var(--text-muted)",
-                        }}
-                      >
-                        {st === "mastered"
-                          ? t("statusMastered")
-                          : st === "unlocked"
-                            ? t("statusUnlocked")
-                            : st === "backlog"
-                              ? t("statusBacklog")
-                              : st === "draft"
-                                ? "⚠ rascunho (draft)"
-                                : t("statusLocked")}
-                      </strong>
+                  <article className="card module" key={node.id} data-state={st}>
+                    <div className="row">
+                      <span className="badge">{labels[st]}</span>
+                      <small>{node.estimatedMinutes} min</small>
                     </div>
-                    <h3 style={{ margin: "0.4rem 0", fontSize: "1rem" }}>
-                      {locale === "pt-BR" ? node.title.ptBR : node.title.en}
-                    </h3>
-                    <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: "0.25rem 0 0.6rem" }}>
-                      {node.auditFocus}
-                    </p>
-                    {mInfo && st !== "backlog" && st !== "draft" && !mInfo.masterable && (
-                      <div style={{ fontSize: "0.75rem", color: "var(--warn)", marginBottom: "0.5rem" }}>
-                        {locale === "pt-BR"
-                          ? `Não dominável (${mInfo.uniqueItems}/${mInfo.requiredItems} itens únicos • Test-out desabilitado)`
-                          : `Not masterable (${mInfo.uniqueItems}/${mInfo.requiredItems} unique items • Test-out disabled)`}
-                      </div>
-                    )}
-                    {lessons.length > 0 && st !== "locked" && (
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
-                        {lessons.map((l, idx) => {
-                          const isDone = completedSet.has(l.id);
-                          return (
+                    <h3>{pt ? node.title.ptBR : node.title.en}</h3>
+                    <p className="meta">{node.auditFocus}</p>
+                    {available && lessons.length > 0 && (
+                      <footer>
+                        <small>
+                          {count}/{lessons.length} {pt ? "lições" : "lessons"}
+                        </small>
+                        <progress
+                          max={lessons.length}
+                          value={count}
+                          aria-label={pt ? "Lições concluídas" : "Completed lessons"}
+                        />
+                        <div className="actions">
+                          {lessons.map((l, i) => (
                             <Link
                               key={l.id}
-                              href={`/lessons/${l.id}`}
-                              title={locale === "pt-BR" ? l.title.ptBR : l.title.en}
+                              href={"/lessons/" + l.id}
                               className="btn-secondary"
-                              style={{
-                                fontSize: "0.75rem",
-                                textDecoration: "none",
-                                padding: "0.25rem 0.5rem",
-                                borderColor: isDone ? "var(--success)" : undefined,
-                                color: isDone ? "var(--success)" : undefined,
-                              }}
+                              title={pt ? l.title.ptBR : l.title.en}
+                              aria-label={
+                                (pt ? l.title.ptBR : l.title.en) + (completedSet.has(l.id) ? " ✓" : "")
+                              }
                             >
-                              L{idx + 1}{isDone ? " ✓" : ""}
+                              {i + 1}
+                              {completedSet.has(l.id) && " ✓"}
                             </Link>
-                          );
-                        })}
-                      </div>
+                          ))}
+                        </div>
+                        {nodeMasterability[node.id]?.masterable === false && (
+                          <small>
+                            {pt ? "Maestria indisponível neste módulo" : "Mastery unavailable"}
+                          </small>
+                        )}
+                      </footer>
                     )}
                   </article>
                 );
               })}
             </div>
-          </section>
+          </details>
         );
       })}
     </div>

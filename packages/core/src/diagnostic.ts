@@ -10,7 +10,7 @@ export interface DiagnosticPlacement {
   recommendedStartNodeId: string;
 }
 
-const TRACK0_ORDERED_MODULES = [
+export const TRACK0_ORDERED_MODULES = [
   "t0-arithmetic-fluency",
   "t0-fractions-ratios",
   "t0-powers-roots",
